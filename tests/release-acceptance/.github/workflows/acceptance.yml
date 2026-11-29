@@ -1,0 +1,18 @@
+name: RFC 0012 端到端验收
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      GH_PROMPT_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 用真实 GitHub 草稿与附件验证发布路径
+        run: python3 acceptance.py

@@ -1,0 +1,13 @@
+name: 安装后权限重置验收
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  installation:
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: 用真实安装器验证首次启动重置
+        working-directory: installer-regression
+        run: bash ./verify-setup.sh

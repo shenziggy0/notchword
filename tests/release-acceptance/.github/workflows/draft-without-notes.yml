@@ -1,0 +1,16 @@
+name: 无发布说明打包回归
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      GH_PROMPT_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: 验证空白草稿及附件更新
+        run: python3 draft_without_notes.py
