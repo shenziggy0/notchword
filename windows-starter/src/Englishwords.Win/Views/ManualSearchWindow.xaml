@@ -1,0 +1,13 @@
+<Window x:Class="Englishwords.Win.Views.ManualSearchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:ClassModifier="internal" Style="{StaticResource PageWindow}" Title="搜索单词" Width="400"
+        SizeToContent="Height" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" ShowInTaskbar="False">
+    <StackPanel Margin="18">
+        <Label Target="{Binding ElementName=WordInput}"
+               Content="输入英文单词，按回车查询" Padding="0,0,0,8"/>
+        <TextBox x:Name="WordInput" AutomationProperties.Name="输入英文单词"
+                 FontSize="17" KeyDown="OnInputKeyDown"/>
+    </StackPanel>
+</Window>

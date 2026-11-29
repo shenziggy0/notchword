@@ -134,7 +134,7 @@ final class NotebookStore: @unchecked Sendable {
         return try await perform { db in
             let records = try Self.rows(db, """
                 SELECT word, created_at FROM lookups WHERE created_at >= ? AND created_at < ?
-                AND trigger IN ('hotkey', 'translate', 'menu', 'clipboard', 'region', 'subtitle')
+                AND trigger IN ('hotkey', 'translate', 'menu', 'clipboard', 'region', 'subtitle', 'manualSearch')
                 """, bind: { stmt in
                     try Self.check(sqlite3_bind_int64(stmt, 1, Int64(from.timeIntervalSince1970)), db)
                     try Self.check(sqlite3_bind_int64(stmt, 2, Int64(until.timeIntervalSince1970)), db)

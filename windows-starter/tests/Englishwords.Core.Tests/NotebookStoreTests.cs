@@ -76,6 +76,19 @@ public sealed class NotebookStoreTests : IDisposable
         Assert.Empty(await reopened.GetExamplesAsync("foil"));
     }
 
+    [Fact]
+    public async Task NotebookStore_ManualSearchCountsOnDifferentDays()
+    {
+        using var store = new NotebookStore(_dbPath);
+        var today = DateTimeOffset.Now;
+        var source = Enum.Parse<LookupTrigger>("ManualSearch");
+        await store.RecordLookupAsync("abandon", "内置词库", source, today.AddDays(-1));
+        await store.RecordLookupAsync("abandon", "内置词库", source, today);
+        await store.RecordLookupAsync("probe", "内置词库", source, today);
+        await store.RecordLookupAsync("probe", "内置词库", source, today);
+        Assert.Equal(["abandon"], await store.GetReviewWordsAsync(today));
+    }
+
     public void Dispose()
     {
         if (File.Exists(_dbPath)) File.Delete(_dbPath);

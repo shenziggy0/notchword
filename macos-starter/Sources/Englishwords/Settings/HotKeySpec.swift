@@ -7,6 +7,7 @@ struct HotKeySpec: Codable, Hashable {
     var modifiers: UInt32
 
     static let lookup = HotKeySpec(keyCode: UInt32(kVK_ANSI_D), modifiers: UInt32(optionKey))
+    static let manualSearch = HotKeySpec(keyCode: UInt32(kVK_ANSI_D), modifiers: UInt32(optionKey | shiftKey))
     static let translate = HotKeySpec(keyCode: UInt32(kVK_ANSI_T), modifiers: UInt32(optionKey))
     static let region = HotKeySpec(keyCode: UInt32(kVK_ANSI_R), modifiers: UInt32(optionKey))
     static let subtitle = HotKeySpec(keyCode: UInt32(kVK_ANSI_S), modifiers: UInt32(optionKey))

@@ -41,6 +41,7 @@ final class HotKeyCenter {
     @discardableResult
     func register(keyCode: UInt32,
                   modifiers: UInt32,
+                  exclusive: Bool = false,
                   action: @escaping () -> Void) -> Result<UInt32, HotKeyError> {
         if handlerRef == nil {
             var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard),
@@ -77,8 +78,9 @@ final class HotKeyCenter {
 
         var ref: EventHotKeyRef?
         let hotKeyID = EventHotKeyID(signature: Self.signature, id: identifier)
+        let options = exclusive ? UInt32(kEventHotKeyExclusive) : 0
         let registerStatus = RegisterEventHotKey(keyCode, modifiers, hotKeyID,
-                                                 GetApplicationEventTarget(), 0, &ref)
+                                                 GetApplicationEventTarget(), options, &ref)
         guard registerStatus == noErr, let ref else {
             return .failure(.registerFailed(registerStatus))
         }

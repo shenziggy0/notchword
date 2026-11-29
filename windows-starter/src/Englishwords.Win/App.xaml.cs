@@ -45,6 +45,8 @@ public partial class App : System.Windows.Application
     private CancellationTokenSource? _regionCts;
 
     private NotchPanelWindow? _panel;
+    private ManualSearchWindow? _manualSearchWindow;
+    private long _manualSearchGeneration;
     private SettingsWindow? _settingsWindow;
     private NotebookWindow? _notebookWindow;
     private Window? _welcomeWindow;
@@ -219,6 +221,7 @@ public partial class App : System.Windows.Application
                 // 等待笔记本 IO 期间可能已到达更新的状态，或用户已主动关窗：丢弃这次过时更新
                 if (Interlocked.Read(ref _uiStateSeq) != seq) return;
                 if (Interlocked.Read(ref _dismissSeq) != dismissAtDispatch) return;
+                if (_manualSearchWindow is not null) return;
 
                 _panel?.UpdateState(state, isFav);
                 if (state.Request.Trigger == LookupTrigger.Example) _panel?.ExpandForExample();
@@ -235,7 +238,7 @@ public partial class App : System.Windows.Application
 
         _hotKeys = new GlobalHotKeyManager
         {
-            ShouldHandleEscape = () => _panel?.IsVisible == true
+            ShouldHandleEscape = () => _manualSearchWindow is null && _panel?.IsVisible == true
         };
         _hotKeys.EscapePressed += () => _panel?.HidePanel(cancelActive: true);
         _hotKeys.HotKeyPressed += action => Dispatcher.BeginInvoke(() => HandleHotKey(action));
@@ -252,7 +255,7 @@ public partial class App : System.Windows.Application
 
     private bool SubmitLookup(LookupRequest request)
     {
-        if (_coordinator is null) return false;
+        if (_coordinator is null || _manualSearchWindow is not null) return false;
         var accepted = _coordinator.Submit(request);
         if (accepted && request.Trigger != LookupTrigger.Region)
         {
@@ -266,6 +269,13 @@ public partial class App : System.Windows.Application
         // async void 里的任何异常会直接弄崩 WPF 进程，必须全包。
         try
         {
+            if (action == HotKeyAction.ManualSearch)
+            {
+                OpenManualSearch();
+                return;
+            }
+            if (_manualSearchWindow is not null) return;
+
             if (action == HotKeyAction.RegionOcr)
             {
                 await StartRegionOcrAsync();
@@ -275,7 +285,9 @@ public partial class App : System.Windows.Application
             if (_selectionCapture is null) return;
             var trigger = action == HotKeyAction.Translate ? LookupTrigger.Translate : LookupTrigger.Hotkey;
             var mode = action == HotKeyAction.Translate ? LookupMode.Translate : LookupMode.Lookup;
+            var searchGeneration = _manualSearchGeneration;
             var (text, note, context) = await _selectionCapture.CaptureAsync(trigger);
+            if (searchGeneration != _manualSearchGeneration) return;
             SubmitLookup(new LookupRequest(text, trigger, mode, note, Context: context));
         }
         catch (OperationCanceledException)
@@ -369,14 +381,15 @@ public partial class App : System.Windows.Application
     }
 
     /// <summary>
-    /// 判断物理屏幕坐标是否落在自家窗口内（面板 / 设置 / 笔记本），
+    /// 判断物理屏幕坐标是否落在自家窗口内（面板 / 设置 / 笔记本 / 手动搜索），
     /// 用于排除在自家窗口上拖选时误触发划词。
     /// </summary>
     private bool IsScreenPointInsideOwnWindow(int x, int y)
     {
         if (_panel?.ContainsScreenPoint(x, y) == true) return true;
         return WindowContainsScreenPoint(_settingsWindow, x, y)
-               || WindowContainsScreenPoint(_notebookWindow, x, y);
+               || WindowContainsScreenPoint(_notebookWindow, x, y)
+               || WindowContainsScreenPoint(_manualSearchWindow, x, y);
     }
 
     private static bool WindowContainsScreenPoint(Window? window, int x, int y)
@@ -413,6 +426,7 @@ public partial class App : System.Windows.Application
         };
 
         var menu = new System.Windows.Forms.ContextMenuStrip();
+        var search = menu.Items.Add("搜索单词…", null, (_, _) => Dispatcher.BeginInvoke(OpenManualSearch));
         menu.Items.Add("区域取词 (Alt+R)", null, (_, _) => Dispatcher.BeginInvoke(async () => await StartRegionOcrAsync()));
         var pause = menu.Items.Add("暂停当前应用自动取词");
         string? pauseTarget = null;
@@ -426,6 +440,9 @@ public partial class App : System.Windows.Application
         _foregroundTimer.Start();
         menu.Opening += (_, _) =>
         {
+            var searchShortcut = _hotKeys?.IsRegistered(HotKeyAction.ManualSearch) == true
+                ? _preferences.ManualSearchHotKey.Display : "快捷键不可用";
+            search.Text = $"搜索单词…（{searchShortcut}）";
             pauseTarget = _lastExternalProcess;
             if (_selectionCapture is not null && !_selectionCapture.IsForegroundExcluded(out var current) &&
                 current.Length > 0 && !string.Equals(current, "explorer", StringComparison.OrdinalIgnoreCase))
@@ -449,6 +466,24 @@ public partial class App : System.Windows.Application
 
         _trayIcon.ContextMenuStrip = menu;
         _trayIcon.DoubleClick += (_, _) => Dispatcher.BeginInvoke(OpenSettingsWindow);
+    }
+
+    private void OpenManualSearch()
+    {
+        if (_manualSearchWindow is null)
+        {
+            var previousWindow = NativeMethods.GetForegroundWindow();
+            _manualSearchGeneration++;
+            Interlocked.Increment(ref _dismissSeq);
+            CancelAllRegionTasks();
+            _coordinator?.Cancel();
+            _panel?.HidePanel(cancelActive: false);
+            _manualSearchWindow = new ManualSearchWindow(previousWindow, word =>
+                SubmitLookup(new LookupRequest(word, LookupTrigger.ManualSearch)));
+            _manualSearchWindow.Closed += (_, _) => _manualSearchWindow = null;
+            _manualSearchWindow.Show();
+        }
+        _manualSearchWindow?.FocusInput();
     }
 
     private void OpenWelcomeWindow()

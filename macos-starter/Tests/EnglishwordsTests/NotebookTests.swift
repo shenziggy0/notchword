@@ -94,3 +94,20 @@ func contextualNotebook() async throws {
     try await store.setFavorite(word: "foil", on: false)
     #expect(try await reopened.examples(word: "foil").isEmpty)
 }
+
+@Test("手动搜索参与跨日复习，同日重复搜索不进入复习列表")
+func manualSearchReview() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let store = NotebookStore(url: folder.appendingPathComponent("user.sqlite"))
+    let calendar = Calendar.current
+    let today = calendar.startOfDay(for: .now)
+    let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: today))
+    let source = try #require(LookupTrigger(rawValue: "manualSearch"))
+    try await store.recordLookup(word: "abandon", source: "内置词库", trigger: source, date: yesterday)
+    try await store.recordLookup(word: "abandon", source: "内置词库", trigger: source, date: today)
+    for _ in 0..<2 {
+        try await store.recordLookup(word: "probe", source: "内置词库", trigger: source, date: today)
+    }
+    #expect(try await store.reviewWords(now: today, calendar: calendar) == ["abandon"])
+}

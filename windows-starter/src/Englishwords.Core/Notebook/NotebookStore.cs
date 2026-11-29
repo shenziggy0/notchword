@@ -163,7 +163,7 @@ public sealed class NotebookStore : IDisposable
             using var cmd = conn.CreateCommand();
             cmd.CommandText = """
                 SELECT word, created_at FROM lookups WHERE created_at >= $start AND created_at < $end
-                AND trigger IN ('hotkey', 'translate', 'menu', 'clipboard', 'region', 'subtitle')
+                AND trigger IN ('hotkey', 'translate', 'menu', 'clipboard', 'region', 'subtitle', 'manualSearch')
                 """;
             cmd.Parameters.AddWithValue("$start", new DateTimeOffset(start).ToUnixTimeSeconds());
             cmd.Parameters.AddWithValue("$end", new DateTimeOffset(end).ToUnixTimeSeconds());

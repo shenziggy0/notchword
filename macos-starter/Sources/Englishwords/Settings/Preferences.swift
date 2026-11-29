@@ -11,6 +11,7 @@ enum PrefKey {
     static let baseURL           = "translation.baseURL"
     static let model             = "translation.model"
     static let targetLanguage    = "translation.target"
+    static let manualSearchHotKey = "hotkey.manualSearch"
     static let lookupHotKey      = "hotkey.lookup"
     static let translateHotKey   = "hotkey.translate"
     static let regionLookupEnabled = "trigger.regionLookupEnabled"
@@ -61,6 +62,9 @@ final class Preferences: ObservableObject {
     }
     var lookupHotKey: HotKeySpec = .lookup {
         didSet { persistHotKey(lookupHotKey, PrefKey.lookupHotKey, oldValue) }
+    }
+    var manualSearchHotKey: HotKeySpec = .manualSearch {
+        didSet { persistHotKey(manualSearchHotKey, PrefKey.manualSearchHotKey, oldValue) }
     }
     var translateHotKey: HotKeySpec = .translate {
         didSet { persistHotKey(translateHotKey, PrefKey.translateHotKey, oldValue) }
@@ -151,6 +155,7 @@ final class Preferences: ObservableObject {
             PrefKey.baseURL: "https://api.openai.com/v1",
             PrefKey.model: "gpt-4o-mini",
             PrefKey.targetLanguage: "zh-Hans",
+            PrefKey.manualSearchHotKey: Self.encodeHotKey(.manualSearch),
             PrefKey.lookupHotKey: Self.encodeHotKey(.lookup),
             PrefKey.translateHotKey: Self.encodeHotKey(.translate),
             PrefKey.regionLookupEnabled: true,
@@ -167,6 +172,7 @@ final class Preferences: ObservableObject {
         baseURL = defaults.string(forKey: PrefKey.baseURL) ?? "https://api.openai.com/v1"
         model = defaults.string(forKey: PrefKey.model) ?? "gpt-4o-mini"
         targetLanguage = defaults.string(forKey: PrefKey.targetLanguage) ?? "zh-Hans"
+        manualSearchHotKey = Self.decodeHotKey(defaults, PrefKey.manualSearchHotKey, .manualSearch)
         lookupHotKey = Self.decodeHotKey(defaults, PrefKey.lookupHotKey, .lookup)
         translateHotKey = Self.decodeHotKey(defaults, PrefKey.translateHotKey, .translate)
         regionLookupEnabled = defaults.bool(forKey: PrefKey.regionLookupEnabled)

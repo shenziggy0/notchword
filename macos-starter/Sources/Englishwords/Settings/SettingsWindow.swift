@@ -478,7 +478,7 @@ struct SettingsView: View {
     }
 
     private var hotkeys: [(String, ReferenceWritableKeyPath<Preferences, HotKeySpec>)] {
-        [("查词", \.lookupHotKey), ("翻译", \.translateHotKey), ("区域取词", \.regionHotKey),
+        [("查词", \.lookupHotKey), ("搜索单词", \.manualSearchHotKey), ("翻译", \.translateHotKey), ("区域取词", \.regionHotKey),
          ("查看字幕", \.subtitleHotKey), ("上一句", \.previousSubtitleHotKey), ("下一句", \.nextSubtitleHotKey)]
     }
 

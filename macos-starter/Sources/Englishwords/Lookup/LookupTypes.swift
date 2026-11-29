@@ -12,6 +12,7 @@ enum LookupTrigger: String, Sendable {
     case notebook
     case subtitle
     case example
+    case manualSearch
 
     var label: String {
         switch self {
@@ -25,6 +26,7 @@ enum LookupTrigger: String, Sendable {
         case .notebook:  return "笔记本"
         case .example:   return "欢迎示例"
         case .subtitle:  return "字幕"
+        case .manualSearch: return "手动搜索"
         }
     }
 

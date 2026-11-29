@@ -60,7 +60,7 @@ public partial class SettingsWindow : Window
         LaunchAtLoginToggle.IsChecked = _preferences.LaunchAtLogin;
 
         HotKeySummaryText.Text =
-            $"查词：{_preferences.LookupHotKey.Display}   |   直接翻译：{_preferences.TranslateHotKey.Display}   |   区域 OCR：{_preferences.RegionOcrHotKey.Display}";
+            $"查词：{_preferences.LookupHotKey.Display}   |   直接翻译：{_preferences.TranslateHotKey.Display}   |   区域 OCR：{_preferences.RegionOcrHotKey.Display}   |   搜索单词：{_preferences.ManualSearchHotKey.Display}";
 
         OcrStatusText.Text = WindowsOcrEngine.IsEnglishOcrAvailable()
             ? "系统英文 (en-US) OCR 语言包：已就绪"

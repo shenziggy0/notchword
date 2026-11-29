@@ -12,7 +12,8 @@ public enum LookupTrigger
     Selection,
     Region,
     Notebook,
-    Example
+    Example,
+    ManualSearch
 }
 
 public static class LookupTriggerExtensions
@@ -27,6 +28,7 @@ public static class LookupTriggerExtensions
         LookupTrigger.Region => "region",
         LookupTrigger.Notebook => "notebook",
         LookupTrigger.Example => "example",
+        LookupTrigger.ManualSearch => "manualSearch",
         _ => "hotkey"
     };
 

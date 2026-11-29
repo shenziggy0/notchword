@@ -17,7 +17,8 @@ public enum HotKeyAction
 {
     Lookup,
     Translate,
-    RegionOcr
+    RegionOcr,
+    ManualSearch
 }
 
 /// <summary>
@@ -30,6 +31,7 @@ public sealed class HotKeySpec
     public string Display { get; set; } = string.Empty;
 
     // MOD_ALT = 0x0001, VK_D = 0x44, VK_T = 0x54, VK_R = 0x52
+    public static HotKeySpec DefaultManualSearch() => new() { Modifiers = 0x0005, VirtualKey = 0x44, Display = "Alt+Shift+D" };
     public static HotKeySpec DefaultLookup() => new() { Modifiers = 0x0001, VirtualKey = 0x44, Display = "Alt+D" };
     public static HotKeySpec DefaultTranslate() => new() { Modifiers = 0x0001, VirtualKey = 0x54, Display = "Alt+T" };
     public static HotKeySpec DefaultRegionOcr() => new() { Modifiers = 0x0001, VirtualKey = 0x52, Display = "Alt+R" };
@@ -54,6 +56,7 @@ public sealed class Preferences
     public bool LaunchAtLogin { get; set; } = false;
     public string TargetLanguage { get; set; } = "zh-Hans";
 
+    public HotKeySpec ManualSearchHotKey { get; set; } = HotKeySpec.DefaultManualSearch();
     public HotKeySpec LookupHotKey { get; set; } = HotKeySpec.DefaultLookup();
     public HotKeySpec TranslateHotKey { get; set; } = HotKeySpec.DefaultTranslate();
     public HotKeySpec RegionOcrHotKey { get; set; } = HotKeySpec.DefaultRegionOcr();
@@ -105,6 +108,7 @@ public sealed class Preferences
             if (loaded is null) return new Preferences();
 
             // 反序列化后补齐可能为 null 的属性，避免旧配置文件里缺字段导致空引用。
+            loaded.ManualSearchHotKey ??= HotKeySpec.DefaultManualSearch();
             loaded.LookupHotKey ??= HotKeySpec.DefaultLookup();
             loaded.TranslateHotKey ??= HotKeySpec.DefaultTranslate();
             loaded.RegionOcrHotKey ??= HotKeySpec.DefaultRegionOcr();

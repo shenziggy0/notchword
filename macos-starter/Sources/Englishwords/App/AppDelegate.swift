@@ -28,6 +28,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hover: HoverMonitor?
     private var selection: SelectionMonitor?
     private var settings: SettingsWindowController?
+    private var manualSearch: ManualSearchWindow?
+    private var manualSearchGeneration = 0
     private var installationPermissionMessage: String?
     private lazy var onboarding: OnboardingWindow = {
         let window = OnboardingWindow(preferences: preferences)
@@ -56,6 +58,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var selectionMenuItem: NSMenuItem!
     private var permissionItem: NSMenuItem!
     private var lastLookupSummary = "尚未取词"
+    private var manualSearchMenuItem: NSMenuItem!
     private var lookupMenuItem: NSMenuItem!
     private var translateMenuItem: NSMenuItem!
     private var regionMenuItem: NSMenuItem!
@@ -193,6 +196,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if preferences.hoverEnabled { hover?.start() } else { hover?.stop() }
         if preferences.selectionEnabled { selection?.start() } else { selection?.stop() }
         bindHotKeys()
+        let searchShortcut = activeHotKeys[\.manualSearchHotKey]?.spec.display ?? "快捷键不可用"
+        manualSearchMenuItem?.title = "搜索单词…（\(searchShortcut)）"
         if !preferences.regionLookupEnabled, regionPicker.isPicking || regionTask != nil {
             cancelRegionLookup()
             panels.hide()
@@ -211,7 +216,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             (\.regionHotKey, "区域取词", preferences.regionLookupEnabled, { [weak self] in self?.startRegionLookup() }),
             (\.subtitleHotKey, "字幕", preferences.videoSubtitles, { [weak self] in self?.showSubtitle() }),
             (\.previousSubtitleHotKey, "上一句", preferences.videoSubtitles, { [weak self] in self?.showSubtitle(offset: -1) }),
-            (\.nextSubtitleHotKey, "下一句", preferences.videoSubtitles, { [weak self] in self?.showSubtitle(offset: 1) })
+            (\.nextSubtitleHotKey, "下一句", preferences.videoSubtitles, { [weak self] in self?.showSubtitle(offset: 1) }),
+            (\.manualSearchHotKey, "搜索单词", true, { [weak self] in self?.openManualSearch() })
         ]
 
         for (key, name, enabled, action) in commands {
@@ -228,7 +234,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 continue
             }
             guard rejectedHotKeys[key] != wanted else { continue }
-            switch hotKeys.register(keyCode: wanted.keyCode, modifiers: wanted.modifiers, action: action) {
+            let isManualSearch = key == \.manualSearchHotKey
+            switch hotKeys.register(keyCode: wanted.keyCode, modifiers: wanted.modifiers,
+                                    exclusive: isManualSearch, action: action) {
             case .success(let id):
                 if let active { hotKeys.unregister(id: active.id) }
                 activeHotKeys[key] = HotKeyRegistration(spec: wanted, id: id)
@@ -236,6 +244,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case .failure(let error):
                 rejectedHotKeys[key] = wanted
                 FileLog.write("\(name)热键注册失败")
+                // 首次注册搜索热键失败时，在菜单中提示，仍可直接从菜单打开窗口。
+                if isManualSearch, active == nil { continue }
                 let detail = error.localizedDescription
                 DispatchQueue.main.async { [weak self] in
                     guard let self, self.preferences[keyPath: key] == wanted else { return }
@@ -286,6 +296,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         versionItem.isEnabled = false
         menu.addItem(versionItem)
         menu.addItem(.separator())
+
+        manualSearchMenuItem = NSMenuItem(title: "搜索单词…", action: #selector(openManualSearch), keyEquivalent: "")
+        manualSearchMenuItem.target = self
+        menu.addItem(manualSearchMenuItem)
 
         lookupMenuItem = NSMenuItem(title: "查询选中的文字", action: #selector(menuLookup), keyEquivalent: "")
         lookupMenuItem.target = self
@@ -365,7 +379,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(quit)
 
         let symbols: [(NSMenuItem, String)] = [
-            (lookupMenuItem, "text.magnifyingglass"), (translateMenuItem, "translate"),
+            (manualSearchMenuItem, "magnifyingglass"), (lookupMenuItem, "text.magnifyingglass"), (translateMenuItem, "translate"),
             (regionMenuItem, "viewfinder"), (subtitle, "captions.bubble"), (subtitleArea, "rectangle.dashed"),
             (clipboard, "clipboard"), (autoItem, "cursorarrow"), (notebook, "book.closed"),
             (settings, "gearshape"), (permissionItem, "hand.raised"), (diagnose, "stethoscope")
@@ -376,6 +390,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.delegate = self
         statusItem.menu = menu
+    }
+
+    @objc private func openManualSearch() {
+        if manualSearch == nil {
+            manualSearch = ManualSearchWindow { [weak self] text, screen in
+                self?.submitLookup(LookupRequest(text: text, trigger: .manualSearch, screen: screen))
+            }
+        }
+        if manualSearch?.window?.isVisible != true {
+            manualSearchGeneration &+= 1
+            panels.hide()
+            cancelActiveLookup()
+        }
+        manualSearch?.show()
     }
 
     @objc private func menuLookup() { triggerLookup(.menu) }
@@ -509,6 +537,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func submitLookup(_ request: LookupRequest) {
+        guard manualSearch?.window?.isVisible != true else { return }
         if request.trigger.isPassive,
            regionPicker.isPicking || subtitlePicker.isPicking || panels.isShowingSubtitle {
             return
@@ -543,10 +572,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func performLookup(_ trigger: LookupTrigger,
                                preferClipboard: Bool,
                                mode: LookupMode) async {
+        guard manualSearch?.window?.isVisible != true else { return }
+        let searchGeneration = manualSearchGeneration
         let clipboard = (NSPasteboard.general.string(forType: .string) ?? "")
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let trusted = Permissions.isAccessibilityTrusted
         let capture = preferClipboard ? nil : await SelectionCapture.read()
+        guard searchGeneration == manualSearchGeneration else { return }
         let selection = capture?.text
 
         var note: String?

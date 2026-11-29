@@ -53,6 +53,8 @@ public sealed class GlobalHotKeyManager : IDisposable
         TryRegister(HotKeyAction.Translate, preferences.TranslateHotKey, "翻译热键", conflicts);
         TryRegister(HotKeyAction.RegionOcr, preferences.RegionOcrHotKey, "区域取词热键", conflicts);
 
+        TryRegister(HotKeyAction.ManualSearch, preferences.ManualSearchHotKey, "搜索单词热键", conflicts);
+
         return conflicts;
     }
 
@@ -72,6 +74,8 @@ public sealed class GlobalHotKeyManager : IDisposable
             conflicts.Add($"{label} ({spec.Display}) 已被其他程序占用");
         }
     }
+
+    public bool IsRegistered(HotKeyAction action) => _registered.ContainsValue(action);
 
     public void UnregisterAll()
     {

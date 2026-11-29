@@ -15,6 +15,20 @@
 - 打包工作流若未从 tag 运行，或版本号无法解析为严格的 `x.y.z`，直接失败，不再回退到最近的 `v*` tag 继续构建
 - 打包完成后将安装包上传到 Release 草稿。新建草稿时正文留空，由维护者在公开发布前补写。补跑时可更新已有草稿的同名附件，并保留已写的正文
 
+## [0.6.0] - 2026-11-29
+
+### 手动搜索单词
+
+- macOS 按 `⌥⇧D`，Windows 按 `Alt+Shift+D`，也可以从菜单栏或托盘打开「搜索单词…」。输入后回车查看释义，按 `Esc` 取消。
+- 手动搜索沿用当前词典顺序。查词结果进入历史，跨日查询可进入近七天复习列表。原有选词查词仍用 `⌥D` 或 `Alt+D`。
+- macOS 可以在「设置 → 取词」改绑搜索快捷键。默认组合被占用时，仍可从菜单打开搜索。
+
+### 安装与验证
+
+- **macOS（Apple 芯片和 Intel）**。退出旧版后运行 PKG，或打开 DMG 并运行里面的同一个 PKG。
+- **Windows x64**。解压 ZIP 后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64）。Windows 的托盘、全局快捷键和焦点恢复仍待桌面实机验收。
+- 三种安装包均附带同名 SHA-256 校验文件。
+
 ## [0.5.2] - 2026-11-22
 
 本次为双端（macOS + Windows）全量缺陷修复版本，同时修正共享词库与词素数据，并统一双端版本号为 0.5.2。
@@ -69,7 +83,8 @@ macOS 应用首次发布。
 - 修复取词、翻译取消与密钥保存缺陷
 - 修正自动化权限状态码类型，消除 `AXPicker.describe` 中 bounds 命名歧义
 
-[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/shenziggy0/notchword/compare/v0.5.6...v0.6.0
 [0.5.2]: https://github.com/shenziggy0/notchword/compare/v0.1.1...v0.5.2
 [0.1.1]: https://github.com/shenziggy0/notchword/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/shenziggy0/notchword/releases/tag/v0.1.0
