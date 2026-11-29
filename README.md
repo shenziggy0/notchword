@@ -1,10 +1,10 @@
+<p align="center">
+  <img src="docs/images/logo.png" width="96" alt="Englishwords Logo">
+</p>
+
 # Englishwords
 
 **一款 macOS 刘海查词与翻译工具，也提供 Windows 版本。** 鼠标悬停、划词或快捷键即可查询单词；词根词缀拆解、上下文翻译和字幕查询帮助你在阅读与观看内容时理解英语。
-
-<p align="center">
-  <img src="docs/images/logo.png" width="96" alt="Englishwords">
-</p>
 
 <p align="center">
   <a href="https://github.com/shenziggy0/notchword/releases/latest">下载最新版</a>
