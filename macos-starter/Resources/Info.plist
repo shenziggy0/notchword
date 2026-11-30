@@ -19,9 +19,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.5.2</string>
+	<string>0.6.1</string>
 	<key>CFBundleVersion</key>
-	<string>7</string>
+	<string>13</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>15.0</string>
 	<key>LSUIElement</key>
@@ -36,7 +36,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Englishwords 0.5.2 — 自主实现，不复用第三方代码</string>
+	<string>Copyright © 2026 shenziggy0</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>用于连接你配置的本地或局域网翻译服务端点。</string>
 	<key>NSScreenCaptureUsageDescription</key>

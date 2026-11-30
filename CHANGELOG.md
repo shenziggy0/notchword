@@ -15,6 +15,25 @@
 - 打包工作流若未从 tag 运行，或版本号无法解析为严格的 `x.y.z`，直接失败，不再回退到最近的 `v*` tag 继续构建
 - 打包完成后将安装包上传到 Release 草稿。新建草稿时正文留空，由维护者在公开发布前补写。补跑时可更新已有草稿的同名附件，并保留已写的正文
 
+## [0.6.1] - 2026-11-30
+
+本次发布 macOS Universal 版，支持 Apple 芯片和 Intel Mac，最低要求 macOS 15。
+
+### Added
+
+- 新增离线中文搜词。启用内置词库后，从「搜索单词…」输入“苹果”可找到 `apple`，输入“放弃”可从多个英文候选中选择。支持方向键、回车和鼠标选词，确认词条后记录一次查询历史。
+- 随包加入 912 条美式英语真人录音，覆盖词频前 1,000 词中的 775 个。自动音色优先播放录音，其余词使用本机英语语音。用户选定的系统音色与语速继续生效。
+
+### Changed
+
+- 更新 README 的核心功能、许可与下载入口。Windows 用户可从 [v0.6.0 发布页](https://github.com/shenziggy0/notchword/releases/tag/v0.6.0) 获取对应 ZIP。
+- macOS 安装包附项目 MIT 许可、ECDICT 许可原文及逐条录音来源。安装包比上一版增加约 8.1 MiB。
+
+### 安装与验证
+
+- 退出旧版后运行 PKG，或打开 DMG 并运行其中的 PKG。两种下载均附同名 SHA-256 校验文件。
+- macOS 39 项测试通过，实测了离线中文搜词、键盘选词、语音切换和系统英语回退。
+
 ## [0.6.0] - 2026-11-29
 
 ### 手动搜索单词
@@ -83,7 +102,8 @@ macOS 应用首次发布。
 - 修复取词、翻译取消与密钥保存缺陷
 - 修正自动化权限状态码类型，消除 `AXPicker.describe` 中 bounds 命名歧义
 
-[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/shenziggy0/notchword/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/shenziggy0/notchword/compare/v0.5.6...v0.6.0
 [0.5.2]: https://github.com/shenziggy0/notchword/compare/v0.1.1...v0.5.2
 [0.1.1]: https://github.com/shenziggy0/notchword/compare/v0.1.0...v0.1.1
