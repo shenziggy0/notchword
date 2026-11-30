@@ -33,6 +33,43 @@ enum AppResources {
         locate("lucide.ttf")
     }
 
+    struct PronunciationCatalog {
+        private struct Manifest: Decodable {
+            struct Recording: Decodable { let file: String }
+            let recordings: [String: Recording]
+        }
+
+        private let directory: URL
+        private let manifest: Manifest
+
+        init(manifestURL: URL) throws {
+            directory = manifestURL.deletingLastPathComponent()
+            manifest = try JSONDecoder().decode(Manifest.self, from: Data(contentsOf: manifestURL))
+        }
+
+        func url(for word: String) -> URL? {
+            guard let recording = manifest.recordings[word.lowercased()],
+                  recording.file == "\(word.lowercased()).m4a",
+                  recording.file == URL(fileURLWithPath: recording.file).lastPathComponent else { return nil }
+            let url = directory.appendingPathComponent(recording.file)
+            return FileManager.default.fileExists(atPath: url.path) ? url : nil
+        }
+    }
+
+    private static let pronunciationCatalog: PronunciationCatalog? = {
+        guard let url = locate("Pronunciations/manifest.json") else { return nil }
+        do {
+            return try PronunciationCatalog(manifestURL: url)
+        } catch {
+            FileLog.write("随包发音清单无法读取：\(error.localizedDescription)")
+            return nil
+        }
+    }()
+
+    static func pronunciationURL(for word: String) -> URL? {
+        pronunciationCatalog?.url(for: word)
+    }
+
     private static func locate(_ name: String, override: String? = nil) -> URL? {
         if let override, let raw = ProcessInfo.processInfo.environment[override], !raw.isEmpty {
             let url = URL(fileURLWithPath: raw)

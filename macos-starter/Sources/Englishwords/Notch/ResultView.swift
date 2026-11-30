@@ -1,58 +1,8 @@
 import AppKit
-import AVFoundation
 import SwiftUI
 
 // Command Line Tools 不带 SwiftUI 宏插件，直接引用 State 属性包装器。
 private typealias ResultViewState<Value> = State<Value>
-
-/// 朗读：由稳定生命周期对象持有，按实际完成回调更新状态。
-final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
-
-    static let shared = Speaker()
-
-    @Published fileprivate(set) var speaking = false
-
-    private let synthesizer = AVSpeechSynthesizer()
-    private var currentUtterance: AVSpeechUtterance?
-
-    override init() {
-        super.init()
-        synthesizer.delegate = self
-    }
-
-    func speak(_ text: String, voiceID: String = "", rate: Double = 0.48) {
-        guard !text.isEmpty else { return }
-        if speaking {
-            currentUtterance = nil
-            synthesizer.stopSpeaking(at: .immediate)
-            speaking = false
-            return
-        }
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(identifier: voiceID) ?? AVSpeechSynthesisVoice(language: "en-US")
-        utterance.rate = Float(min(0.65, max(0.15, rate)))
-        currentUtterance = utterance
-        synthesizer.speak(utterance)
-        speaking = true
-    }
-
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        finish(utterance)
-    }
-
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        finish(utterance)
-    }
-
-    /// 只有当前那次朗读结束才重置状态，避免旧的回调把新朗读的图标误置为停止。
-    private func finish(_ utterance: AVSpeechUtterance) {
-        DispatchQueue.main.async {
-            guard utterance === self.currentUtterance else { return }
-            self.currentUtterance = nil
-            self.speaking = false
-        }
-    }
-}
 
 /// 顶部留出摄像头空间。长释义只滚动下方文字，内容始终与屏幕边缘对齐。
 struct NotchViewport<Content: View>: View {
@@ -263,6 +213,11 @@ struct ResultView: View {
                     .lineSpacing(4).fixedSize(horizontal: false, vertical: true).padding(.top, 12)
                     .accessibilityFocused($accessibilityFocus, equals: .definition)
             } else {
+                if speaker.failedWord == (result.title.isEmpty ? result.input : result.title) {
+                    Text(Speaker.failureMessage)
+                        .font(.callout).foregroundStyle(Lexicon.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 header(result)
                 if let phrase = result.phrase {
                     Text(phrase).foregroundStyle(Lexicon.link).padding(.top, 8)
@@ -321,7 +276,9 @@ struct ResultView: View {
     }
 
     private func sourceLine(_ result: LookupResult) -> some View {
-        HStack(spacing: 7) {
+        let word = result.title.isEmpty ? result.input : result.title
+        let speaking = speaker.playingWord == word
+        return HStack(spacing: 7) {
             Image(systemName: stateSymbol).foregroundStyle(Lexicon.link).accessibilityHidden(true)
             Text(result.source)
                 .accessibilityFocused($accessibilityFocus, equals: result.kind == .sentence ? .heading : .source)
@@ -331,13 +288,13 @@ struct ResultView: View {
                 .accessibilityFocused($accessibilityFocus, equals: .trigger)
             if result.kind != .sentence {
                 Button {
-                    speaker.speak(result.title.isEmpty ? result.input : result.title, voiceID: speechVoice, rate: speechRate)
+                    speaker.speak(word, voiceID: speechVoice, rate: speechRate)
                 } label: {
-                    LexiconIcon(speaker.speaking ? .stop : .volume, size: 17)
+                    LexiconIcon(speaking ? .stop : .volume, size: 17)
                 }
-                .buttonStyle(LexiconIconButtonStyle(active: speaker.speaking))
-                .help(speaker.speaking ? "停止朗读" : "朗读单词")
-                .accessibilityLabel(speaker.speaking ? "停止朗读" : "朗读单词")
+                .buttonStyle(LexiconIconButtonStyle(active: speaking))
+                .help(speaking ? "停止朗读" : "朗读单词")
+                .accessibilityLabel(speaking ? "停止朗读" : "朗读单词")
                 .accessibilityFocused($accessibilityFocus, equals: .speech)
                 if state.request.trigger != .example, let notebook, let word = result.notebookWord {
                     NotebookStar(model: notebook, word: word)

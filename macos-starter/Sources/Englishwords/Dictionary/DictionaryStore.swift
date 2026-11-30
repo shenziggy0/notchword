@@ -83,6 +83,17 @@ final class DictionaryStore: @unchecked Sendable {
         }
     }
 
+    func searchChineseAsync(_ keyword: String) async throws -> [ChineseWordMatch] {
+        try Task.checkCancellation()
+        let matches = try await withCheckedThrowingContinuation { continuation in
+            queue.async {
+                continuation.resume(with: Result { try self.searchChinese(keyword) })
+            }
+        }
+        try Task.checkCancellation()
+        return matches
+    }
+
     func morphologyAsync(_ word: String) async -> Morphology? {
         await withCheckedContinuation { continuation in
             queue.async { continuation.resume(returning: self.morphologySync(word.lowercased())) }
@@ -114,6 +125,49 @@ final class DictionaryStore: @unchecked Sendable {
     }
 
     // MARK: - 实现
+
+    private func searchChinese(_ keyword: String) throws -> [ChineseWordMatch] {
+        guard TextFilter.classifyChineseSearch(keyword) == .keyword else { return [] }
+        if let openError { throw openError }
+        guard let db else { throw DictionaryError.unavailable("词库未打开") }
+        guard tableExists(db, "zh_glosses") else {
+            throw DictionaryError.schema("当前词库缺少中文索引")
+        }
+        // 先为每个词头选出最佳义项，再对不同词头取前八项。
+        let stmt = try SQLite.prepare(db, """
+            WITH matches AS (
+                SELECT word, gloss, sense_order, line_no, gloss <> ?1 AS prefix_match,
+                       ROW_NUMBER() OVER (PARTITION BY word ORDER BY gloss <> ?1, sense_order, gloss) AS rank
+                FROM zh_glosses WHERE gloss GLOB ?2
+            )
+            SELECT m.word, m.gloss, m.line_no, w.translation
+            FROM matches m JOIN words w ON w.word = m.word
+            WHERE m.rank = 1
+            ORDER BY m.prefix_match, m.sense_order,
+                     CASE WHEN w.frq > 0 THEN w.frq ELSE 2147483647 END, m.word
+            LIMIT 8
+            """)
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, keyword, -1, SQLITE_TRANSIENT)
+        sqlite3_bind_text(stmt, 2, keyword + "*", -1, SQLITE_TRANSIENT)
+
+        var matches: [ChineseWordMatch] = []
+        while true {
+            switch sqlite3_step(stmt) {
+            case SQLITE_ROW:
+                let word = String(cString: sqlite3_column_text(stmt, 0))
+                let gloss = String(cString: sqlite3_column_text(stmt, 1))
+                let line = Int(sqlite3_column_int(stmt, 2))
+                let translation = String(cString: sqlite3_column_text(stmt, 3)).components(separatedBy: "\n")
+                let summary = translation.indices.contains(line) ? translation[line] : gloss
+                matches.append(ChineseWordMatch(word: word, gloss: gloss, summary: summary))
+            case SQLITE_DONE:
+                return matches
+            default:
+                throw DictionaryError.query(String(cString: sqlite3_errmsg(db)))
+            }
+        }
+    }
 
     private func findEntry(_ word: String) throws -> Entry? {
         if let openError { throw openError }

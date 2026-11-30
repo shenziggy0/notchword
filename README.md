@@ -23,6 +23,8 @@
 | 刘海 / 桌面查词 | macOS 刘海面板；Windows 提供对应桌面查词体验 |
 | 自动取词 | 鼠标悬停、拖选后查询；也可通过快捷键主动查词或翻译 |
 | 词典查询 | 内置词库、屈折变化还原、StarDict 导入和词典排序 |
+| 中文搜词（macOS） | 启用内置词库，在「搜索单词…」输入中文释义并回车，再选择英文词条 |
+| 真人发音（macOS） | 自动音色优先播放随包录音，其余单词使用本机英语声音 |
 | 词根词缀 | 拆解词素、展示词源，帮助理解单词构成 |
 | 翻译 | macOS 优先使用 Apple 本地翻译；可选配置联网翻译服务 |
 | 字幕与区域取词 | 字幕查询、上下句导航、双语显示；支持屏幕区域 OCR |
@@ -46,7 +48,7 @@
 | 平台 | 安装包 | 备注 |
 | --- | --- | --- |
 | macOS（Apple Silicon / Intel） | Universal DMG 或 PKG | 安装前退出旧版；安装后首次启动可能需要重新授权 |
-| Windows x64 | ZIP | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
+| Windows x64 | [v0.6.0 ZIP](https://github.com/shenziggy0/notchword/releases/tag/v0.6.0) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
 
 安装包附带 SHA-256 校验文件。macOS 需要 **macOS 15+** 和 Xcode Command Line Tools 才能从源码构建；Windows 构建使用 .NET 8。
 
@@ -118,5 +120,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
 | 项目代码 | 本项目 | MIT |
 | 内置英语词典 | ECDICT | MIT |
 | 词根词缀整理数据 | 本项目整理 | CC BY-SA 4.0 |
+| 美式英语单词发音 | Wikimedia Commons（Dvortygirl） | CC BY-SA 3.0 |
 
 完整第三方组件与数据来源见 [THIRD-PARTY-NOTICES.md](macos-starter/Sources/Englishwords/Resources/THIRD-PARTY-NOTICES.md)。Dipword 为专有软件，其代码、图标和 UI 素材均未用于本项目。

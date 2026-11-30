@@ -394,9 +394,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openManualSearch() {
         if manualSearch == nil {
-            manualSearch = ManualSearchWindow { [weak self] text, screen in
-                self?.submitLookup(LookupRequest(text: text, trigger: .manualSearch, screen: screen))
-            }
+            manualSearch = ManualSearchWindow(
+                chineseSearchEnabled: { [preferences] in
+                    preferences.dictionarySources.contains { $0.kind == .builtin && $0.enabled }
+                },
+                searchChinese: { [store] keyword in try await store.searchChineseAsync(keyword) },
+                submit: { [weak self] text, screen in
+                    self?.submitLookup(LookupRequest(text: text, trigger: .manualSearch, screen: screen))
+                }
+            )
         }
         if manualSearch?.window?.isVisible != true {
             manualSearchGeneration &+= 1

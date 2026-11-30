@@ -1,0 +1,3659 @@
+{
+  "locale": "en-US",
+  "author": "Dvortygirl",
+  "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+  "copyright": "Copyright © 2004–2007 Dvortygirl",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "changes": "Converted to mono AAC in an M4A container at 64 kbps. No editing of speech or timing.",
+  "recordings": {
+    "abandon": {
+      "file": "abandon.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-abandon.ogg"
+    },
+    "able": {
+      "file": "able.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-able.ogg"
+    },
+    "about": {
+      "file": "about.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-about.ogg"
+    },
+    "above": {
+      "file": "above.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-above.ogg"
+    },
+    "accept": {
+      "file": "accept.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-accept.ogg"
+    },
+    "access": {
+      "file": "access.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-access.ogg"
+    },
+    "according": {
+      "file": "according.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-according.ogg"
+    },
+    "account": {
+      "file": "account.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-account.ogg"
+    },
+    "achieve": {
+      "file": "achieve.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-achieve.ogg"
+    },
+    "across": {
+      "file": "across.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-across.ogg"
+    },
+    "act": {
+      "file": "act.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-act.ogg"
+    },
+    "action": {
+      "file": "action.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-action.ogg"
+    },
+    "activity": {
+      "file": "activity.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-activity.ogg"
+    },
+    "add": {
+      "file": "add.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-add.ogg"
+    },
+    "additional": {
+      "file": "additional.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-additional.ogg"
+    },
+    "adult": {
+      "file": "adult.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-adult.ogg"
+    },
+    "advantage": {
+      "file": "advantage.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-advantage.ogg"
+    },
+    "after": {
+      "file": "after.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-after.ogg"
+    },
+    "afternoon": {
+      "file": "afternoon.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-afternoon.ogg"
+    },
+    "again": {
+      "file": "again.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-again.ogg"
+    },
+    "against": {
+      "file": "against.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-against.ogg"
+    },
+    "agent": {
+      "file": "agent.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-agent.ogg"
+    },
+    "ago": {
+      "file": "ago.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ago.ogg"
+    },
+    "agree": {
+      "file": "agree.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-agree.ogg"
+    },
+    "agreement": {
+      "file": "agreement.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-agreement.ogg"
+    },
+    "ahead": {
+      "file": "ahead.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ahead.ogg"
+    },
+    "air": {
+      "file": "air.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-air.ogg"
+    },
+    "all": {
+      "file": "all.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-all.ogg"
+    },
+    "allow": {
+      "file": "allow.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-allow.ogg"
+    },
+    "alone": {
+      "file": "alone.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-alone.ogg"
+    },
+    "along": {
+      "file": "along.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-along.ogg"
+    },
+    "also": {
+      "file": "also.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-also.ogg"
+    },
+    "always": {
+      "file": "always.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-always.ogg"
+    },
+    "am": {
+      "file": "am.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-am.ogg"
+    },
+    "among": {
+      "file": "among.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-among.ogg"
+    },
+    "amount": {
+      "file": "amount.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-amount.ogg"
+    },
+    "and": {
+      "file": "and.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-and.ogg"
+    },
+    "animal": {
+      "file": "animal.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-animal.ogg"
+    },
+    "another": {
+      "file": "another.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-another.ogg"
+    },
+    "answer": {
+      "file": "answer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-answer.ogg"
+    },
+    "any": {
+      "file": "any.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-any.ogg"
+    },
+    "anyone": {
+      "file": "anyone.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-anyone.ogg"
+    },
+    "anything": {
+      "file": "anything.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-anything.ogg"
+    },
+    "apartment": {
+      "file": "apartment.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-apartment.ogg"
+    },
+    "appear": {
+      "file": "appear.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-appear.ogg"
+    },
+    "apple": {
+      "file": "apple.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-apple.ogg"
+    },
+    "apply": {
+      "file": "apply.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-apply.ogg"
+    },
+    "approach": {
+      "file": "approach.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-approach.ogg"
+    },
+    "area": {
+      "file": "area.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-area.ogg"
+    },
+    "argue": {
+      "file": "argue.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-argue.ogg"
+    },
+    "argument": {
+      "file": "argument.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-argument.ogg"
+    },
+    "arm": {
+      "file": "arm.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-arm.ogg"
+    },
+    "around": {
+      "file": "around.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-around.ogg"
+    },
+    "art": {
+      "file": "art.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-art.ogg"
+    },
+    "article": {
+      "file": "article.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-article.ogg"
+    },
+    "artist": {
+      "file": "artist.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-artist.ogg"
+    },
+    "ask": {
+      "file": "ask.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ask.ogg"
+    },
+    "at": {
+      "file": "at.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-at.ogg"
+    },
+    "attack": {
+      "file": "attack.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-attack.ogg"
+    },
+    "attempt": {
+      "file": "attempt.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-attempt.ogg"
+    },
+    "attend": {
+      "file": "attend.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-attend.ogg"
+    },
+    "attention": {
+      "file": "attention.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-attention.ogg"
+    },
+    "attitude": {
+      "file": "attitude.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-attitude.ogg"
+    },
+    "audience": {
+      "file": "audience.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-audience.ogg"
+    },
+    "author": {
+      "file": "author.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-author.ogg"
+    },
+    "authority": {
+      "file": "authority.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-authority.ogg"
+    },
+    "available": {
+      "file": "available.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-available.ogg"
+    },
+    "average": {
+      "file": "average.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-average.ogg"
+    },
+    "avoid": {
+      "file": "avoid.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-avoid.ogg"
+    },
+    "away": {
+      "file": "away.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-away.ogg"
+    },
+    "baby": {
+      "file": "baby.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-baby.ogg"
+    },
+    "back": {
+      "file": "back.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-back.ogg"
+    },
+    "bad": {
+      "file": "bad.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bad.ogg"
+    },
+    "bag": {
+      "file": "bag.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bag.ogg"
+    },
+    "ball": {
+      "file": "ball.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ball.ogg"
+    },
+    "banana": {
+      "file": "banana.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-banana.ogg"
+    },
+    "band": {
+      "file": "band.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-band.ogg"
+    },
+    "bank": {
+      "file": "bank.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bank.ogg"
+    },
+    "bar": {
+      "file": "bar.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bar.ogg"
+    },
+    "base": {
+      "file": "base.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-base.ogg"
+    },
+    "battle": {
+      "file": "battle.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-battle.ogg"
+    },
+    "be": {
+      "file": "be.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-be.ogg"
+    },
+    "beat": {
+      "file": "beat.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-beat.ogg"
+    },
+    "beautiful": {
+      "file": "beautiful.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-beautiful.ogg"
+    },
+    "because": {
+      "file": "because.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-because.ogg"
+    },
+    "become": {
+      "file": "become.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-become.ogg"
+    },
+    "bed": {
+      "file": "bed.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg"
+    },
+    "begin": {
+      "file": "begin.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-begin.ogg"
+    },
+    "beginning": {
+      "file": "beginning.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-beginning.ogg"
+    },
+    "behind": {
+      "file": "behind.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-behind.ogg"
+    },
+    "believe": {
+      "file": "believe.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-believe.ogg"
+    },
+    "benefit": {
+      "file": "benefit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-benefit.ogg"
+    },
+    "best": {
+      "file": "best.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-best.ogg"
+    },
+    "better": {
+      "file": "better.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-better.ogg"
+    },
+    "between": {
+      "file": "between.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-between.ogg"
+    },
+    "beyond": {
+      "file": "beyond.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-beyond.ogg"
+    },
+    "big": {
+      "file": "big.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-big.ogg"
+    },
+    "bird": {
+      "file": "bird.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bird.ogg"
+    },
+    "bit": {
+      "file": "bit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bit.ogg"
+    },
+    "block": {
+      "file": "block.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-block.ogg"
+    },
+    "blood": {
+      "file": "blood.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-blood.ogg"
+    },
+    "blue": {
+      "file": "blue.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-blue.ogg"
+    },
+    "boat": {
+      "file": "boat.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-boat.ogg"
+    },
+    "body": {
+      "file": "body.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-body.ogg"
+    },
+    "book": {
+      "file": "book.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-book.ogg"
+    },
+    "born": {
+      "file": "born.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-born.ogg"
+    },
+    "both": {
+      "file": "both.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-both.ogg"
+    },
+    "box": {
+      "file": "box.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-box.ogg"
+    },
+    "boy": {
+      "file": "boy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-boy.ogg"
+    },
+    "brain": {
+      "file": "brain.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-brain.ogg"
+    },
+    "bright": {
+      "file": "bright.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bright.ogg"
+    },
+    "bring": {
+      "file": "bring.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-bring.ogg"
+    },
+    "brother": {
+      "file": "brother.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-brother.ogg"
+    },
+    "build": {
+      "file": "build.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-build.ogg"
+    },
+    "building": {
+      "file": "building.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-building.ogg"
+    },
+    "business": {
+      "file": "business.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-business.ogg"
+    },
+    "but": {
+      "file": "but.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-but.ogg"
+    },
+    "buy": {
+      "file": "buy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-buy.ogg"
+    },
+    "by": {
+      "file": "by.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-by.ogg"
+    },
+    "camera": {
+      "file": "camera.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-camera.ogg"
+    },
+    "camp": {
+      "file": "camp.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-camp.ogg"
+    },
+    "campaign": {
+      "file": "campaign.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-campaign.ogg"
+    },
+    "can": {
+      "file": "can.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-can.ogg"
+    },
+    "candidate": {
+      "file": "candidate.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-candidate.ogg"
+    },
+    "capital": {
+      "file": "capital.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-capital.ogg"
+    },
+    "car": {
+      "file": "car.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-car.ogg"
+    },
+    "card": {
+      "file": "card.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-card.ogg"
+    },
+    "care": {
+      "file": "care.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-care.ogg"
+    },
+    "career": {
+      "file": "career.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-career.ogg"
+    },
+    "case": {
+      "file": "case.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-case.ogg"
+    },
+    "catch": {
+      "file": "catch.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-catch.ogg"
+    },
+    "center": {
+      "file": "center.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-center.ogg"
+    },
+    "central": {
+      "file": "central.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-central.ogg"
+    },
+    "century": {
+      "file": "century.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-century.ogg"
+    },
+    "certain": {
+      "file": "certain.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-certain.ogg"
+    },
+    "certainly": {
+      "file": "certainly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-certainly.ogg"
+    },
+    "chair": {
+      "file": "chair.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-chair.ogg"
+    },
+    "chance": {
+      "file": "chance.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-chance.ogg"
+    },
+    "change": {
+      "file": "change.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-change.ogg"
+    },
+    "character": {
+      "file": "character.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-character.ogg"
+    },
+    "charge": {
+      "file": "charge.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-charge.ogg"
+    },
+    "check": {
+      "file": "check.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-check.ogg"
+    },
+    "child": {
+      "file": "child.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-child.ogg"
+    },
+    "choose": {
+      "file": "choose.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-choose.ogg"
+    },
+    "church": {
+      "file": "church.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-church.ogg"
+    },
+    "citizen": {
+      "file": "citizen.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-citizen.ogg"
+    },
+    "civil": {
+      "file": "civil.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-civil.ogg"
+    },
+    "claim": {
+      "file": "claim.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-claim.ogg"
+    },
+    "class": {
+      "file": "class.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-class.ogg"
+    },
+    "clear": {
+      "file": "clear.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-clear.ogg"
+    },
+    "clearly": {
+      "file": "clearly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-clearly.ogg"
+    },
+    "club": {
+      "file": "club.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-club.ogg"
+    },
+    "cold": {
+      "file": "cold.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cold.ogg"
+    },
+    "collection": {
+      "file": "collection.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-collection.ogg"
+    },
+    "college": {
+      "file": "college.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-college.ogg"
+    },
+    "color": {
+      "file": "color.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-color.ogg"
+    },
+    "come": {
+      "file": "come.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-come.ogg"
+    },
+    "comfortable": {
+      "file": "comfortable.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-comfortable.ogg"
+    },
+    "commercial": {
+      "file": "commercial.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-commercial.ogg"
+    },
+    "common": {
+      "file": "common.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-common.ogg"
+    },
+    "communication": {
+      "file": "communication.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-communication.ogg"
+    },
+    "community": {
+      "file": "community.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-community.ogg"
+    },
+    "company": {
+      "file": "company.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-company.ogg"
+    },
+    "complete": {
+      "file": "complete.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-complete.ogg"
+    },
+    "completely": {
+      "file": "completely.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-completely.ogg"
+    },
+    "computer": {
+      "file": "computer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-computer.ogg"
+    },
+    "concerned": {
+      "file": "concerned.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-concerned.ogg"
+    },
+    "condition": {
+      "file": "condition.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-condition.ogg"
+    },
+    "consider": {
+      "file": "consider.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-consider.ogg"
+    },
+    "continue": {
+      "file": "continue.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-continue.ogg"
+    },
+    "contribute": {
+      "file": "contribute.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-contribute.ogg"
+    },
+    "control": {
+      "file": "control.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-control.ogg"
+    },
+    "conversation": {
+      "file": "conversation.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-conversation.ogg"
+    },
+    "corner": {
+      "file": "corner.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-corner.ogg"
+    },
+    "cost": {
+      "file": "cost.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cost.ogg"
+    },
+    "could": {
+      "file": "could.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-could.ogg"
+    },
+    "country": {
+      "file": "country.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-country.ogg"
+    },
+    "couple": {
+      "file": "couple.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-couple.ogg"
+    },
+    "course": {
+      "file": "course.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-course.ogg"
+    },
+    "court": {
+      "file": "court.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-court.ogg"
+    },
+    "create": {
+      "file": "create.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-create.ogg"
+    },
+    "credit": {
+      "file": "credit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-credit.ogg"
+    },
+    "crime": {
+      "file": "crime.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-crime.ogg"
+    },
+    "crisis": {
+      "file": "crisis.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-crisis.ogg"
+    },
+    "critical": {
+      "file": "critical.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-critical.ogg"
+    },
+    "culture": {
+      "file": "culture.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-culture.ogg"
+    },
+    "current": {
+      "file": "current.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-current.ogg"
+    },
+    "cut": {
+      "file": "cut.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cut.ogg"
+    },
+    "dark": {
+      "file": "dark.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-dark.ogg"
+    },
+    "date": {
+      "file": "date.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-date.ogg"
+    },
+    "daughter": {
+      "file": "daughter.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-daughter.ogg"
+    },
+    "dead": {
+      "file": "dead.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-dead.ogg"
+    },
+    "deal": {
+      "file": "deal.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-deal.ogg"
+    },
+    "death": {
+      "file": "death.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-death.ogg"
+    },
+    "debate": {
+      "file": "debate.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-debate.ogg"
+    },
+    "decade": {
+      "file": "decade.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-decade.ogg"
+    },
+    "decide": {
+      "file": "decide.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-decide.ogg"
+    },
+    "decision": {
+      "file": "decision.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-decision.ogg"
+    },
+    "deep": {
+      "file": "deep.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-deep.ogg"
+    },
+    "degree": {
+      "file": "degree.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-degree.ogg"
+    },
+    "demand": {
+      "file": "demand.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-demand.ogg"
+    },
+    "describe": {
+      "file": "describe.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-describe.ogg"
+    },
+    "design": {
+      "file": "design.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-design.ogg"
+    },
+    "despite": {
+      "file": "despite.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-despite.ogg"
+    },
+    "detail": {
+      "file": "detail.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-detail.ogg"
+    },
+    "determine": {
+      "file": "determine.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-determine.ogg"
+    },
+    "develop": {
+      "file": "develop.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-develop.ogg"
+    },
+    "development": {
+      "file": "development.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-development.ogg"
+    },
+    "die": {
+      "file": "die.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-die.ogg"
+    },
+    "difference": {
+      "file": "difference.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-difference.ogg"
+    },
+    "different": {
+      "file": "different.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-different.ogg"
+    },
+    "difficult": {
+      "file": "difficult.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-difficult.ogg"
+    },
+    "dinner": {
+      "file": "dinner.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-dinner.ogg"
+    },
+    "direction": {
+      "file": "direction.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-direction.ogg"
+    },
+    "directly": {
+      "file": "directly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-directly.ogg"
+    },
+    "discover": {
+      "file": "discover.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-discover.ogg"
+    },
+    "discuss": {
+      "file": "discuss.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-discuss.ogg"
+    },
+    "discussion": {
+      "file": "discussion.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-discussion.ogg"
+    },
+    "disease": {
+      "file": "disease.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-disease.ogg"
+    },
+    "distance": {
+      "file": "distance.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-distance.ogg"
+    },
+    "district": {
+      "file": "district.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-district.ogg"
+    },
+    "doctor": {
+      "file": "doctor.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-doctor.ogg"
+    },
+    "dog": {
+      "file": "dog.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-dog.ogg"
+    },
+    "door": {
+      "file": "door.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-door.ogg"
+    },
+    "down": {
+      "file": "down.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-down.ogg"
+    },
+    "dozen": {
+      "file": "dozen.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-dozen.ogg"
+    },
+    "draw": {
+      "file": "draw.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-draw.ogg"
+    },
+    "dream": {
+      "file": "dream.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-dream.ogg"
+    },
+    "drink": {
+      "file": "drink.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-drink.ogg"
+    },
+    "drive": {
+      "file": "drive.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-drive.ogg"
+    },
+    "driver": {
+      "file": "driver.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-driver.ogg"
+    },
+    "drop": {
+      "file": "drop.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-drop.ogg"
+    },
+    "drug": {
+      "file": "drug.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-drug.ogg"
+    },
+    "during": {
+      "file": "during.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-during.ogg"
+    },
+    "each": {
+      "file": "each.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-each.ogg"
+    },
+    "early": {
+      "file": "early.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-early.ogg"
+    },
+    "earn": {
+      "file": "earn.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-earn.ogg"
+    },
+    "easily": {
+      "file": "easily.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-easily.ogg"
+    },
+    "east": {
+      "file": "east.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-east.ogg"
+    },
+    "easy": {
+      "file": "easy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-easy.ogg"
+    },
+    "eat": {
+      "file": "eat.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-eat.ogg"
+    },
+    "economy": {
+      "file": "economy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-economy.ogg"
+    },
+    "edge": {
+      "file": "edge.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-edge.ogg"
+    },
+    "education": {
+      "file": "education.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-education.ogg"
+    },
+    "effect": {
+      "file": "effect.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-effect.ogg"
+    },
+    "effort": {
+      "file": "effort.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-effort.ogg"
+    },
+    "element": {
+      "file": "element.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-element.ogg"
+    },
+    "else": {
+      "file": "else.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-else.ogg"
+    },
+    "employee": {
+      "file": "employee.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-employee.ogg"
+    },
+    "end": {
+      "file": "end.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-end.ogg"
+    },
+    "energy": {
+      "file": "energy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-energy.ogg"
+    },
+    "enjoy": {
+      "file": "enjoy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-enjoy.ogg"
+    },
+    "enough": {
+      "file": "enough.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-enough.ogg"
+    },
+    "entire": {
+      "file": "entire.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-entire.ogg"
+    },
+    "especially": {
+      "file": "especially.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-especially.ogg"
+    },
+    "even": {
+      "file": "even.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-even.ogg"
+    },
+    "event": {
+      "file": "event.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-event.ogg"
+    },
+    "ever": {
+      "file": "ever.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ever.ogg"
+    },
+    "every": {
+      "file": "every.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-every.ogg"
+    },
+    "everybody": {
+      "file": "everybody.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-everybody.ogg"
+    },
+    "everyone": {
+      "file": "everyone.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-everyone.ogg"
+    },
+    "everything": {
+      "file": "everything.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-everything.ogg"
+    },
+    "exactly": {
+      "file": "exactly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-exactly.ogg"
+    },
+    "exist": {
+      "file": "exist.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-exist.ogg"
+    },
+    "expect": {
+      "file": "expect.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-expect.ogg"
+    },
+    "experience": {
+      "file": "experience.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-experience.ogg"
+    },
+    "expert": {
+      "file": "expert.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-expert.ogg"
+    },
+    "explain": {
+      "file": "explain.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-explain.ogg"
+    },
+    "express": {
+      "file": "express.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-express.ogg"
+    },
+    "face": {
+      "file": "face.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-face.ogg"
+    },
+    "factor": {
+      "file": "factor.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-factor.ogg"
+    },
+    "fail": {
+      "file": "fail.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fail.ogg"
+    },
+    "faith": {
+      "file": "faith.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-faith.ogg"
+    },
+    "fall": {
+      "file": "fall.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fall.ogg"
+    },
+    "family": {
+      "file": "family.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-family.ogg"
+    },
+    "far": {
+      "file": "far.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-far.ogg"
+    },
+    "farm": {
+      "file": "farm.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-farm.ogg"
+    },
+    "father": {
+      "file": "father.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-father.ogg"
+    },
+    "fear": {
+      "file": "fear.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fear.ogg"
+    },
+    "feature": {
+      "file": "feature.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-feature.ogg"
+    },
+    "feed": {
+      "file": "feed.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-feed.ogg"
+    },
+    "feel": {
+      "file": "feel.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-feel.ogg"
+    },
+    "feeling": {
+      "file": "feeling.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-feeling.ogg"
+    },
+    "few": {
+      "file": "few.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-few.ogg"
+    },
+    "field": {
+      "file": "field.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-field.ogg"
+    },
+    "figure": {
+      "file": "figure.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-figure.ogg"
+    },
+    "fill": {
+      "file": "fill.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fill.ogg"
+    },
+    "final": {
+      "file": "final.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-final.ogg"
+    },
+    "finally": {
+      "file": "finally.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-finally.ogg"
+    },
+    "find": {
+      "file": "find.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-find.ogg"
+    },
+    "fine": {
+      "file": "fine.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fine.ogg"
+    },
+    "finger": {
+      "file": "finger.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-finger.ogg"
+    },
+    "finish": {
+      "file": "finish.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-finish.ogg"
+    },
+    "fire": {
+      "file": "fire.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fire.ogg"
+    },
+    "firm": {
+      "file": "firm.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-firm.ogg"
+    },
+    "first": {
+      "file": "first.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-first.ogg"
+    },
+    "flight": {
+      "file": "flight.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-flight.ogg"
+    },
+    "floor": {
+      "file": "floor.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-floor.ogg"
+    },
+    "follow": {
+      "file": "follow.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-follow.ogg"
+    },
+    "foot": {
+      "file": "foot.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-foot.ogg"
+    },
+    "for": {
+      "file": "for.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-for.ogg"
+    },
+    "force": {
+      "file": "force.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-force.ogg"
+    },
+    "foreign": {
+      "file": "foreign.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-foreign.ogg"
+    },
+    "forget": {
+      "file": "forget.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-forget.ogg"
+    },
+    "form": {
+      "file": "form.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-form.ogg"
+    },
+    "former": {
+      "file": "former.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-former.ogg"
+    },
+    "forward": {
+      "file": "forward.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-forward.ogg"
+    },
+    "freedom": {
+      "file": "freedom.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-freedom.ogg"
+    },
+    "fresh": {
+      "file": "fresh.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fresh.ogg"
+    },
+    "friend": {
+      "file": "friend.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-friend.ogg"
+    },
+    "from": {
+      "file": "from.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-from.ogg"
+    },
+    "front": {
+      "file": "front.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-front.ogg"
+    },
+    "full": {
+      "file": "full.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-full.ogg"
+    },
+    "future": {
+      "file": "future.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-future.ogg"
+    },
+    "gain": {
+      "file": "gain.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-gain.ogg"
+    },
+    "game": {
+      "file": "game.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-game.ogg"
+    },
+    "generally": {
+      "file": "generally.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-generally.ogg"
+    },
+    "generation": {
+      "file": "generation.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-generation.ogg"
+    },
+    "get": {
+      "file": "get.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-get.ogg"
+    },
+    "girl": {
+      "file": "girl.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-girl.ogg"
+    },
+    "glass": {
+      "file": "glass.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-glass.ogg"
+    },
+    "go": {
+      "file": "go.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-go.ogg"
+    },
+    "gold": {
+      "file": "gold.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-gold.ogg"
+    },
+    "government": {
+      "file": "government.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-government.ogg"
+    },
+    "green": {
+      "file": "green.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-green.ogg"
+    },
+    "ground": {
+      "file": "ground.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ground.ogg"
+    },
+    "group": {
+      "file": "group.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-group.ogg"
+    },
+    "grow": {
+      "file": "grow.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-grow.ogg"
+    },
+    "growth": {
+      "file": "growth.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-growth.ogg"
+    },
+    "guard": {
+      "file": "guard.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-guard.ogg"
+    },
+    "guess": {
+      "file": "guess.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-guess.ogg"
+    },
+    "guest": {
+      "file": "guest.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-guest.ogg"
+    },
+    "gun": {
+      "file": "gun.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-gun.ogg"
+    },
+    "hair": {
+      "file": "hair.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hair.ogg"
+    },
+    "hand": {
+      "file": "hand.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hand.ogg"
+    },
+    "handle": {
+      "file": "handle.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-handle.ogg"
+    },
+    "hang": {
+      "file": "hang.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hang.ogg"
+    },
+    "happen": {
+      "file": "happen.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-happen.ogg"
+    },
+    "happy": {
+      "file": "happy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-happy.ogg"
+    },
+    "hard": {
+      "file": "hard.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hard.ogg"
+    },
+    "he": {
+      "file": "he.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-he.ogg"
+    },
+    "health": {
+      "file": "health.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-health.ogg"
+    },
+    "hear": {
+      "file": "hear.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hear.ogg"
+    },
+    "heat": {
+      "file": "heat.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-heat.ogg"
+    },
+    "heavy": {
+      "file": "heavy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-heavy.ogg"
+    },
+    "her": {
+      "file": "her.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-her.ogg"
+    },
+    "here": {
+      "file": "here.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-here.ogg"
+    },
+    "herself": {
+      "file": "herself.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-herself.ogg"
+    },
+    "hide": {
+      "file": "hide.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hide.ogg"
+    },
+    "high": {
+      "file": "high.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-high.ogg"
+    },
+    "highly": {
+      "file": "highly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-highly.ogg"
+    },
+    "him": {
+      "file": "him.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-him.ogg"
+    },
+    "himself": {
+      "file": "himself.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-himself.ogg"
+    },
+    "his": {
+      "file": "his.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-his.ogg"
+    },
+    "history": {
+      "file": "history.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-history.ogg"
+    },
+    "hold": {
+      "file": "hold.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hold.ogg"
+    },
+    "hole": {
+      "file": "hole.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hole.ogg"
+    },
+    "home": {
+      "file": "home.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-home.ogg"
+    },
+    "hope": {
+      "file": "hope.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hope.ogg"
+    },
+    "hot": {
+      "file": "hot.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hot.ogg"
+    },
+    "hotel": {
+      "file": "hotel.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hotel.ogg"
+    },
+    "how": {
+      "file": "how.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-how.ogg"
+    },
+    "huge": {
+      "file": "huge.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-huge.ogg"
+    },
+    "human": {
+      "file": "human.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-human.ogg"
+    },
+    "hurt": {
+      "file": "hurt.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hurt.ogg"
+    },
+    "husband": {
+      "file": "husband.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-husband.ogg"
+    },
+    "idea": {
+      "file": "idea.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-idea.ogg"
+    },
+    "identify": {
+      "file": "identify.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-identify.ogg"
+    },
+    "if": {
+      "file": "if.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-if.ogg"
+    },
+    "image": {
+      "file": "image.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-image.ogg"
+    },
+    "imagine": {
+      "file": "imagine.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-imagine.ogg"
+    },
+    "immediately": {
+      "file": "immediately.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-immediately.ogg"
+    },
+    "important": {
+      "file": "important.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-important.ogg"
+    },
+    "improve": {
+      "file": "improve.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-improve.ogg"
+    },
+    "in": {
+      "file": "in.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-in.ogg"
+    },
+    "including": {
+      "file": "including.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-including.ogg"
+    },
+    "indeed": {
+      "file": "indeed.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-indeed.ogg"
+    },
+    "independent": {
+      "file": "independent.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-independent.ogg"
+    },
+    "indicate": {
+      "file": "indicate.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-indicate.ogg"
+    },
+    "individual": {
+      "file": "individual.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-individual.ogg"
+    },
+    "industry": {
+      "file": "industry.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-industry.ogg"
+    },
+    "information": {
+      "file": "information.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-information.ogg"
+    },
+    "inside": {
+      "file": "inside.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-inside.ogg"
+    },
+    "instead": {
+      "file": "instead.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-instead.ogg"
+    },
+    "insurance": {
+      "file": "insurance.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-insurance.ogg"
+    },
+    "interested": {
+      "file": "interested.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-interested.ogg"
+    },
+    "interesting": {
+      "file": "interesting.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-interesting.ogg"
+    },
+    "international": {
+      "file": "international.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-international.ogg"
+    },
+    "interview": {
+      "file": "interview.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-interview.ogg"
+    },
+    "into": {
+      "file": "into.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-into.ogg"
+    },
+    "involved": {
+      "file": "involved.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-involved.ogg"
+    },
+    "issue": {
+      "file": "issue.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-issue.ogg"
+    },
+    "it": {
+      "file": "it.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-it.ogg"
+    },
+    "item": {
+      "file": "item.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-item.ogg"
+    },
+    "its": {
+      "file": "its.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-its.ogg"
+    },
+    "itself": {
+      "file": "itself.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-itself.ogg"
+    },
+    "job": {
+      "file": "job.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-job.ogg"
+    },
+    "join": {
+      "file": "join.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-join.ogg"
+    },
+    "judge": {
+      "file": "judge.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-judge.ogg"
+    },
+    "just": {
+      "file": "just.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-just.ogg"
+    },
+    "keep": {
+      "file": "keep.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-keep.ogg"
+    },
+    "key": {
+      "file": "key.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-key.ogg"
+    },
+    "kid": {
+      "file": "kid.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-kid.ogg"
+    },
+    "kind": {
+      "file": "kind.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-kind.ogg"
+    },
+    "labor": {
+      "file": "labor.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-labor.ogg"
+    },
+    "lack": {
+      "file": "lack.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-lack.ogg"
+    },
+    "land": {
+      "file": "land.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-land.ogg"
+    },
+    "language": {
+      "file": "language.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-language.ogg"
+    },
+    "large": {
+      "file": "large.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-large.ogg"
+    },
+    "last": {
+      "file": "last.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-last.ogg"
+    },
+    "late": {
+      "file": "late.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-late.ogg"
+    },
+    "later": {
+      "file": "later.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-later.ogg"
+    },
+    "law": {
+      "file": "law.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-law.ogg"
+    },
+    "lawyer": {
+      "file": "lawyer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-lawyer.ogg"
+    },
+    "lay": {
+      "file": "lay.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-lay.ogg"
+    },
+    "learn": {
+      "file": "learn.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-learn.ogg"
+    },
+    "learning": {
+      "file": "learning.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-learning.ogg"
+    },
+    "least": {
+      "file": "least.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-least.ogg"
+    },
+    "leave": {
+      "file": "leave.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-leave.ogg"
+    },
+    "left": {
+      "file": "left.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-left.ogg"
+    },
+    "leg": {
+      "file": "leg.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-leg.ogg"
+    },
+    "legal": {
+      "file": "legal.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-legal.ogg"
+    },
+    "less": {
+      "file": "less.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-less.ogg"
+    },
+    "lesson": {
+      "file": "lesson.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-lesson.ogg"
+    },
+    "let": {
+      "file": "let.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-let.ogg"
+    },
+    "letter": {
+      "file": "letter.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-letter.ogg"
+    },
+    "level": {
+      "file": "level.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-level.ogg"
+    },
+    "library": {
+      "file": "library.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-library.ogg"
+    },
+    "lie": {
+      "file": "lie.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-lie.ogg"
+    },
+    "like": {
+      "file": "like.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-like.ogg"
+    },
+    "likely": {
+      "file": "likely.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-likely.ogg"
+    },
+    "line": {
+      "file": "line.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-line.ogg"
+    },
+    "list": {
+      "file": "list.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-list.ogg"
+    },
+    "listen": {
+      "file": "listen.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-listen.ogg"
+    },
+    "little": {
+      "file": "little.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-little.ogg"
+    },
+    "local": {
+      "file": "local.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-local.ogg"
+    },
+    "lose": {
+      "file": "lose.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-lose.ogg"
+    },
+    "loss": {
+      "file": "loss.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-loss.ogg"
+    },
+    "lot": {
+      "file": "lot.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-lot.ogg"
+    },
+    "love": {
+      "file": "love.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-love.ogg"
+    },
+    "low": {
+      "file": "low.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-low.ogg"
+    },
+    "machine": {
+      "file": "machine.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-machine.ogg"
+    },
+    "main": {
+      "file": "main.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-main.ogg"
+    },
+    "maintain": {
+      "file": "maintain.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-maintain.ogg"
+    },
+    "majority": {
+      "file": "majority.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-majority.ogg"
+    },
+    "make": {
+      "file": "make.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-make.ogg"
+    },
+    "man": {
+      "file": "man.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-man.ogg"
+    },
+    "manage": {
+      "file": "manage.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-manage.ogg"
+    },
+    "manager": {
+      "file": "manager.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-manager.ogg"
+    },
+    "many": {
+      "file": "many.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-many.ogg"
+    },
+    "market": {
+      "file": "market.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-market.ogg"
+    },
+    "marriage": {
+      "file": "marriage.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-marriage.ogg"
+    },
+    "material": {
+      "file": "material.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-material.ogg"
+    },
+    "matter": {
+      "file": "matter.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-matter.ogg"
+    },
+    "maybe": {
+      "file": "maybe.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-maybe.ogg"
+    },
+    "me": {
+      "file": "me.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-me.ogg"
+    },
+    "mean": {
+      "file": "mean.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-mean.ogg"
+    },
+    "medical": {
+      "file": "medical.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-medical.ogg"
+    },
+    "meet": {
+      "file": "meet.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-meet.ogg"
+    },
+    "meeting": {
+      "file": "meeting.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-meeting.ogg"
+    },
+    "member": {
+      "file": "member.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-member.ogg"
+    },
+    "memory": {
+      "file": "memory.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-memory.ogg"
+    },
+    "mention": {
+      "file": "mention.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-mention.ogg"
+    },
+    "message": {
+      "file": "message.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-message.ogg"
+    },
+    "method": {
+      "file": "method.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-method.ogg"
+    },
+    "middle": {
+      "file": "middle.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-middle.ogg"
+    },
+    "might": {
+      "file": "might.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-might.ogg"
+    },
+    "military": {
+      "file": "military.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-military.ogg"
+    },
+    "mind": {
+      "file": "mind.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-mind.ogg"
+    },
+    "miss": {
+      "file": "miss.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-miss.ogg"
+    },
+    "mission": {
+      "file": "mission.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-mission.ogg"
+    },
+    "modern": {
+      "file": "modern.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-modern.ogg"
+    },
+    "moment": {
+      "file": "moment.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-moment.ogg"
+    },
+    "money": {
+      "file": "money.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-money.ogg"
+    },
+    "month": {
+      "file": "month.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-month.ogg"
+    },
+    "more": {
+      "file": "more.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-more.ogg"
+    },
+    "morning": {
+      "file": "morning.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-morning.ogg"
+    },
+    "most": {
+      "file": "most.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-most.ogg"
+    },
+    "mother": {
+      "file": "mother.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-mother.ogg"
+    },
+    "move": {
+      "file": "move.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-move.ogg"
+    },
+    "movement": {
+      "file": "movement.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-movement.ogg"
+    },
+    "movie": {
+      "file": "movie.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-movie.ogg"
+    },
+    "much": {
+      "file": "much.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-much.ogg"
+    },
+    "music": {
+      "file": "music.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-music.ogg"
+    },
+    "must": {
+      "file": "must.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-must.ogg"
+    },
+    "my": {
+      "file": "my.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-my.ogg"
+    },
+    "myself": {
+      "file": "myself.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-myself.ogg"
+    },
+    "name": {
+      "file": "name.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-name.ogg"
+    },
+    "nation": {
+      "file": "nation.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-nation.ogg"
+    },
+    "national": {
+      "file": "national.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-national.ogg"
+    },
+    "natural": {
+      "file": "natural.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-natural.ogg"
+    },
+    "nature": {
+      "file": "nature.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-nature.ogg"
+    },
+    "near": {
+      "file": "near.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-near.ogg"
+    },
+    "nearly": {
+      "file": "nearly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-nearly.ogg"
+    },
+    "necessary": {
+      "file": "necessary.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-necessary.ogg"
+    },
+    "need": {
+      "file": "need.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-need.ogg"
+    },
+    "network": {
+      "file": "network.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-network.ogg"
+    },
+    "never": {
+      "file": "never.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-never.ogg"
+    },
+    "new": {
+      "file": "new.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-new.ogg"
+    },
+    "news": {
+      "file": "news.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-news.ogg"
+    },
+    "newspaper": {
+      "file": "newspaper.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-newspaper.ogg"
+    },
+    "next": {
+      "file": "next.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-next.ogg"
+    },
+    "nice": {
+      "file": "nice.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-nice.ogg"
+    },
+    "night": {
+      "file": "night.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-night.ogg"
+    },
+    "no": {
+      "file": "no.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-no.ogg"
+    },
+    "nobody": {
+      "file": "nobody.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-nobody.ogg"
+    },
+    "none": {
+      "file": "none.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-none.ogg"
+    },
+    "nor": {
+      "file": "nor.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-nor.ogg"
+    },
+    "normal": {
+      "file": "normal.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-normal.ogg"
+    },
+    "north": {
+      "file": "north.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-north.ogg"
+    },
+    "note": {
+      "file": "note.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-note.ogg"
+    },
+    "notice": {
+      "file": "notice.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-notice.ogg"
+    },
+    "now": {
+      "file": "now.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-now.ogg"
+    },
+    "observe": {
+      "file": "observe.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-observe.ogg"
+    },
+    "obviously": {
+      "file": "obviously.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-obviously.ogg"
+    },
+    "occur": {
+      "file": "occur.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-occur.ogg"
+    },
+    "off": {
+      "file": "off.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-off.ogg"
+    },
+    "offer": {
+      "file": "offer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-offer.ogg"
+    },
+    "officer": {
+      "file": "officer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-officer.ogg"
+    },
+    "official": {
+      "file": "official.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-official.ogg"
+    },
+    "often": {
+      "file": "often.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-often.ogg"
+    },
+    "oil": {
+      "file": "oil.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-oil.ogg"
+    },
+    "old": {
+      "file": "old.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-old.ogg"
+    },
+    "on": {
+      "file": "on.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-on.ogg"
+    },
+    "once": {
+      "file": "once.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-once.ogg"
+    },
+    "only": {
+      "file": "only.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-only.ogg"
+    },
+    "operate": {
+      "file": "operate.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-operate.ogg"
+    },
+    "operation": {
+      "file": "operation.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-operation.ogg"
+    },
+    "opinion": {
+      "file": "opinion.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-opinion.ogg"
+    },
+    "opportunity": {
+      "file": "opportunity.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-opportunity.ogg"
+    },
+    "or": {
+      "file": "or.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-or.ogg"
+    },
+    "order": {
+      "file": "order.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-order.ogg"
+    },
+    "original": {
+      "file": "original.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-original.ogg"
+    },
+    "other": {
+      "file": "other.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-other.ogg"
+    },
+    "others": {
+      "file": "others.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-others.ogg"
+    },
+    "our": {
+      "file": "our.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-our.ogg"
+    },
+    "out": {
+      "file": "out.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-out.ogg"
+    },
+    "outside": {
+      "file": "outside.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-outside.ogg"
+    },
+    "over": {
+      "file": "over.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-over.ogg"
+    },
+    "own": {
+      "file": "own.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-own.ogg"
+    },
+    "owner": {
+      "file": "owner.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-owner.ogg"
+    },
+    "page": {
+      "file": "page.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-page.ogg"
+    },
+    "pain": {
+      "file": "pain.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pain.ogg"
+    },
+    "paper": {
+      "file": "paper.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-paper.ogg"
+    },
+    "parent": {
+      "file": "parent.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-parent.ogg"
+    },
+    "part": {
+      "file": "part.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-part.ogg"
+    },
+    "particular": {
+      "file": "particular.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-particular.ogg"
+    },
+    "particularly": {
+      "file": "particularly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-particularly.ogg"
+    },
+    "party": {
+      "file": "party.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-party.ogg"
+    },
+    "pass": {
+      "file": "pass.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pass.ogg"
+    },
+    "patient": {
+      "file": "patient.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-patient.ogg"
+    },
+    "pay": {
+      "file": "pay.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pay.ogg"
+    },
+    "peace": {
+      "file": "peace.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-peace.ogg"
+    },
+    "people": {
+      "file": "people.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-people.ogg"
+    },
+    "per": {
+      "file": "per.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-per.ogg"
+    },
+    "perform": {
+      "file": "perform.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-perform.ogg"
+    },
+    "performance": {
+      "file": "performance.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-performance.ogg"
+    },
+    "perhaps": {
+      "file": "perhaps.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-perhaps.ogg"
+    },
+    "period": {
+      "file": "period.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-period.ogg"
+    },
+    "person": {
+      "file": "person.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-person.ogg"
+    },
+    "personal": {
+      "file": "personal.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-personal.ogg"
+    },
+    "phone": {
+      "file": "phone.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-phone.ogg"
+    },
+    "photograph": {
+      "file": "photograph.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-photograph.ogg"
+    },
+    "photography": {
+      "file": "photography.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-photography.ogg"
+    },
+    "physical": {
+      "file": "physical.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-physical.ogg"
+    },
+    "pick": {
+      "file": "pick.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pick.ogg"
+    },
+    "picture": {
+      "file": "picture.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-picture.ogg"
+    },
+    "piece": {
+      "file": "piece.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-piece.ogg"
+    },
+    "place": {
+      "file": "place.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-place.ogg"
+    },
+    "plan": {
+      "file": "plan.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-plan.ogg"
+    },
+    "plane": {
+      "file": "plane.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-plane.ogg"
+    },
+    "plant": {
+      "file": "plant.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-plant.ogg"
+    },
+    "play": {
+      "file": "play.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-play.ogg"
+    },
+    "please": {
+      "file": "please.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-please.ogg"
+    },
+    "point": {
+      "file": "point.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-point.ogg"
+    },
+    "police": {
+      "file": "police.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-police.ogg"
+    },
+    "policy": {
+      "file": "policy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-policy.ogg"
+    },
+    "politics": {
+      "file": "politics.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-politics.ogg"
+    },
+    "poor": {
+      "file": "poor.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-poor.ogg"
+    },
+    "popular": {
+      "file": "popular.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-popular.ogg"
+    },
+    "population": {
+      "file": "population.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-population.ogg"
+    },
+    "position": {
+      "file": "position.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-position.ogg"
+    },
+    "possible": {
+      "file": "possible.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-possible.ogg"
+    },
+    "pound": {
+      "file": "pound.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pound.ogg"
+    },
+    "powerful": {
+      "file": "powerful.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-powerful.ogg"
+    },
+    "practice": {
+      "file": "practice.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-practice.ogg"
+    },
+    "prepare": {
+      "file": "prepare.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-prepare.ogg"
+    },
+    "presence": {
+      "file": "presence.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-presence.ogg"
+    },
+    "president": {
+      "file": "president.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-president.ogg"
+    },
+    "press": {
+      "file": "press.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-press.ogg"
+    },
+    "pressure": {
+      "file": "pressure.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pressure.ogg"
+    },
+    "pretty": {
+      "file": "pretty.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pretty.ogg"
+    },
+    "prevent": {
+      "file": "prevent.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-prevent.ogg"
+    },
+    "previous": {
+      "file": "previous.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-previous.ogg"
+    },
+    "private": {
+      "file": "private.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-private.ogg"
+    },
+    "problem": {
+      "file": "problem.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-problem.ogg"
+    },
+    "product": {
+      "file": "product.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-product.ogg"
+    },
+    "production": {
+      "file": "production.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-production.ogg"
+    },
+    "professor": {
+      "file": "professor.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-professor.ogg"
+    },
+    "pronunciation": {
+      "file": "pronunciation.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pronunciation.ogg"
+    },
+    "protect": {
+      "file": "protect.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-protect.ogg"
+    },
+    "protection": {
+      "file": "protection.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-protection.ogg"
+    },
+    "prove": {
+      "file": "prove.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-prove.ogg"
+    },
+    "provide": {
+      "file": "provide.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-provide.ogg"
+    },
+    "public": {
+      "file": "public.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-public.ogg"
+    },
+    "pull": {
+      "file": "pull.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-pull.ogg"
+    },
+    "purpose": {
+      "file": "purpose.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-purpose.ogg"
+    },
+    "push": {
+      "file": "push.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-push.ogg"
+    },
+    "put": {
+      "file": "put.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-put.ogg"
+    },
+    "quick": {
+      "file": "quick.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-quick.ogg"
+    },
+    "quickly": {
+      "file": "quickly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-quickly.ogg"
+    },
+    "race": {
+      "file": "race.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-race.ogg"
+    },
+    "radio": {
+      "file": "radio.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-radio.ogg"
+    },
+    "raise": {
+      "file": "raise.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-raise.ogg"
+    },
+    "range": {
+      "file": "range.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-range.ogg"
+    },
+    "rate": {
+      "file": "rate.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-rate.ogg"
+    },
+    "reach": {
+      "file": "reach.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-reach.ogg"
+    },
+    "reader": {
+      "file": "reader.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-reader.ogg"
+    },
+    "ready": {
+      "file": "ready.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ready.ogg"
+    },
+    "real": {
+      "file": "real.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-real.ogg"
+    },
+    "reality": {
+      "file": "reality.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-reality.ogg"
+    },
+    "realize": {
+      "file": "realize.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-realize.ogg"
+    },
+    "really": {
+      "file": "really.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-really.ogg"
+    },
+    "reason": {
+      "file": "reason.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-reason.ogg"
+    },
+    "receive": {
+      "file": "receive.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-receive.ogg"
+    },
+    "recent": {
+      "file": "recent.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-recent.ogg"
+    },
+    "recognize": {
+      "file": "recognize.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-recognize.ogg"
+    },
+    "red": {
+      "file": "red.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-red.ogg"
+    },
+    "reduce": {
+      "file": "reduce.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-reduce.ogg"
+    },
+    "reflect": {
+      "file": "reflect.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-reflect.ogg"
+    },
+    "region": {
+      "file": "region.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-region.ogg"
+    },
+    "relate": {
+      "file": "relate.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-relate.ogg"
+    },
+    "relation": {
+      "file": "relation.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-relation.ogg"
+    },
+    "relationship": {
+      "file": "relationship.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-relationship.ogg"
+    },
+    "release": {
+      "file": "release.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-release.ogg"
+    },
+    "religious": {
+      "file": "religious.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-religious.ogg"
+    },
+    "remain": {
+      "file": "remain.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-remain.ogg"
+    },
+    "remember": {
+      "file": "remember.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-remember.ogg"
+    },
+    "remove": {
+      "file": "remove.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-remove.ogg"
+    },
+    "replace": {
+      "file": "replace.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-replace.ogg"
+    },
+    "report": {
+      "file": "report.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-report.ogg"
+    },
+    "represent": {
+      "file": "represent.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-represent.ogg"
+    },
+    "require": {
+      "file": "require.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-require.ogg"
+    },
+    "resource": {
+      "file": "resource.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-resource.ogg"
+    },
+    "response": {
+      "file": "response.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-response.ogg"
+    },
+    "rest": {
+      "file": "rest.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-rest.ogg"
+    },
+    "result": {
+      "file": "result.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-result.ogg"
+    },
+    "return": {
+      "file": "return.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-return.ogg"
+    },
+    "reveal": {
+      "file": "reveal.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-reveal.ogg"
+    },
+    "rich": {
+      "file": "rich.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-rich.ogg"
+    },
+    "ride": {
+      "file": "ride.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ride.ogg"
+    },
+    "right": {
+      "file": "right.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-right.ogg"
+    },
+    "rise": {
+      "file": "rise.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-rise.ogg"
+    },
+    "risk": {
+      "file": "risk.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-risk.ogg"
+    },
+    "river": {
+      "file": "river.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-river.ogg"
+    },
+    "roll": {
+      "file": "roll.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-roll.ogg"
+    },
+    "room": {
+      "file": "room.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-room.ogg"
+    },
+    "rule": {
+      "file": "rule.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-rule.ogg"
+    },
+    "run": {
+      "file": "run.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-run.ogg"
+    },
+    "safe": {
+      "file": "safe.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-safe.ogg"
+    },
+    "safety": {
+      "file": "safety.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-safety.ogg"
+    },
+    "same": {
+      "file": "same.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-same.ogg"
+    },
+    "save": {
+      "file": "save.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-save.ogg"
+    },
+    "say": {
+      "file": "say.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-say.ogg"
+    },
+    "scale": {
+      "file": "scale.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-scale.ogg"
+    },
+    "scene": {
+      "file": "scene.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-scene.ogg"
+    },
+    "schedule": {
+      "file": "schedule.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-schedule.ogg"
+    },
+    "science": {
+      "file": "science.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-science.ogg"
+    },
+    "score": {
+      "file": "score.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-score.ogg"
+    },
+    "sea": {
+      "file": "sea.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sea.ogg"
+    },
+    "season": {
+      "file": "season.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-season.ogg"
+    },
+    "seat": {
+      "file": "seat.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-seat.ogg"
+    },
+    "second": {
+      "file": "second.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-second.ogg"
+    },
+    "security": {
+      "file": "security.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-security.ogg"
+    },
+    "see": {
+      "file": "see.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-see.ogg"
+    },
+    "seek": {
+      "file": "seek.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-seek.ogg"
+    },
+    "seem": {
+      "file": "seem.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-seem.ogg"
+    },
+    "sell": {
+      "file": "sell.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sell.ogg"
+    },
+    "send": {
+      "file": "send.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-send.ogg"
+    },
+    "sense": {
+      "file": "sense.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sense.ogg"
+    },
+    "series": {
+      "file": "series.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-series.ogg"
+    },
+    "serious": {
+      "file": "serious.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-serious.ogg"
+    },
+    "serve": {
+      "file": "serve.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-serve.ogg"
+    },
+    "service": {
+      "file": "service.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-service.ogg"
+    },
+    "set": {
+      "file": "set.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-set.ogg"
+    },
+    "settle": {
+      "file": "settle.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-settle.ogg"
+    },
+    "seven": {
+      "file": "seven.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-seven.ogg"
+    },
+    "several": {
+      "file": "several.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-several.ogg"
+    },
+    "sex": {
+      "file": "sex.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sex.ogg"
+    },
+    "shake": {
+      "file": "shake.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-shake.ogg"
+    },
+    "share": {
+      "file": "share.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-share.ogg"
+    },
+    "she": {
+      "file": "she.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-she.ogg"
+    },
+    "ship": {
+      "file": "ship.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ship.ogg"
+    },
+    "shoot": {
+      "file": "shoot.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-shoot.ogg"
+    },
+    "short": {
+      "file": "short.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-short.ogg"
+    },
+    "shot": {
+      "file": "shot.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-shot.ogg"
+    },
+    "shoulder": {
+      "file": "shoulder.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-shoulder.ogg"
+    },
+    "show": {
+      "file": "show.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-show.ogg"
+    },
+    "side": {
+      "file": "side.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-side.ogg"
+    },
+    "sign": {
+      "file": "sign.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sign.ogg"
+    },
+    "similar": {
+      "file": "similar.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-similar.ogg"
+    },
+    "simple": {
+      "file": "simple.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-simple.ogg"
+    },
+    "simply": {
+      "file": "simply.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-simply.ogg"
+    },
+    "since": {
+      "file": "since.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-since.ogg"
+    },
+    "single": {
+      "file": "single.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-single.ogg"
+    },
+    "sister": {
+      "file": "sister.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sister.ogg"
+    },
+    "sit": {
+      "file": "sit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sit.ogg"
+    },
+    "situation": {
+      "file": "situation.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-situation.ogg"
+    },
+    "size": {
+      "file": "size.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-size.ogg"
+    },
+    "skill": {
+      "file": "skill.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-skill.ogg"
+    },
+    "sky": {
+      "file": "sky.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sky.ogg"
+    },
+    "sleep": {
+      "file": "sleep.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sleep.ogg"
+    },
+    "slowly": {
+      "file": "slowly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-slowly.ogg"
+    },
+    "small": {
+      "file": "small.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-small.ogg"
+    },
+    "smile": {
+      "file": "smile.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-smile.ogg"
+    },
+    "so": {
+      "file": "so.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-so.ogg"
+    },
+    "social": {
+      "file": "social.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-social.ogg"
+    },
+    "society": {
+      "file": "society.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-society.ogg"
+    },
+    "soldier": {
+      "file": "soldier.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-soldier.ogg"
+    },
+    "some": {
+      "file": "some.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-some.ogg"
+    },
+    "somebody": {
+      "file": "somebody.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-somebody.ogg"
+    },
+    "someone": {
+      "file": "someone.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-someone.ogg"
+    },
+    "something": {
+      "file": "something.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-something.ogg"
+    },
+    "sometimes": {
+      "file": "sometimes.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sometimes.ogg"
+    },
+    "son": {
+      "file": "son.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-son.ogg"
+    },
+    "song": {
+      "file": "song.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-song.ogg"
+    },
+    "soon": {
+      "file": "soon.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-soon.ogg"
+    },
+    "sorry": {
+      "file": "sorry.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sorry.ogg"
+    },
+    "sort": {
+      "file": "sort.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sort.ogg"
+    },
+    "source": {
+      "file": "source.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-source.ogg"
+    },
+    "space": {
+      "file": "space.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-space.ogg"
+    },
+    "special": {
+      "file": "special.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-special.ogg"
+    },
+    "species": {
+      "file": "species.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-species.ogg"
+    },
+    "speech": {
+      "file": "speech.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-speech.ogg"
+    },
+    "spend": {
+      "file": "spend.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-spend.ogg"
+    },
+    "spirit": {
+      "file": "spirit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-spirit.ogg"
+    },
+    "sport": {
+      "file": "sport.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sport.ogg"
+    },
+    "spot": {
+      "file": "spot.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-spot.ogg"
+    },
+    "staff": {
+      "file": "staff.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-staff.ogg"
+    },
+    "stage": {
+      "file": "stage.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-stage.ogg"
+    },
+    "stand": {
+      "file": "stand.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-stand.ogg"
+    },
+    "standard": {
+      "file": "standard.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-standard.ogg"
+    },
+    "start": {
+      "file": "start.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-start.ogg"
+    },
+    "state": {
+      "file": "state.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-state.ogg"
+    },
+    "statement": {
+      "file": "statement.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-statement.ogg"
+    },
+    "station": {
+      "file": "station.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-station.ogg"
+    },
+    "status": {
+      "file": "status.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-status.ogg"
+    },
+    "stay": {
+      "file": "stay.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-stay.ogg"
+    },
+    "step": {
+      "file": "step.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-step.ogg"
+    },
+    "still": {
+      "file": "still.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-still.ogg"
+    },
+    "stock": {
+      "file": "stock.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-stock.ogg"
+    },
+    "stone": {
+      "file": "stone.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-stone.ogg"
+    },
+    "stop": {
+      "file": "stop.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-stop.ogg"
+    },
+    "store": {
+      "file": "store.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-store.ogg"
+    },
+    "street": {
+      "file": "street.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-street.ogg"
+    },
+    "strike": {
+      "file": "strike.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-strike.ogg"
+    },
+    "strong": {
+      "file": "strong.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-strong.ogg"
+    },
+    "structure": {
+      "file": "structure.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-structure.ogg"
+    },
+    "student": {
+      "file": "student.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-student.ogg"
+    },
+    "study": {
+      "file": "study.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-study.ogg"
+    },
+    "style": {
+      "file": "style.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-style.ogg"
+    },
+    "success": {
+      "file": "success.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-success.ogg"
+    },
+    "successful": {
+      "file": "successful.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-successful.ogg"
+    },
+    "such": {
+      "file": "such.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-such.ogg"
+    },
+    "suddenly": {
+      "file": "suddenly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-suddenly.ogg"
+    },
+    "suggest": {
+      "file": "suggest.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-suggest.ogg"
+    },
+    "sun": {
+      "file": "sun.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sun.ogg"
+    },
+    "support": {
+      "file": "support.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-support.ogg"
+    },
+    "sure": {
+      "file": "sure.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sure.ogg"
+    },
+    "surface": {
+      "file": "surface.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-surface.ogg"
+    },
+    "system": {
+      "file": "system.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-system.ogg"
+    },
+    "table": {
+      "file": "table.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-table.ogg"
+    },
+    "take": {
+      "file": "take.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-take.ogg"
+    },
+    "talk": {
+      "file": "talk.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-talk.ogg"
+    },
+    "target": {
+      "file": "target.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-target.ogg"
+    },
+    "task": {
+      "file": "task.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-task.ogg"
+    },
+    "teach": {
+      "file": "teach.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-teach.ogg"
+    },
+    "teacher": {
+      "file": "teacher.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-teacher.ogg"
+    },
+    "team": {
+      "file": "team.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-team.ogg"
+    },
+    "television": {
+      "file": "television.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-television.ogg"
+    },
+    "tell": {
+      "file": "tell.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tell.ogg"
+    },
+    "tend": {
+      "file": "tend.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tend.ogg"
+    },
+    "term": {
+      "file": "term.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-term.ogg"
+    },
+    "terms": {
+      "file": "terms.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-terms.ogg"
+    },
+    "test": {
+      "file": "test.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-test.ogg"
+    },
+    "text": {
+      "file": "text.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-text.ogg"
+    },
+    "thank": {
+      "file": "thank.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-thank.ogg"
+    },
+    "thanks": {
+      "file": "thanks.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-thanks.ogg"
+    },
+    "that": {
+      "file": "that.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-that.ogg"
+    },
+    "their": {
+      "file": "their.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-their.ogg"
+    },
+    "them": {
+      "file": "them.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-them.ogg"
+    },
+    "themselves": {
+      "file": "themselves.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-themselves.ogg"
+    },
+    "then": {
+      "file": "then.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-then.ogg"
+    },
+    "theory": {
+      "file": "theory.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-theory.ogg"
+    },
+    "therefore": {
+      "file": "therefore.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-therefore.ogg"
+    },
+    "these": {
+      "file": "these.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-these.ogg"
+    },
+    "they": {
+      "file": "they.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-they.ogg"
+    },
+    "think": {
+      "file": "think.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-think.ogg"
+    },
+    "third": {
+      "file": "third.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-third.ogg"
+    },
+    "those": {
+      "file": "those.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-those.ogg"
+    },
+    "though": {
+      "file": "though.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-though.ogg"
+    },
+    "thought": {
+      "file": "thought.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-thought.ogg"
+    },
+    "threat": {
+      "file": "threat.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-threat.ogg"
+    },
+    "three": {
+      "file": "three.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-three.ogg"
+    },
+    "through": {
+      "file": "through.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-through.ogg"
+    },
+    "throughout": {
+      "file": "throughout.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-throughout.ogg"
+    },
+    "throw": {
+      "file": "throw.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-throw.ogg"
+    },
+    "thus": {
+      "file": "thus.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-thus.ogg"
+    },
+    "time": {
+      "file": "time.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-time.ogg"
+    },
+    "tiny": {
+      "file": "tiny.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tiny.ogg"
+    },
+    "today": {
+      "file": "today.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-today.ogg"
+    },
+    "together": {
+      "file": "together.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-together.ogg"
+    },
+    "tonight": {
+      "file": "tonight.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tonight.ogg"
+    },
+    "too": {
+      "file": "too.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-too.ogg"
+    },
+    "top": {
+      "file": "top.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-top.ogg"
+    },
+    "total": {
+      "file": "total.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-total.ogg"
+    },
+    "touch": {
+      "file": "touch.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-touch.ogg"
+    },
+    "toward": {
+      "file": "toward.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-toward.ogg"
+    },
+    "town": {
+      "file": "town.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-town.ogg"
+    },
+    "trade": {
+      "file": "trade.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-trade.ogg"
+    },
+    "tradition": {
+      "file": "tradition.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tradition.ogg"
+    },
+    "travel": {
+      "file": "travel.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-travel.ogg"
+    },
+    "treat": {
+      "file": "treat.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-treat.ogg"
+    },
+    "treatment": {
+      "file": "treatment.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-treatment.ogg"
+    },
+    "tree": {
+      "file": "tree.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tree.ogg"
+    },
+    "trial": {
+      "file": "trial.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-trial.ogg"
+    },
+    "trip": {
+      "file": "trip.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-trip.ogg"
+    },
+    "truck": {
+      "file": "truck.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-truck.ogg"
+    },
+    "true": {
+      "file": "true.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-true.ogg"
+    },
+    "truth": {
+      "file": "truth.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-truth.ogg"
+    },
+    "try": {
+      "file": "try.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-try.ogg"
+    },
+    "turn": {
+      "file": "turn.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-turn.ogg"
+    },
+    "type": {
+      "file": "type.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-type.ogg"
+    },
+    "unbelievable": {
+      "file": "unbelievable.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-unbelievable.ogg"
+    },
+    "under": {
+      "file": "under.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-under.ogg"
+    },
+    "understand": {
+      "file": "understand.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-understand.ogg"
+    },
+    "unit": {
+      "file": "unit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-unit.ogg"
+    },
+    "university": {
+      "file": "university.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-university.ogg"
+    },
+    "until": {
+      "file": "until.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-until.ogg"
+    },
+    "up": {
+      "file": "up.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-up.ogg"
+    },
+    "upon": {
+      "file": "upon.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-upon.ogg"
+    },
+    "us": {
+      "file": "us.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-us.ogg"
+    },
+    "usually": {
+      "file": "usually.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-usually.ogg"
+    },
+    "value": {
+      "file": "value.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-value.ogg"
+    },
+    "variety": {
+      "file": "variety.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-variety.ogg"
+    },
+    "various": {
+      "file": "various.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-various.ogg"
+    },
+    "version": {
+      "file": "version.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-version.ogg"
+    },
+    "victim": {
+      "file": "victim.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-victim.ogg"
+    },
+    "view": {
+      "file": "view.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-view.ogg"
+    },
+    "village": {
+      "file": "village.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-village.ogg"
+    },
+    "violence": {
+      "file": "violence.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-violence.ogg"
+    },
+    "vision": {
+      "file": "vision.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-vision.ogg"
+    },
+    "visit": {
+      "file": "visit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-visit.ogg"
+    },
+    "voice": {
+      "file": "voice.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-voice.ogg"
+    },
+    "vote": {
+      "file": "vote.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-vote.ogg"
+    },
+    "wait": {
+      "file": "wait.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wait.ogg"
+    },
+    "walk": {
+      "file": "walk.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-walk.ogg"
+    },
+    "wall": {
+      "file": "wall.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wall.ogg"
+    },
+    "want": {
+      "file": "want.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-want.ogg"
+    },
+    "war": {
+      "file": "war.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-war.ogg"
+    },
+    "watch": {
+      "file": "watch.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-watch.ogg"
+    },
+    "water": {
+      "file": "water.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-water.ogg"
+    },
+    "way": {
+      "file": "way.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-way.ogg"
+    },
+    "we": {
+      "file": "we.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-we.ogg"
+    },
+    "weapon": {
+      "file": "weapon.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-weapon.ogg"
+    },
+    "wear": {
+      "file": "wear.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wear.ogg"
+    },
+    "weekend": {
+      "file": "weekend.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-weekend.ogg"
+    },
+    "weight": {
+      "file": "weight.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-weight.ogg"
+    },
+    "well": {
+      "file": "well.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-well.ogg"
+    },
+    "west": {
+      "file": "west.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-west.ogg"
+    },
+    "western": {
+      "file": "western.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-western.ogg"
+    },
+    "what": {
+      "file": "what.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-what.ogg"
+    },
+    "whatever": {
+      "file": "whatever.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-whatever.ogg"
+    },
+    "when": {
+      "file": "when.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-when.ogg"
+    },
+    "where": {
+      "file": "where.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-where.ogg"
+    },
+    "whether": {
+      "file": "whether.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-whether.ogg"
+    },
+    "which": {
+      "file": "which.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-which.ogg"
+    },
+    "while": {
+      "file": "while.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-while.ogg"
+    },
+    "white": {
+      "file": "white.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-white.ogg"
+    },
+    "who": {
+      "file": "who.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-who.ogg"
+    },
+    "whole": {
+      "file": "whole.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-whole.ogg"
+    },
+    "whose": {
+      "file": "whose.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-whose.ogg"
+    },
+    "why": {
+      "file": "why.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-why.ogg"
+    },
+    "wide": {
+      "file": "wide.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wide.ogg"
+    },
+    "wife": {
+      "file": "wife.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wife.ogg"
+    },
+    "wild": {
+      "file": "wild.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wild.ogg"
+    },
+    "will": {
+      "file": "will.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-will.ogg"
+    },
+    "willing": {
+      "file": "willing.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-willing.ogg"
+    },
+    "win": {
+      "file": "win.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-win.ogg"
+    },
+    "window": {
+      "file": "window.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-window.ogg"
+    },
+    "winter": {
+      "file": "winter.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-winter.ogg"
+    },
+    "wish": {
+      "file": "wish.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wish.ogg"
+    },
+    "with": {
+      "file": "with.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-with.ogg"
+    },
+    "within": {
+      "file": "within.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-within.ogg"
+    },
+    "without": {
+      "file": "without.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-without.ogg"
+    },
+    "woman": {
+      "file": "woman.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-woman.ogg"
+    },
+    "wonder": {
+      "file": "wonder.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wonder.ogg"
+    },
+    "word": {
+      "file": "word.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-word.ogg"
+    },
+    "worker": {
+      "file": "worker.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-worker.ogg"
+    },
+    "worry": {
+      "file": "worry.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-worry.ogg"
+    },
+    "would": {
+      "file": "would.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-would.ogg"
+    },
+    "write": {
+      "file": "write.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-write.ogg"
+    },
+    "writer": {
+      "file": "writer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-writer.ogg"
+    },
+    "yard": {
+      "file": "yard.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-yard.ogg"
+    },
+    "yeah": {
+      "file": "yeah.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-yeah.ogg"
+    },
+    "year": {
+      "file": "year.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-year.ogg"
+    },
+    "yes": {
+      "file": "yes.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-yes.ogg"
+    },
+    "yet": {
+      "file": "yet.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-yet.ogg"
+    },
+    "you": {
+      "file": "you.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-you.ogg"
+    },
+    "young": {
+      "file": "young.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-young.ogg"
+    },
+    "your": {
+      "file": "your.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-your.ogg"
+    },
+    "yourself": {
+      "file": "yourself.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-yourself.ogg"
+    }
+  }
+}

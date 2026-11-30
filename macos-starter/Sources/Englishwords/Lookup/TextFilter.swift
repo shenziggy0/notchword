@@ -36,6 +36,10 @@ enum TextClassification {
     case rejected(RejectReason)
 }
 
+enum ChineseSearchInput {
+    case other, keyword, mixed
+}
+
 /// 把 AX 采集到的文本分成「单词 / 短句 / 拒绝」。
 ///
 /// 关键点：原文永远保留给翻译，只有单词才生成规范化查询词。
@@ -56,6 +60,23 @@ enum TextFilter {
 
     /// 英文单复数写法：`item(s)`、`box(es)` 仍是一个单词。
     private static let pluralNotation = #"^[A-Za-z][\w'’\-]*\((?:s|es|ies)\)$"#
+
+    /// 只供手动搜索使用。汉字与英文混合时由搜索窗提示。
+    static func classifyChineseSearch(_ text: String) -> ChineseSearchInput {
+        let scalars = text.unicodeScalars
+        guard scalars.contains(where: isHan) else { return .other }
+        return scalars.allSatisfy(isHan) ? .keyword : .mixed
+    }
+
+    private static func isHan(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.value {
+        case 0x3007, 0x3400...0x4DBF, 0x4E00...0x9FFF, 0xF900...0xFAFF,
+             0x20000...0x2EE5F, 0x2F800...0x2FA1F, 0x30000...0x323AF:
+            return true
+        default:
+            return false
+        }
+    }
 
     static func classify(_ raw: String) -> TextClassification {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)

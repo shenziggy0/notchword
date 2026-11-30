@@ -24,6 +24,7 @@ let package = Package(
             path: "Sources/Englishwords",
             resources: [
                 .copy("Resources/dictionary.sqlite"),
+                .copy("Resources/Pronunciations"),
                 .copy("Resources/wordparts.sqlite"),
                 .copy("Resources/subtitle.js"),
                 .copy("Resources/lucide.ttf"),

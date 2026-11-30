@@ -21,6 +21,12 @@ struct Entry {
     var dictionary: String = ""
 }
 
+struct ChineseWordMatch {
+    let word: String
+    let gloss: String
+    let summary: String
+}
+
 /// 词素补充信息：与释义来源无关，命中其一也可以展示。
 struct Morphology {
     var segments: [Segment] = []

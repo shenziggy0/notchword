@@ -44,6 +44,7 @@ python3 scripts/build_wordparts.py \
 - 词头小写去重，重复时优先带标签、词频靠前的条目
 - `PRAGMA integrity_check` 必须为 `ok`
 - `forms.lemma` 必须全部能回到 `words`
+- `zh_glosses` 的中文义项从现有译文生成，词头全部能回到 `words`
 - 词条数低于 10000 视为输入异常
 
 `build_wordparts.py`
@@ -122,3 +123,15 @@ python3 scripts/sample_wordparts.py \
 
 抽查合格后，成套更新通过验收的 TSV、单纯词清单及数据库，
 并补充全量快照、模型版本、批次大小、失败统计和署名。
+
+## 6. 美式英语单词发音
+
+从内置词库的高频词和 RFC 0014 的验收词中挑选 Dvortygirl 的美式单词录音。以 Commons 单文件页核对署名及 CC BY-SA 3.0 许可，逐条来源记录在 `Sources/Englishwords/Resources/Pronunciations/manifest.json`。需要靠词性区分读音的词，例如 `record`，保留系统英语合成回退。[发音资源分类](https://commons.wikimedia.org/wiki/Category:U.S._English_pronunciation)
+
+批量输入为 Shtooka 的 `eng-wcp-us_flac.tar.xz`，SHA-256 为 `ded8442282f60855cb0b09a3a5e7693d13c288cbe0b3fe0c950eb9379e5753a1`。按文件标签核对词头、英语地区和录音作者。档案缺少的少数音频从清单所列 Commons 页面取得。[Shtooka 档案索引](https://www.yojik.eu/audiocollections/audiocollections.html#eng-wcp-us)
+
+用 macOS 原生工具转换为单声道 64 kbps AAC，保留原始发音长度。替换录音时同步更新清单并查验对应文件能够播放。
+
+```bash
+afconvert -f m4af -d aac -c 1 -b 64000 -q 127 input.flac apple.m4a
+```

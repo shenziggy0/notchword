@@ -1,6 +1,6 @@
 # 第三方数据与许可
 
-随包的两个 SQLite 文件由公开数据构建，转换脚本在 `scripts/`，输入版本记录在 `data/SOURCES.md`。
+随包的两个 SQLite 文件由公开数据构建，转换脚本在 `scripts/`。数据与录音来源记录在 `data/SOURCES.md`。
 
 ## 1. dictionary.sqlite — ECDICT
 
@@ -82,3 +82,9 @@ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
 WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+## 5. 美式英语单词发音
+
+macOS 应用的 `Pronunciations/` 包含 Dvortygirl 录制的美式英语发音，Copyright © 2004–2007 Dvortygirl。录音按 CC BY-SA 3.0 Unported 授权。随包文件转为单声道 AAC（M4A），保留原录音的语音与节奏。[录音作者](https://commons.wikimedia.org/wiki/User:Dvortygirl) · [音频许可](https://creativecommons.org/licenses/by-sa/3.0/)
+
+同目录的 `manifest.json` 列出每个单词、文件和对应的 Wikimedia Commons 原始页面，以及这些录音的署名、许可和转换方式。

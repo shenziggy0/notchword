@@ -328,6 +328,7 @@ fileprivate enum SettingsPane: String, CaseIterable, Identifiable {
 }
 
 struct SettingsView: View {
+    @ObservedObject private var speaker = Speaker.shared
 
     @ObservedObject var preferences: Preferences
     @ObservedObject var model: SettingsModel
@@ -510,20 +511,25 @@ struct SettingsView: View {
     private var speechSection: some View {
         let voices = Self.englishVoices
         let selected = preferences.speechVoice
+        let previewWord = "apple"
+        let playingPreview = speaker.playingWord == previewWord
         // 之前选的声音已不可用时仍保留在下拉里，避免值被静默改成默认
         let missing = !selected.isEmpty && !voices.contains { $0.identifier == selected }
         return Section("声音与语速") {
             Picker("英语声音", selection: binding(\.speechVoice)) {
-                Text("系统默认").tag("")
+                Text("自动（真人优先）").tag("")
                 if missing { Text("不可用：\(selected)").tag(selected) }
                 ForEach(voices, id: \.identifier) { voice in
                     Text(Self.voiceLabel(voice, among: voices)).tag(voice.identifier)
                 }
             }
-            Slider(value: binding(\.speechRate), in: 0.15...0.65) { Text("语速") }
+            Slider(value: binding(\.speechRate), in: 0.15...0.65) { Text("合成语速") }
             Button {
-                Speaker.shared.speak("This is a test.", voiceID: preferences.speechVoice, rate: preferences.speechRate)
-            } label: { Label("播放示例", systemImage: "speaker.wave.2") }
+                speaker.speak(previewWord, voiceID: preferences.speechVoice, rate: preferences.speechRate)
+            } label: { Label(playingPreview ? "停止试听" : "播放示例", systemImage: playingPreview ? "stop.fill" : "speaker.wave.2") }
+            if speaker.failedWord == previewWord {
+                Text(Speaker.failureMessage).foregroundStyle(Lexicon.secondary)
+            }
         }
     }
 

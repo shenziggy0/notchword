@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import SQLite3
 import Testing
@@ -5,6 +6,10 @@ import Testing
 
 // 只覆盖核心逻辑：文本分类、词素拼写、响应清洗。
 // TCC、焦点、多屏和真实翻译属于实机验收，不做重复实现逻辑的测试。
+
+private let repositoryResources = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    .appendingPathComponent("Sources/Englishwords/Resources")
 
 private func word(from text: String) -> String? {
     if case .word(let value) = TextFilter.classify(text) { return value }
@@ -54,6 +59,14 @@ struct TextFilterTests {
     func rejectsNumbersAndChinese() {
         #expect(isRejected("12345"))
         #expect(isRejected("你好"))
+    }
+
+    @Test("手动搜索区分中文关键词和混合输入")
+    func classifiesChineseSearchInput() {
+        #expect(TextFilter.classifyChineseSearch("苹果") == .keyword)
+        #expect(TextFilter.classifyChineseSearch("𠀀") == .keyword)
+        #expect(TextFilter.classifyChineseSearch("苹果 apple") == .mixed)
+        #expect(TextFilter.classifyChineseSearch("abandoning") == .other)
     }
 
     @Test("超长文本被拒绝")
@@ -212,6 +225,53 @@ private struct SQLiteTestError: Error, CustomStringConvertible {
 @Suite("词库大小写与屈折回归")
 struct DictionaryLookupTests {
 
+    @Test("随包词库按完整释义和义项顺序反查")
+    func bundledChineseSearch() async throws {
+        let dictionaryURL = repositoryResources.appendingPathComponent("dictionary.sqlite")
+        let store = DictionaryStore(dictionaryURL: dictionaryURL, wordpartsURL: nil)
+        let apples = try await store.searchChineseAsync("苹果")
+        #expect(apples.first?.word == "apple")
+        #expect(apples.first?.gloss == "苹果")
+        #expect(apples.first?.summary == "n. 苹果, 家伙")
+        #expect(apples.filter { $0.word == "apple" }.count == 1)
+        #expect(apples.contains { $0.word == "applejack" })
+
+        let alternatives = try await store.searchChineseAsync("放弃")
+        #expect(alternatives.first?.word == "abandon")
+        #expect(alternatives.count == 8)
+        #expect(Set(alternatives.map(\.word)).count == alternatives.count)
+        let missing = try await store.searchChineseAsync("这是一条未收录的测试关键词")
+        #expect(missing.isEmpty)
+    }
+
+    @Test("地域标记不参与匹配，带标记的原义仍可反查")
+    func chineseSearchIgnoresDialectLabels() async throws {
+        let dictionaryURL = repositoryResources.appendingPathComponent("dictionary.sqlite")
+        let store = DictionaryStore(dictionaryURL: dictionaryURL, wordpartsURL: nil)
+        let firefighters = try await store.searchChineseAsync("消防队员")
+        #expect(firefighters.contains { $0.word == "firefighter" && $0.gloss == "消防队员" })
+        let dudes = try await store.searchChineseAsync("纨绔子弟")
+        #expect(dudes.contains { $0.word == "dude" && $0.summary.contains("<美国、加拿大>") })
+        let country = try await store.searchChineseAsync("加拿大")
+        #expect(!country.contains { $0.word == "dude" })
+    }
+
+    @Test("旧词库可继续用英文查词")
+    func legacyDictionaryAllowsEnglish() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+
+        let legacy = folder.appendingPathComponent("dictionary.sqlite")
+        try FileManager.default.copyItem(at: repositoryResources.appendingPathComponent("dictionary.sqlite"), to: legacy)
+        try writeSQLite(legacy, "DROP TABLE IF EXISTS zh_glosses")
+        let store = DictionaryStore(dictionaryURL: legacy, wordpartsURL: nil)
+        await #expect(throws: DictionaryError.schema("当前词库缺少中文索引")) {
+            try await store.searchChineseAsync("苹果")
+        }
+        #expect(try store.lookup("abandoning").get()?.word == "abandon")
+    }
+
     @Test("大写输入与错映射库都能查到正确词头")
     func uppercaseAndInflection() throws {
         let folder = FileManager.default.temporaryDirectory
@@ -236,6 +296,19 @@ struct DictionaryLookupTests {
         #expect(try store.lookup("FOUNDED").get()?.word == "found")
         #expect(store.lemma(for: "Founded") == "found")
     }
+}
+
+@Test("真人录音可由系统播放器打开，多音词使用语音回退")
+@MainActor
+func bundledPronunciationDecodes() throws {
+    let manifest = repositoryResources.appendingPathComponent("Pronunciations/manifest.json")
+    let catalog = try AppResources.PronunciationCatalog(manifestURL: manifest)
+    for word in ["apple", "abandon", "photograph", "photography"] {
+        let url = try #require(catalog.url(for: word))
+        let recording = try AVAudioPlayer(contentsOf: url)
+        #expect(recording.duration > 0.2)
+    }
+    #expect(catalog.url(for: "record") == nil)
 }
 
 @Suite("文本分类边界")
