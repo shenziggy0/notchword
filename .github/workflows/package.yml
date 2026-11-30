@@ -1,12 +1,13 @@
 name: Package
 # 推送版本 tag 后自动打包，也可手动选择同一版本 tag 补跑。
-# 构建两端安装包并上传到对应 Release 草稿。新建草稿时正文留空。
+# 默认构建双端安装包。只发 macOS 时，在注解 tag 正文单独写一行「发布平台：macOS」。
+# 按所选平台上传打包产物到对应 Release 草稿。新建草稿时正文留空。
 # 已有草稿保留说明并更新同名附件，维护者核对安装包、补写说明后公开发布。
 # macOS 为临时签名（ad-hoc），没有 Developer ID，也不公证。Windows 安装包不签名。
 #
 # 版本号由 resolve-version 解析一次，macOS 与 Windows 共用：
 # 手动补跑时，在 Run workflow 的 Use workflow from 里选择 v主.次.修订 形式的 tag。
-# 双端均按校验过的 tag 提交构建。
+# 安装包均按校验过的 tag 提交构建。
 # 该版本写入 macOS 的 CFBundleShortVersionString、DMG/PKG 文件名和 Windows zip 文件名。
 # 收尾作业上传解包后的 .dmg、.pkg、.zip 和 .sha256，不再上传 artifact 外面的那层 zip。
 on:
@@ -31,6 +32,7 @@ jobs:
       tag: ${{ steps.version.outputs.tag }}
       version: ${{ steps.version.outputs.version }}
       commit: ${{ steps.version.outputs.commit }}
+      build_windows: ${{ steps.version.outputs.build_windows }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -71,11 +73,19 @@ jobs:
             echo "::error::本次运行的提交 $HEAD_COMMIT 与 tag $RAW_TAG 的当前提交 $TAG_COMMIT 不一致，请从该 tag 重新启动 Package。"
             exit 1
           fi
+          BUILD_WINDOWS=true
+          if [[ "$(git cat-file -t "refs/tags/${RAW_TAG}")" == tag ]]; then
+            TAG_BODY="$(git for-each-ref --format='%(contents:body)' "refs/tags/${RAW_TAG}")"
+            if grep -Fxq '发布平台：macOS' <<< "$TAG_BODY"; then
+              BUILD_WINDOWS=false
+            fi
+          fi
           echo "Version: ${VERSION} (tag: ${RAW_TAG}, commit: ${TAG_COMMIT})"
           {
             echo "tag=${RAW_TAG}"
             echo "version=${VERSION}"
             echo "commit=${TAG_COMMIT}"
+            echo "build_windows=${BUILD_WINDOWS}"
           } >> "$GITHUB_OUTPUT"
 
   build-macos-universal:
@@ -184,6 +194,7 @@ jobs:
   build-windows-x64:
     name: Windows x64 ZIP
     needs: resolve-version
+    if: needs.resolve-version.outputs.build_windows == 'true'
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -222,6 +233,12 @@ jobs:
   draft-release:
     name: Upload assets to draft release
     needs: [resolve-version, build-macos-universal, build-windows-x64]
+    if: >-
+      ${{ !cancelled() &&
+        needs.resolve-version.result == 'success' &&
+        needs.build-macos-universal.result == 'success' &&
+        ((needs.resolve-version.outputs.build_windows == 'true' && needs.build-windows-x64.result == 'success') ||
+         (needs.resolve-version.outputs.build_windows == 'false' && needs.build-windows-x64.result == 'skipped')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -235,6 +252,7 @@ jobs:
         shell: bash
         env:
           VERSION: ${{ needs.resolve-version.outputs.version }}
+          BUILD_WINDOWS: ${{ needs.resolve-version.outputs.build_windows }}
         run: |
           set -euo pipefail
           mkdir -p release-assets
@@ -243,9 +261,10 @@ jobs:
             "Englishwords-${VERSION}-universal.dmg.sha256"
             "Englishwords-${VERSION}-universal.pkg"
             "Englishwords-${VERSION}-universal.pkg.sha256"
-            "Englishwords-${VERSION}-win-x64.zip"
-            "Englishwords-${VERSION}-win-x64.zip.sha256"
           )
+          if [[ "$BUILD_WINDOWS" == true ]]; then
+            names+=("Englishwords-${VERSION}-win-x64.zip" "Englishwords-${VERSION}-win-x64.zip.sha256")
+          fi
           for name in "${names[@]}"; do
             found="$(find artifacts -type f -name "$name")"
             count="$(printf '%s\n' "$found" | sed '/^$/d' | wc -l | tr -d ' ')"
@@ -259,9 +278,7 @@ jobs:
           done
           (
             cd release-assets
-            sha256sum -c "Englishwords-${VERSION}-universal.dmg.sha256"
-            sha256sum -c "Englishwords-${VERSION}-universal.pkg.sha256"
-            sha256sum -c "Englishwords-${VERSION}-win-x64.zip.sha256"
+            sha256sum -c -- *.sha256
           )
           ls -lh release-assets
 
@@ -301,14 +318,7 @@ jobs:
             fi
           }
 
-          assets=(
-            "release-assets/Englishwords-${VERSION}-universal.dmg"
-            "release-assets/Englishwords-${VERSION}-universal.dmg.sha256"
-            "release-assets/Englishwords-${VERSION}-universal.pkg"
-            "release-assets/Englishwords-${VERSION}-universal.pkg.sha256"
-            "release-assets/Englishwords-${VERSION}-win-x64.zip"
-            "release-assets/Englishwords-${VERSION}-win-x64.zip.sha256"
-          )
+          assets=(release-assets/*)
           if is_draft="$(gh release view "$TAG" --json isDraft --jq '.isDraft')"; then
             if [[ "$is_draft" != true ]]; then
               echo "::error::Release $TAG 已公开，请使用新版本 tag 构建新的 Release 草稿。"

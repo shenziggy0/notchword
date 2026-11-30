@@ -43,6 +43,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/Englishwords" "$APP/Contents/MacOS/Englishwords"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp ../LICENSE "$APP/Contents/Resources/LICENSE"
 cp -R "$BIN/$BUNDLE" "$APP/Contents/Resources/"
 
 PLIST="$APP/Contents/Info.plist"
