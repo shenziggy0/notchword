@@ -15,6 +15,27 @@
 - 打包工作流若未从 tag 运行，或版本号无法解析为严格的 `x.y.z`，直接失败，不再回退到最近的 `v*` tag 继续构建
 - 打包完成后将安装包上传到 Release 草稿。新建草稿时正文留空，由维护者在公开发布前补写。补跑时可更新已有草稿的同名附件，并保留已写的正文
 
+## [0.6.2] - 2026-12-03
+
+### Added
+
+- macOS 菜单栏和 Windows 托盘新增「检查更新…」。应用会在启动时及运行期间每隔 24 小时检查本平台的正式安装包，发现新版本后可打开对应发布页下载。
+
+### Changed
+
+- 调整查词面板、手动搜索、笔记本与设置窗口的明暗配色、文字层级和操作区。macOS 笔记本将搜索放在分类旁边，窄窗口可通过菜单选择设置分类。
+- 两端手动搜索均可点击查询按钮或按回车提交，空白输入会禁用查询按钮。
+
+### Fixed
+
+- macOS 中文搜词的候选释义在浅色、深色和活动选区中更易辨认。焦点移到候选表后，输入框会撤下蓝色焦点环。
+- Windows 笔记本为每个常查词提供包含单词和次数的读屏名称。离线演示页在淡出后收起面板，开启减少动态效果时立即收起。
+
+### 安装与升级
+
+- macOS 15 及以上可下载 Universal DMG 或 PKG。Windows x64 用户解压 ZIP 后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64）。
+- macOS v0.6.1 和 Windows v0.6.0 的 GitHub 正式包需手动下载本次更新。三种安装包均附同名 SHA-256 校验文件。
+
 ## [0.6.1] - 2026-11-30
 
 本次发布 macOS Universal 版，支持 Apple 芯片和 Intel Mac，最低要求 macOS 15。
@@ -102,7 +123,8 @@ macOS 应用首次发布。
 - 修复取词、翻译取消与密钥保存缺陷
 - 修正自动化权限状态码类型，消除 `AXPicker.describe` 中 bounds 命名歧义
 
-[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/shenziggy0/notchword/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/shenziggy0/notchword/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/shenziggy0/notchword/compare/v0.5.6...v0.6.0
 [0.5.2]: https://github.com/shenziggy0/notchword/compare/v0.1.1...v0.5.2

@@ -48,11 +48,11 @@
 | 平台 | 安装包 | 备注 |
 | --- | --- | --- |
 | macOS（Apple Silicon / Intel） | Universal DMG 或 PKG | 安装前退出旧版；安装后首次启动可能需要重新授权 |
-| Windows x64 | [v0.6.0 ZIP](https://github.com/shenziggy0/notchword/releases/tag/v0.6.0) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
+| Windows x64 | [v0.6.2 ZIP](https://github.com/shenziggy0/notchword/releases/download/v0.6.2/Englishwords-0.6.2-win-x64.zip) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
 
 安装包附带 SHA-256 校验文件。macOS 需要 **macOS 15+** 和 Xcode Command Line Tools 才能从源码构建；Windows 构建使用 .NET 8。
 
-普通安装包会在启动时、以及持续运行期间每隔 24 小时检查一次 GitHub Releases。打开 Mac 菜单栏或 Windows 托盘菜单，即可看到本平台可用的新版本，也可以点「检查更新…」立即查询。选择打开发布页后，下载对应安装包即可升级。已配置 Sparkle 的 Mac 构建使用 Sparkle 更新窗口。
+使用此前的 GitHub 正式版（macOS v0.6.1、Windows v0.6.0）时，请从发布页手动下载本次更新。从 v0.6.2 起，普通安装包会在启动时、以及持续运行期间每隔 24 小时检查一次 GitHub Releases。打开 Mac 菜单栏或 Windows 托盘菜单，即可看到本平台可用的新版本，也可以点「检查更新…」立即查询。选择打开发布页后，下载对应安装包即可升级。已配置 Sparkle 的 Mac 构建使用 Sparkle 更新窗口。
 
 ## 取词安全策略
 
