@@ -52,6 +52,8 @@
 
 安装包附带 SHA-256 校验文件。macOS 需要 **macOS 15+** 和 Xcode Command Line Tools 才能从源码构建；Windows 构建使用 .NET 8。
 
+普通安装包会在启动时、以及持续运行期间每隔 24 小时检查一次 GitHub Releases。打开 Mac 菜单栏或 Windows 托盘菜单，即可看到本平台可用的新版本，也可以点「检查更新…」立即查询。选择打开发布页后，下载对应安装包即可升级。已配置 Sparkle 的 Mac 构建使用 Sparkle 更新窗口。
+
 ## 取词安全策略
 
 被动悬停和划词只通过 macOS Accessibility **只读**读取选区，不会在任意鼠标拖拽时注入模拟 `⌘C`。

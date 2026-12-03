@@ -462,6 +462,7 @@ public partial class App : System.Windows.Application
         menu.Items.Add("打开笔记本…", null, (_, _) => Dispatcher.BeginInvoke(OpenNotebookWindow));
         menu.Items.Add("设置…", null, (_, _) => Dispatcher.BeginInvoke(OpenSettingsWindow));
         menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
+        AddUpdateMenu(menu);
         menu.Items.Add("退出", null, (_, _) => Shutdown());
 
         _trayIcon.ContextMenuStrip = menu;
@@ -582,6 +583,8 @@ public partial class App : System.Windows.Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _updateLifetime.Cancel();
+        _updateLifetime.Dispose();
         _foregroundTimer?.Stop();
         CancelAllRegionTasks();
         _coordinator?.Cancel();

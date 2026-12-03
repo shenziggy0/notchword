@@ -51,6 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     )
     #endif
 
+    private var releaseUpdates: ReleaseUpdateMenu?
     private var statusItem: NSStatusItem!
     private var pauseMenuItem: NSMenuItem?
     private var pauseTarget: NSRunningApplication?
@@ -124,6 +125,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        releaseUpdates?.stop()
         cancelActiveLookup()
         subtitles.dismissed()
         hover?.stop()
@@ -365,14 +367,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
-        #if canImport(Sparkle)
-        if Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil,
-           Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") != nil {
-            let updates = NSMenuItem(title: "检查更新…", action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "")
-            updates.target = updater
-            menu.addItem(updates)
-        }
-        #endif
+        menu.addItem(makeUpdateMenuItem())
 
         let quit = NSMenuItem(title: "退出", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.target = NSApp
@@ -390,6 +385,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.delegate = self
         statusItem.menu = menu
+    }
+
+    private func makeUpdateMenuItem() -> NSMenuItem {
+        #if canImport(Sparkle)
+        if Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil,
+           Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") != nil {
+            let updates = NSMenuItem(title: "检查更新…", action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "")
+            updates.target = updater
+            return updates
+        }
+        #endif
+
+        let updates = ReleaseUpdateMenu()
+        releaseUpdates = updates
+        return updates.item
     }
 
     @objc private func openManualSearch() {
