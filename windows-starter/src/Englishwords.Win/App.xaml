@@ -10,11 +10,11 @@
             <Setter Property="FontFamily" Value="{StaticResource InterfaceFont}"/>
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="Background" Value="{DynamicResource CanvasBrush}"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="UseLayoutRounding" Value="True"/>
         </Style>
         <Style x:Key="PageTitle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontSize" Value="28"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Margin" Value="0,0,0,14"/>
             <Setter Property="AutomationProperties.HeadingLevel" Value="Level1"/>
@@ -30,8 +30,8 @@
             <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource RuleBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="18,14"/>
         </Style>
         <Style x:Key="RowRule" TargetType="Border">
             <Setter Property="Height" Value="1"/>
@@ -42,14 +42,14 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="Background" Value="{DynamicResource ControlBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource RuleBrush}"/>
-            <Setter Property="Padding" Value="13,5"/>
-            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="MinHeight" Value="40"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Tile" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                BorderThickness="1" CornerRadius="12" Padding="{TemplateBinding Padding}">
                             <ContentPresenter x:Name="Caption" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -82,16 +82,17 @@
 
         <Style TargetType="TabItem">
             <Setter Property="MinWidth" Value="86"/>
+            <Setter Property="MinHeight" Value="36"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
                         <Grid>
-                            <Border x:Name="SelectionPill" Background="{DynamicResource GlassSelectionBrush}" BorderBrush="{DynamicResource RuleBrush}"
+                            <Border x:Name="SelectionPill" Background="{DynamicResource TintBrush}" BorderBrush="{DynamicResource RuleBrush}"
                                     BorderThickness="1" CornerRadius="20" Visibility="Collapsed" IsHitTestVisible="False"/>
                             <Border x:Name="Pill" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="20" Padding="14,6">
                                 <ContentPresenter x:Name="TabCaption" ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                  TextElement.Foreground="{DynamicResource GlassInkBrush}" RecognizesAccessKey="True"/>
+                                                  TextElement.Foreground="{DynamicResource SecondaryBrush}" RecognizesAccessKey="True"/>
                             </Border>
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -102,7 +103,7 @@
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="SelectionPill" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="Pill" Property="Background" Value="Transparent"/>
-                                <Setter TargetName="TabCaption" Property="TextElement.Foreground" Value="{DynamicResource GlassSelectedTextBrush}"/>
+                                <Setter TargetName="TabCaption" Property="TextElement.Foreground" Value="{DynamicResource TintTextBrush}"/>
                                 <Setter TargetName="TabCaption" Property="TextElement.FontWeight" Value="SemiBold"/>
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
@@ -121,7 +122,7 @@
                     <ControlTemplate TargetType="TabControl">
                         <Grid KeyboardNavigation.TabNavigation="Local">
                             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
-                            <Border HorizontalAlignment="Left" CornerRadius="18" Padding="3" Margin="0,0,0,12"
+                            <Border HorizontalAlignment="Left" CornerRadius="22" Padding="3" Margin="0,0,0,16"
                                     Background="{DynamicResource NavigationGlass}" BorderThickness="1" BorderBrush="{DynamicResource RuleBrush}">
                                 <TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/>
                             </Border>
@@ -142,12 +143,14 @@
         </Style>
         <Style TargetType="ListBoxItem">
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
                         <Border x:Name="Row" Padding="{TemplateBinding Padding}" CornerRadius="11" Background="Transparent" BorderThickness="1" BorderBrush="Transparent">
-                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -170,7 +173,7 @@
 
         <Style x:Key="SwitchRow" TargetType="CheckBox">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-            <Setter Property="MinHeight" Value="42"/>
+            <Setter Property="MinHeight" Value="46"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -202,11 +205,12 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="Background" Value="{DynamicResource CanvasBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource FieldEdgeBrush}"/>
-            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="MinHeight" Value="40"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Control">
-                        <Border x:Name="Field" CornerRadius="10" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="Field" CornerRadius="12" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
                             <ScrollViewer x:Name="PART_ContentHost"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -239,16 +243,16 @@
         </Style>
         <Style TargetType="ComboBox">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="MinHeight" Value="40"/>
             <Setter Property="Template"><Setter.Value>
                 <ControlTemplate TargetType="ComboBox">
                     <Grid>
                         <ToggleButton Focusable="False" ClickMode="Press" Cursor="Hand" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                             <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
-                                <Border CornerRadius="10" Background="{DynamicResource CanvasBrush}"/>
+                                <Border CornerRadius="12" Background="{DynamicResource CanvasBrush}"/>
                             </ControlTemplate></ToggleButton.Template>
                         </ToggleButton>
-                        <Border x:Name="Outline" BorderThickness="1" BorderBrush="{DynamicResource FieldEdgeBrush}" CornerRadius="10" IsHitTestVisible="False">
+                        <Border x:Name="Outline" BorderThickness="1" BorderBrush="{DynamicResource FieldEdgeBrush}" CornerRadius="12" IsHitTestVisible="False">
                             <DockPanel Margin="10,4">
                                 <Path DockPanel.Dock="Right" Data="M 1,1 L 6,6 11,1" Stroke="{DynamicResource SecondaryBrush}" StrokeThickness="1.5" Margin="10,0,0,0" VerticalAlignment="Center"/>
                                 <ContentPresenter VerticalAlignment="Center"

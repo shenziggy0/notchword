@@ -53,9 +53,7 @@ public partial class NotebookWindow : Window
                     (double)d.Count / maxDaily))
                 .ToArray();
 
-            FrequentList.ItemsSource = stats.Frequent
-                .Select(f => $"{f.Word}  ({f.Count} 次)")
-                .ToArray();
+            FrequentList.ItemsSource = stats.Frequent;
         }
         catch (Exception ex)
         {

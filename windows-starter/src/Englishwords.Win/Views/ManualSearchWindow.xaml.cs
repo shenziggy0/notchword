@@ -14,6 +14,7 @@ internal partial class ManualSearchWindow : Window
         _previousWindow = previousWindow;
         _submit = submit;
         InitializeComponent();
+        WordInput.TextChanged += (_, _) => SearchButton.IsEnabled = !string.IsNullOrWhiteSpace(WordInput.Text);
         SourceInitialized += (_, _) => (System.Windows.Application.Current as App)?.Appearance?.ApplyTitleBar(this);
     }
 
@@ -33,7 +34,7 @@ internal partial class ManualSearchWindow : Window
         }
     }
 
-    private void OnInputKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    private void OnKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {
         // 输入法处理的按键会以 ImeProcessed 报告，继续交给输入法。
         if (e.Key == Key.Escape)
@@ -41,13 +42,20 @@ internal partial class ManualSearchWindow : Window
             e.Handled = true;
             Close();
         }
-        else if (e.Key == Key.Enter)
+        else if (e.Key == Key.Enter && WordInput.IsKeyboardFocused)
         {
             e.Handled = true;
-            var word = WordInput.Text.Trim();
-            if (word.Length == 0) return;
-            Close();
-            _submit(word);
+            SubmitWord();
         }
+    }
+
+    private void SearchButton_Click(object sender, RoutedEventArgs e) => SubmitWord();
+
+    private void SubmitWord()
+    {
+        var word = WordInput.Text.Trim();
+        if (word.Length == 0) return;
+        Close();
+        _submit(word);
     }
 }

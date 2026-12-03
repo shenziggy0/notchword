@@ -62,39 +62,37 @@ internal sealed class DesktopAppearance : IDisposable
             _app.Resources[key] = brush;
         }
 
-        Set("CanvasBrush", "#FBFBFB", "#101011", window);
-        Set("SurfaceBrush", "#FFFFFF", "#141416", window);
-        Set("TextBrush", "#1D1D1F", "#F0EFED", text);
-        Set("SecondaryBrush", "#3C3C43", "#CFCECC", text);
-        Set("RuleBrush", "#EAEAEA", "#2C2C2F", text);
-        Set("FieldEdgeBrush", "#D6D6DA", "#414145", text);
-        Set("AccentBrush", "#2F6FEB", "#3672D6", selected);
-        Set("AccentHoverBrush", "#2560D6", "#326AC6", selected);
-        Set("OnAccentBrush", "#FFFFFF", "#FFFFFF", selectedText);
-        Set("FocusBrush", "#3B82F6", "#88B3FF", selected);
-        Set("TintBrush", "#E8F0FE", "#203451", selected);
-        Set("TintTextBrush", "#255BC1", "#A4C6FF", selectedText);
-        Set("LinkBrush", "#255BC1", "#A4C6FF", text);
-        Set("ControlBrush", "#F3F3F4", "#222224", window);
-        Set("HoverBrush", "#EBEBED", "#29292D", selected);
-        Set("HoverTextBrush", "#1D1D1F", "#F0EFED", selectedText);
-        Set("SwitchOffBrush", "#737378", "#74747C", text);
-        Set("SwitchOnBrush", "#2F6FEB", "#3672D6", selected);
+        Set("CanvasBrush", "#F1F3F9", "#12141A", window);
+        Set("SurfaceBrush", "#FFFFFF", "#1C1F2A", window);
+        Set("TextBrush", "#1C2433", "#EDF1F8", text);
+        Set("SecondaryBrush", "#505E72", "#B4BFD1", text);
+        Set("RuleBrush", "#DEE4EF", "#333A49", text);
+        Set("FieldEdgeBrush", "#C0CAD9", "#566276", text);
+        Set("AccentBrush", "#1763D7", "#4B8BF5", selected);
+        Set("AccentHoverBrush", "#1155BC", "#69A0FA", selected);
+        Set("OnAccentBrush", "#FFFFFF", "#101927", selectedText);
+        Set("FocusBrush", "#1763D7", "#8AB8FF", selected);
+        Set("TintBrush", "#E5EFFF", "#243957", selected);
+        Set("TintTextBrush", "#174EAC", "#B7D3FF", selectedText);
+        Set("LinkBrush", "#174EAC", "#A9CCFF", text);
+        Set("ControlBrush", "#EFF2F8", "#292F3D", window);
+        Set("HoverBrush", "#E3E9F3", "#353D4E", selected);
+        Set("HoverTextBrush", "#1C2433", "#EDF1F8", selectedText);
+        Set("SwitchOffBrush", "#707D90", "#788496", text);
+        Set("SwitchOnBrush", "#178251", "#268759", selected);
         Set("SwitchKnobBrush", "#FFFFFF", "#FFFFFF", window);
         Set("SwitchOnKnobBrush", "#FFFFFF", "#FFFFFF", selectedText);
-        Set("GlassInkBrush", "#3C3C43", "#3C3C43", text);
-        Set("GlassSurfaceBrush", "#FFFFFF", "#FFFFFF", window);
-        Set("GlassSelectionBrush", "#EBEBED", "#EBEBED", selected);
-        Set("GlassSelectedTextBrush", "#1D1D1F", "#1D1D1F", selectedText);
         Set("SelectionLineBrush", "#BCD5FF", "#BCD5FF", selected);
         Set("SelectionWashBrush", "#283775CC", "#283775CC", WpfColor.FromArgb(0, 0, 0, 0));
 
-        // WPF 的这两个区域没有系统背景模糊，用中性磨砂底模拟表面高光。
+        // 浮动工具栏只借用本主题的两种实底色，减少透明效果时使用单一底色。
+        var surface = (SolidColorBrush)_app.Resources["SurfaceBrush"];
+        var control = (SolidColorBrush)_app.Resources["ControlBrush"];
         if (contrast || !_settings.AdvancedEffectsEnabled)
-            _app.Resources["NavigationGlass"] = _app.Resources["GlassSurfaceBrush"];
+            _app.Resources["NavigationGlass"] = surface;
         else
         {
-            var material = new LinearGradientBrush(WpfColor.FromRgb(255, 255, 255), WpfColor.FromRgb(243, 243, 244), 90);
+            var material = new LinearGradientBrush(surface.Color, control.Color, 90);
             material.Freeze();
             _app.Resources["NavigationGlass"] = material;
         }

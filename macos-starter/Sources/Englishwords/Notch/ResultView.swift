@@ -67,7 +67,7 @@ struct ResultView: View {
     @ObservedObject private var speaker = Speaker.shared
     @AccessibilityFocusState(for: .voiceOver) private var accessibilityFocus: Focus?
     @ResultViewState private var focusHeadingOnExpand = false
-    @ScaledMetric(relativeTo: .largeTitle) private var headwordSize: CGFloat = 32
+    @ScaledMetric(relativeTo: .largeTitle) private var headwordSize: CGFloat = 34
     @ScaledMetric(relativeTo: .body) private var definitionSize: CGFloat = 15
     @ScaledMetric(relativeTo: .title2) private var translationSize: CGFloat = 19
 
@@ -86,7 +86,8 @@ struct ResultView: View {
                     if let onBackToSubtitle {
                         Button(action: onBackToSubtitle) {
                             Label("返回字幕", systemImage: "chevron.backward").font(.callout.weight(.medium))
-                                .padding(.horizontal, 12).frame(minHeight: 32)
+                                .padding(.horizontal, 12).frame(minHeight: 40)
+                                .contentShape(Capsule())
                         }
                         .buttonStyle(.plain)
                         .lexiconGlass(in: Capsule())
@@ -99,7 +100,7 @@ struct ResultView: View {
                     }
                     expandedContent
                 }
-                .padding(.horizontal, 18)
+                .padding(.horizontal, 20)
                 .padding(.top, 4)
                 .padding(.bottom, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -278,14 +279,20 @@ struct ResultView: View {
     private func sourceLine(_ result: LookupResult) -> some View {
         let word = result.title.isEmpty ? result.input : result.title
         let speaking = speaker.playingWord == word
-        return HStack(spacing: 7) {
-            Image(systemName: stateSymbol).foregroundStyle(Lexicon.link).accessibilityHidden(true)
-            Text(result.source)
-                .accessibilityFocused($accessibilityFocus, equals: result.kind == .sentence ? .heading : .source)
+        return HStack(spacing: 8) {
+            Image(systemName: stateSymbol)
+                .foregroundStyle(Lexicon.link)
+                .frame(width: 32, height: 32)
+                .background(Lexicon.selected, in: RoundedRectangle(cornerRadius: 10))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(result.source).font(.system(size: 13, weight: .semibold))
+                    .accessibilityFocused($accessibilityFocus, equals: result.kind == .sentence ? .heading : .source)
+                Text(state.request.trigger.label)
+                    .foregroundStyle(Lexicon.secondary)
+                    .accessibilityFocused($accessibilityFocus, equals: .trigger)
+            }
             Spacer(minLength: 6)
-            Text(state.request.trigger.label)
-                .foregroundStyle(Lexicon.secondary)
-                .accessibilityFocused($accessibilityFocus, equals: .trigger)
             if result.kind != .sentence {
                 Button {
                     speaker.speak(word, voiceID: speechVoice, rate: speechRate)
@@ -304,18 +311,14 @@ struct ResultView: View {
         }
         .font(.system(size: 12, weight: .medium))
         .foregroundStyle(Lexicon.ink)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .frame(minHeight: 32)
-        .lexiconGlass(in: RoundedRectangle(cornerRadius: 10))
-        .padding(.bottom, 14)
+        .padding(.bottom, 10)
     }
 
     private func header(_ result: LookupResult) -> some View {
         let title = result.title.isEmpty ? result.input : result.title
         return VStack(alignment: .leading, spacing: 5) {
             Text(title)
-                .font(.system(size: headwordSize, weight: .semibold)).tracking(-0.8)
+                .font(.system(size: headwordSize, weight: .semibold, design: .serif))
                 .foregroundStyle(Lexicon.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -346,9 +349,10 @@ struct ResultView: View {
 
     private func morphology(_ result: LookupResult) -> some View {
         VStack(alignment: .leading, spacing: 9) {
-            HStack(spacing: 7) {
-                Text("词根词缀").fontWeight(.semibold).accessibilityAddTraits(.isHeader)
-                Text("\(result.segments.count) 段").foregroundStyle(Lexicon.secondary)
+            HStack(spacing: 8) {
+                Text("词根词缀").font(.system(size: 14, weight: .semibold)).accessibilityAddTraits(.isHeader)
+                Spacer()
+                Text("\(result.segments.count) 段").monospacedDigit().foregroundStyle(Lexicon.secondary)
             }
             .font(.system(size: 12)).foregroundStyle(Lexicon.ink)
             .accessibilityElement(children: .combine)
@@ -396,8 +400,8 @@ struct ResultView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 12)
-        .overlay(alignment: .top) { Rectangle().fill(Lexicon.hairline).frame(height: 1) }
+        .padding(12)
+        .background(Lexicon.subtle, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .padding(.top, 14)
     }
 
@@ -417,7 +421,8 @@ struct ResultView: View {
                     HStack(spacing: 5) {
                         Text("Esc").fontWeight(.semibold)
                         Text("收起")
-                    }.padding(.horizontal, 12).frame(minHeight: 30)
+                    }.padding(.horizontal, 12).frame(minHeight: 40)
+                        .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .lexiconGlass(in: Capsule())
@@ -428,9 +433,7 @@ struct ResultView: View {
             }
         }
         .font(.system(size: 12)).foregroundStyle(Lexicon.secondary)
-        .padding(.top, 10)
-        .overlay(alignment: .top) { Rectangle().fill(Lexicon.hairline).frame(height: 1) }
-        .padding(.top, 15)
+        .padding(.top, 14)
     }
 
     private func status(title: String, message: String) -> some View {
@@ -545,7 +548,7 @@ struct SegmentChip: View {
         }
         .foregroundStyle(Lexicon.ink)
         .padding(.horizontal, 11).padding(.vertical, 8)
-        .background(seg.role == "root" ? Lexicon.selected : Lexicon.subtle, in: RoundedRectangle(cornerRadius: 8))
+        .background(opensFamily ? Lexicon.selected : Lexicon.surface, in: RoundedRectangle(cornerRadius: 9))
         .accessibilityElement(children: .combine)
     }
 }

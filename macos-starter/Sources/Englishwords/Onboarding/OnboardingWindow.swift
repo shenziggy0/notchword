@@ -20,7 +20,7 @@ final class OnboardingWindow: NSObject, NSWindowDelegate, ObservableObject {
             window.title = "开始使用 Englishwords"
             window.styleMask = [.titled, .closable]
             window.tabbingMode = .disallowed
-            window.setContentSize(NSSize(width: 474, height: 376))
+            window.setContentSize(NSSize(width: 500, height: 432))
             window.isReleasedWhenClosed = false
             window.delegate = self
             window.center()
@@ -79,14 +79,18 @@ private struct OnboardingView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 14) {
             HStack {
                 HStack(spacing: 5) {
                     ForEach(0..<3) { index in
                         Capsule()
-                            .fill(index <= controller.step ? Lexicon.accent : Lexicon.hairline)
-                            .frame(width: index == controller.step ? 25 : 10, height: 5)
+                            .fill(index <= controller.step ? Lexicon.accent : Lexicon.edge)
+                            .frame(width: 22, height: 4)
                     }
+                    Text("\(controller.step + 1) / 3")
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(Lexicon.secondary)
+                        .padding(.leading, 3)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("使用引导")
@@ -95,52 +99,28 @@ private struct OnboardingView: View {
                 Button("稍后") { controller.finish() }
                     .buttonStyle(.borderless).keyboardShortcut(.cancelAction)
             }
-            VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
                 Image(systemName: ["text.cursor", "hand.raised", "viewfinder"][controller.step])
-                    .font(.system(size: 24, weight: .medium))
-                    .foregroundStyle(Lexicon.accent)
-                    .frame(width: 40, height: 40)
-                    .background(Lexicon.selected, in: RoundedRectangle(cornerRadius: 10))
+                    .font(.system(size: 21, weight: .semibold))
+                    .foregroundStyle(Lexicon.link)
+                    .frame(width: 44, height: 44)
+                    .background(Lexicon.selected, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                     .accessibilityHidden(true)
                 Text(["查第一个单词", "允许辅助功能", "识别图片与字幕"][controller.step])
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(.system(size: 28, weight: .bold))
+                    .foregroundStyle(Lexicon.ink)
                     .accessibilityAddTraits(.isHeader)
-                switch controller.step {
-                case 0:
-                    (Text("The villagers foiled an attempt to ") +
-                     Text("abduct").foregroundColor(Lexicon.accent).bold() +
-                     Text(" the young prince."))
-                    Button("查 abduct") { controller.lookupExample?() }
-                        .buttonStyle(.borderedProminent)
-                    if !controller.exampleFeedback.isEmpty {
-                        Text(controller.exampleFeedback).font(.callout)
-                            .accessibilityLabel("查词结果，\(controller.exampleFeedback)")
-                    }
-                    Text("在其他应用里选中英文，再按快捷键。")
-                        .foregroundStyle(Lexicon.secondary)
-                    HStack(spacing: 10) {
-                        shortcut("查词", keys: preferences.lookupHotKey.display)
-                        shortcut("翻译", keys: preferences.translateHotKey.display)
-                    }
-                case 1:
-                    Text("授权后，鼠标停在单词上或划选英文即可取词。也可以稍后从设置授予。")
-                        .foregroundStyle(Lexicon.secondary)
-                    Button("打开辅助功能设置") {
-                        _ = Permissions.ensureAccessibility(prompt: true)
-                        Permissions.openAccessibilitySettings()
-                    }
-                    .controlSize(.large)
-                default:
-                    Text("按 \(preferences.regionHotKey.display) 框选屏幕取词。查看浏览器字幕前，请在设置中启用字幕并允许浏览器自动化。")
-                        .foregroundStyle(Lexicon.secondary)
-                    Text("首次使用时，系统会申请屏幕录制或自动化权限。")
-                        .font(.callout).foregroundStyle(Lexicon.secondary)
-                }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            ScrollView {
+                stepContent
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(18)
+                    .lexiconGroup()
+                    .padding(2)
+            }
+            .scrollBounceBehavior(.basedOnSize)
             .id(controller.step)
-            .transition(reduceMotion ? .identity : .opacity)
-            Spacer(minLength: 0)
+            .transition(.opacity)
             HStack {
                 if controller.step > 0 {
                     Button { advance(controller.previous) } label: {
@@ -155,21 +135,63 @@ private struct OnboardingView: View {
                     .keyboardShortcut(.defaultAction)
             }
         }
-        .padding(26)
+        .padding(24)
+    }
+
+    private var stepContent: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            switch controller.step {
+            case 0:
+                (Text("The villagers foiled an attempt to ") +
+                 Text("abduct").foregroundColor(Lexicon.accent).bold() +
+                 Text(" the young prince."))
+                    .font(.system(size: 19, design: .serif))
+                    .foregroundStyle(Lexicon.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("查 abduct") { controller.lookupExample?() }
+                    .buttonStyle(.bordered).buttonBorderShape(.capsule)
+                if !controller.exampleFeedback.isEmpty {
+                    Text(controller.exampleFeedback).font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel("查词结果，\(controller.exampleFeedback)")
+                }
+                Divider()
+                Text("在其他应用里选中英文，再按快捷键。")
+                    .foregroundStyle(Lexicon.secondary)
+                HStack(spacing: 10) {
+                    shortcut("查词", keys: preferences.lookupHotKey.display)
+                    shortcut("翻译", keys: preferences.translateHotKey.display)
+                }
+            case 1:
+                Text("授权后，鼠标停在单词上或划选英文即可取词。也可以稍后从设置授予。")
+                    .foregroundStyle(Lexicon.secondary)
+                Button("打开辅助功能设置") {
+                    _ = Permissions.ensureAccessibility(prompt: true)
+                    Permissions.openAccessibilitySettings()
+                }
+                .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.large)
+            default:
+                Text("按 \(preferences.regionHotKey.display) 框选屏幕取词。查看浏览器字幕前，请在设置中启用字幕并允许浏览器自动化。")
+                    .foregroundStyle(Lexicon.secondary)
+                Text("首次使用时，系统会申请屏幕录制或自动化权限。")
+                    .font(.callout).foregroundStyle(Lexicon.secondary)
+            }
+        }
     }
 
     private func advance(_ action: () -> Void) {
-        withAnimation(reduceMotion ? nil : .smooth(duration: 0.18)) { action() }
+        withAnimation(.easeOut(duration: reduceMotion ? 0.12 : 0.18)) { action() }
     }
 
     private func shortcut(_ label: String, keys: String) -> some View {
         HStack {
-            Text(label).font(.callout)
+            Text(label).foregroundStyle(Lexicon.secondary)
             Spacer()
             Text(keys).font(.system(.body, design: .monospaced, weight: .semibold))
+                .foregroundStyle(Lexicon.ink)
         }
         .padding(.horizontal, 13).frame(minHeight: 38)
-        .background(Lexicon.surface, in: RoundedRectangle(cornerRadius: 12))
+        .background(Lexicon.subtle, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }

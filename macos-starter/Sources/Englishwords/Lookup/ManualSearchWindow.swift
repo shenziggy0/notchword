@@ -1,11 +1,70 @@
 import AppKit
+import SwiftUI
+
+private final class SearchPanel: NSPanel {
+    var onFocusChange: (() -> Void)?
+
+    override func makeFirstResponder(_ responder: NSResponder?) -> Bool {
+        let accepted = super.makeFirstResponder(responder)
+        onFocusChange?()
+        return accepted
+    }
+}
+
+/// AppKit 更新行的背景状态时，让词头和释义一起跟随活动选区。
+private final class CandidateCell: NSTableCellView {
+    private let labels: [NSTextField]
+
+    init(_ stack: NSStackView) {
+        labels = stack.arrangedSubviews.compactMap { $0 as? NSTextField }
+        super.init(frame: .zero)
+        stack.frame = bounds
+        stack.autoresizingMask = [.width, .height]
+        addSubview(stack)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    // 在当前外观的线性 sRGB 色域测量原生前景与强调色的对比度。
+    private static let selectedTextColor = NSColor(name: nil) { appearance in
+        var text = NSColor.alternateSelectedControlTextColor
+        appearance.performAsCurrentDrawingAppearance {
+            guard let cgSpace = CGColorSpace(name: CGColorSpace.linearSRGB),
+                  let linear = NSColorSpace(cgColorSpace: cgSpace),
+                  let fill = NSColor.selectedContentBackgroundColor.usingColorSpace(linear),
+                  let foreground = text.usingColorSpace(linear) else { return }
+            func luminance(_ color: NSColor) -> CGFloat {
+                0.2126 * color.redComponent + 0.7152 * color.greenComponent + 0.0722 * color.blueComponent
+            }
+            let backgroundLight = luminance(fill)
+            let textLight = luminance(foreground)
+            let contrast = (max(backgroundLight, textLight) + 0.05) / (min(backgroundLight, textLight) + 0.05)
+            if contrast < 4.5 {
+                text = (backgroundLight + 0.05) / 0.05 >= 4.5 ? .black : .white
+            }
+        }
+        return text
+    }
+
+    override var backgroundStyle: NSView.BackgroundStyle {
+        didSet {
+            for label in labels {
+                label.textColor = backgroundStyle == .emphasized ? Self.selectedTextColor : .labelColor
+                // 选中文字色已确定，避免 NSTextFieldCell 再次套用系统白字。
+                label.cell?.backgroundStyle = .normal
+            }
+        }
+    }
+}
 
 @MainActor
 final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFieldDelegate,
                                 NSTableViewDataSource, NSTableViewDelegate {
-    private static let inputHeight: CGFloat = 70
+    private static let inputHeight: CGFloat = 80
 
     private let input = NSTextField()
+    private let searchBox = NSBox()
+    private let searchButton = NSButton()
     private let hint = NSTextField(labelWithString: "")
     private let candidateTable = NSTableView()
     private let candidateScroll = NSScrollView()
@@ -22,24 +81,55 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         self.chineseSearchEnabled = chineseSearchEnabled
         self.searchChinese = searchChinese
         self.submit = submit
-        let window = NSPanel(
+        let window = SearchPanel(
             contentRect: NSRect(x: 0, y: 0, width: 440, height: Self.inputHeight),
             styleMask: [.titled, .closable],
             backing: .buffered, defer: false
         )
         super.init(window: window)
         window.title = "搜索单词"
+        window.titlebarAppearsTransparent = true
+        window.backgroundColor = NSColor(Lexicon.page)
         window.isReleasedWhenClosed = false
         window.hidesOnDeactivate = false
         window.delegate = self
+        window.onFocusChange = { [weak self] in self?.updateSearchFocus() }
 
         input.delegate = self
-        input.placeholderString = "输入英文单词或中文释义，按回车查询"
+        input.placeholderString = "输入英文单词或中文释义"
         input.setAccessibilityLabel("英文单词或中文释义")
+        input.setAccessibilityHelp("按回车查询，使用上下键选择候选词")
+        input.isBordered = false
+        input.drawsBackground = false
+        input.focusRingType = .none
         input.font = .systemFont(ofSize: 17)
         input.translatesAutoresizingMaskIntoConstraints = false
 
-        hint.textColor = .secondaryLabelColor
+        searchBox.boxType = .custom
+        searchBox.titlePosition = .noTitle
+        searchBox.borderWidth = 1
+        searchBox.cornerRadius = 15
+        searchBox.fillColor = NSColor(Lexicon.surface)
+        searchBox.borderColor = NSColor(Lexicon.edge)
+        searchBox.contentViewMargins = .zero
+        searchBox.translatesAutoresizingMaskIntoConstraints = false
+        let searchIcon = NSImageView()
+        searchIcon.image = NSImage(systemSymbolName: "magnifyingglass", accessibilityDescription: nil)
+        searchIcon.contentTintColor = NSColor(Lexicon.link)
+        searchIcon.translatesAutoresizingMaskIntoConstraints = false
+        searchButton.title = "查询"
+        if let symbol = NSImage(systemSymbolName: "return", accessibilityDescription: nil) {
+            searchButton.image = symbol
+            searchButton.imagePosition = .imageOnly
+        }
+        searchButton.target = self
+        searchButton.action = #selector(submitInput)
+        searchButton.setAccessibilityLabel("查询")
+        searchButton.bezelStyle = .accessoryBarAction
+        searchButton.toolTip = "查询（回车）"
+        searchButton.translatesAutoresizingMaskIntoConstraints = false
+
+        hint.textColor = NSColor(Lexicon.secondary)
         hint.maximumNumberOfLines = 2
         hint.isHidden = true
         hint.translatesAutoresizingMaskIntoConstraints = false
@@ -49,7 +139,9 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         candidateTable.addTableColumn(column)
         candidateTable.headerView = nil
         candidateTable.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
-        candidateTable.rowHeight = 42
+        candidateTable.style = .inset
+        candidateTable.backgroundColor = NSColor(Lexicon.surface)
+        candidateTable.rowHeight = 48
         candidateTable.intercellSpacing = NSSize(width: 0, height: 1)
         candidateTable.dataSource = self
         candidateTable.delegate = self
@@ -58,24 +150,43 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         candidateTable.setAccessibilityLabel("英文候选")
         candidateScroll.documentView = candidateTable
         candidateScroll.hasVerticalScroller = true
+        candidateScroll.autohidesScrollers = true
+        candidateScroll.backgroundColor = candidateTable.backgroundColor
+        candidateScroll.wantsLayer = true
+        candidateScroll.layer?.cornerRadius = 14
+        candidateScroll.layer?.masksToBounds = true
         candidateScroll.translatesAutoresizingMaskIntoConstraints = false
         candidateScroll.isHidden = true
 
-        guard let content = window.contentView else { return }
-        content.addSubview(input)
+        guard let content = window.contentView, let boxContent = searchBox.contentView else { return }
+        content.addSubview(searchBox)
+        boxContent.addSubview(searchIcon)
+        boxContent.addSubview(input)
+        boxContent.addSubview(searchButton)
         content.addSubview(hint)
         content.addSubview(candidateScroll)
         window.initialFirstResponder = input
         NSLayoutConstraint.activate([
-            input.topAnchor.constraint(equalTo: content.topAnchor, constant: 18),
-            hint.topAnchor.constraint(equalTo: input.bottomAnchor, constant: 10),
-            candidateScroll.topAnchor.constraint(equalTo: input.bottomAnchor, constant: 10),
+            searchBox.topAnchor.constraint(equalTo: content.topAnchor, constant: 12),
+            searchBox.heightAnchor.constraint(equalToConstant: 44),
+            searchIcon.leadingAnchor.constraint(equalTo: boxContent.leadingAnchor, constant: 12),
+            searchIcon.centerYAnchor.constraint(equalTo: boxContent.centerYAnchor),
+            searchIcon.widthAnchor.constraint(equalToConstant: 18),
+            input.leadingAnchor.constraint(equalTo: searchIcon.trailingAnchor, constant: 9),
+            input.centerYAnchor.constraint(equalTo: boxContent.centerYAnchor),
+            input.trailingAnchor.constraint(equalTo: searchButton.leadingAnchor, constant: -6),
+            searchButton.centerYAnchor.constraint(equalTo: boxContent.centerYAnchor),
+            searchButton.trailingAnchor.constraint(equalTo: boxContent.trailingAnchor, constant: -5),
+            searchButton.widthAnchor.constraint(equalToConstant: 40),
+            searchButton.heightAnchor.constraint(equalToConstant: 36),
+            hint.topAnchor.constraint(equalTo: searchBox.bottomAnchor, constant: 12),
+            candidateScroll.topAnchor.constraint(equalTo: searchBox.bottomAnchor, constant: 12),
             candidateScroll.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -12)
         ])
-        for view in [input, hint, candidateScroll] as [NSView] {
+        for view in [searchBox, hint, candidateScroll] as [NSView] {
             NSLayoutConstraint.activate([
-                view.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 18),
-                view.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -18)
+                view.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 12),
+                view.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -12)
             ])
         }
     }
@@ -88,6 +199,7 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
             let front = NSWorkspace.shared.frontmostApplication
             previousApp = front?.processIdentifier == ProcessInfo.processInfo.processIdentifier ? nil : front
             input.stringValue = ""
+            searchButton.isEnabled = false
             showCandidates()
             window.center()
         }
@@ -118,11 +230,21 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
             }
         }
         guard commandSelector == #selector(NSResponder.insertNewline(_:)) else { return false }
-        let text = textView.string.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return true }
+        search(textView.string)
+        return true
+    }
+
+    @objc private func submitInput() {
+        guard (input.currentEditor() as? NSTextView)?.hasMarkedText() != true else { return }
+        search(input.stringValue)
+    }
+
+    private func search(_ raw: String) {
+        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
         if candidates.indices.contains(candidateTable.selectedRow) {
             chooseCandidate(candidateTable.selectedRow)
-            return true
+            return
         }
         switch TextFilter.classifyChineseSearch(text) {
         case .other:
@@ -136,16 +258,31 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
                 findCandidates(text)
             }
         }
-        return true
     }
 
     func controlTextDidChange(_ notification: Notification) {
+        searchButton.isEnabled = !input.stringValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         cancelSearch()
         if !candidates.isEmpty || !hint.isHidden { showCandidates() }
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
+        updateSearchFocus()
         if !candidates.isEmpty { _ = checkChineseSearchEnabled() }
+    }
+
+    func windowDidResignKey(_ notification: Notification) {
+        searchBox.borderColor = NSColor(Lexicon.edge)
+    }
+
+    private func updateSearchFocus() {
+        guard let window, window.isKeyWindow, let responder = window.firstResponder else {
+            searchBox.borderColor = NSColor(Lexicon.edge)
+            return
+        }
+        // 编辑期间，AppKit 将键盘焦点交给输入框的共享 field editor。
+        let inputFocused = responder === input || responder === input.currentEditor()
+        searchBox.borderColor = NSColor(inputFocused ? Lexicon.focus : Lexicon.edge)
     }
 
     private func checkChineseSearchEnabled() -> Bool {
@@ -186,12 +323,15 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
 
         if let window {
             let rowHeight = candidateTable.rowHeight + candidateTable.intercellSpacing.height
-            let extraHeight = matches.isEmpty ? (message.isEmpty ? 0 : 30) : CGFloat(matches.count) * rowHeight
+            let extraHeight = matches.isEmpty ? (message.isEmpty ? 0 : 36) : CGFloat(matches.count) * rowHeight + 12
             let size = NSSize(width: window.contentView?.bounds.width ?? 440, height: Self.inputHeight + extraHeight)
             var frame = window.frame
             frame.size.height = window.frameRect(forContentRect: NSRect(origin: .zero, size: size)).height
             frame.origin.y = window.frame.maxY - frame.height
-            if let screen = window.screen { frame.origin.y = max(screen.visibleFrame.minY, frame.origin.y) }
+            if let visible = window.screen?.visibleFrame {
+                frame.size.height = min(frame.height, visible.height)
+                frame.origin.y = min(max(visible.minY, frame.origin.y), visible.maxY - frame.height)
+            }
             window.setFrame(frame, display: true)
         }
         if !matches.isEmpty { selectCandidate(0) }
@@ -208,9 +348,9 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
         let candidate = candidates[row]
         let word = NSTextField(labelWithString: candidate.word)
-        word.font = .systemFont(ofSize: 14, weight: .semibold)
+        word.font = .systemFont(ofSize: 15, weight: .semibold)
         let definition = NSTextField(labelWithString: candidate.summary)
-        definition.font = .systemFont(ofSize: 12)
+        definition.font = .systemFont(ofSize: 13)
         definition.lineBreakMode = .byTruncatingTail
         definition.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
@@ -221,7 +361,7 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         cell.edgeInsets = NSEdgeInsets(top: 4, left: 8, bottom: 4, right: 8)
         cell.spacing = 2
         cell.toolTip = candidate.summary
-        return cell
+        return CandidateCell(cell)
     }
 
     @objc private func chooseClickedCandidate() {

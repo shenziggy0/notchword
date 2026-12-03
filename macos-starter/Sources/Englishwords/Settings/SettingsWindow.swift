@@ -349,15 +349,17 @@ struct SettingsView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let compact = proxy.size.width < 690
-            HStack(alignment: .top, spacing: compact ? 0 : 16) {
+            let compact = proxy.size.width < 720
+            HStack(alignment: .top, spacing: compact ? 0 : 12) {
                 if !compact {
                     sidebar
                 }
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 0) {
                     HStack {
                         Text(model.selectedTab.rawValue)
-                            .font(.system(size: 17, weight: .semibold)).accessibilityAddTraits(.isHeader)
+                            .font(.system(size: 30, weight: .bold))
+                            .foregroundStyle(Lexicon.ink)
+                            .accessibilityAddTraits(.isHeader)
                         Spacer()
                         if compact {
                             Menu {
@@ -370,34 +372,17 @@ struct SettingsView: View {
                             } label: {
                                 Label("设置分类", systemImage: "sidebar.left")
                             }
+                            .controlSize(.large)
                             .fixedSize()
                             .accessibilityLabel("选择设置分类")
                         }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 10)
-                    Form {
-                        switch model.selectedTab {
-                        case .general:
-                            generalSection
-                            panelSection
-                        case .lookup:
-                            automaticSection
-                            hotkeySection
-                        case .dictionaries: dictionarySection
-                        case .translation: translationSection
-                        case .subtitles: subtitleSection
-                        case .speech: speechSection
-                        case .rules: appRulesSection
-                        case .about: aboutSection
-                        }
-                    }
-                    .formStyle(.grouped)
-                    .scrollContentBackground(.hidden)
-                    .toggleStyle(.switch)
-                    .id(model.selectedTab)
-                    .transition(.opacity)
-                    .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: model.selectedTab)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    formContent
+                        .id(model.selectedTab)
+                        .transition(.opacity)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: model.selectedTab)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
@@ -412,35 +397,115 @@ struct SettingsView: View {
         }
     }
 
+    private var formContent: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                ForEach(sections: currentSections) { section in
+                    VStack(alignment: .leading, spacing: 7) {
+                        if !section.header.isEmpty {
+                            section.header
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(Lexicon.secondary)
+                                .padding(.horizontal, 4)
+                                .accessibilityAddTraits(.isHeader)
+                        }
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(section.content) { row in
+                                if row.id != section.content.first?.id {
+                                    Divider().padding(.leading, 14)
+                                }
+                                row
+                                    .padding(.vertical, 7)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .frame(minHeight: 44)
+                                    .padding(.horizontal, 14)
+                            }
+                        }
+                        .lexiconGroup()
+                        if !section.footer.isEmpty {
+                            section.footer
+                                .font(.callout)
+                                .foregroundStyle(Lexicon.secondary)
+                                .padding(.horizontal, 4)
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+        }
+        .font(.system(size: 14))
+        .labeledContentStyle(SettingsRowLabelStyle())
+    }
+
+    @ViewBuilder private var currentSections: some View {
+        switch model.selectedTab {
+        case .general:
+            generalSection
+            panelSection
+        case .lookup:
+            automaticSection
+            hotkeySection
+        case .dictionaries: dictionarySection
+        case .translation: translationSection
+        case .subtitles: subtitleSection
+        case .speech: speechSection
+        case .rules: appRulesSection
+        case .about: aboutSection
+        }
+    }
+
     private var sidebar: some View {
         let selection = Binding<SettingsPane?>(get: { model.selectedTab }, set: { pane in
             if let pane { model.selectedTab = pane }
         })
         return List(SettingsPane.allCases, selection: selection) { pane in
-            Label(pane.rawValue, systemImage: pane.symbol)
-                .font(.system(.body, weight: .medium))
-                .padding(.vertical, 5)
-                .tag(pane)
+            let selected = model.selectedTab == pane
+            HStack(spacing: 10) {
+                Image(systemName: pane.symbol)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(selected ? Color.primary : Lexicon.link)
+                    .frame(width: 28, height: 28)
+                    .background(selected ? Color.primary.opacity(0.09) : Lexicon.selected,
+                                in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .accessibilityHidden(true)
+                Text(pane.rawValue)
+                    .font(.system(size: 14, weight: selected ? .semibold : .medium))
+            }
+            .frame(minHeight: 40)
+            .tag(pane)
         }
         .listStyle(.sidebar)
         .scrollContentBackground(.hidden)
-        .padding(5)
-        .frame(width: 154)
-        .lexiconGlass(in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .padding(4)
+        .frame(width: 166)
+        .background(Lexicon.sidebar, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .accessibilityLabel("设置分类")
+    }
+
+    private func settingsSwitch(_ title: String, isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) {
+            Text(title).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.switch)
     }
 
     @ViewBuilder private var generalSection: some View {
         Section("外观") {
-            Picker("主题", selection: $theme) {
-                ForEach(LexiconTheme.allCases, id: \.self) { choice in
-                    Text(choice.label).tag(choice)
+            LabeledContent("主题") {
+                Picker("主题", selection: $theme) {
+                    ForEach(LexiconTheme.allCases, id: \.self) { choice in
+                        Text(choice.label).tag(choice)
+                    }
                 }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .frame(maxWidth: 290)
             }
-            .pickerStyle(.segmented)
         }
         Section("启动") {
-            Toggle("登录后启动", isOn: Binding(get: { model.loginEnabled }, set: model.changeLoginItem))
+            settingsSwitch("登录后启动", isOn: Binding(get: { model.loginEnabled }, set: model.changeLoginItem))
             if !model.loginMessage.isEmpty {
                 Text(model.loginMessage).font(.callout).foregroundStyle(Lexicon.secondary)
                 Button("打开登录项设置") { SMAppService.openSystemSettingsLoginItems() }
@@ -469,12 +534,14 @@ struct SettingsView: View {
 
     private func permissionRow(_ label: String, state: String, action: @escaping () -> Void) -> some View {
         HStack {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(label)
                 Text(state).font(.callout).foregroundStyle(Lexicon.secondary)
             }
             Spacer()
-            Button("打开设置", action: action).accessibilityLabel("打开\(label)设置")
+            Button("打开设置", action: action)
+                .fixedSize()
+                .accessibilityLabel("打开\(label)设置")
         }
     }
 
@@ -485,7 +552,7 @@ struct SettingsView: View {
 
     private var hotkeySection: some View {
         Section("快捷键") {
-            Toggle("启用区域取词", isOn: binding(\.regionLookupEnabled))
+            settingsSwitch("启用区域取词", isOn: binding(\.regionLookupEnabled))
             ForEach(hotkeys.indices, id: \.self) { index in
                 let (label, keyPath) = hotkeys[index]
                 LabeledContent(label) {
@@ -594,18 +661,18 @@ struct SettingsView: View {
 
     private var automaticSection: some View {
         Section("自动取词") {
-            Toggle("悬停取词", isOn: binding(\.hoverEnabled))
-            Toggle("划词取词", isOn: binding(\.selectionEnabled))
+            settingsSwitch("悬停取词", isOn: binding(\.hoverEnabled))
+            settingsSwitch("划词取词", isOn: binding(\.selectionEnabled))
             durationSlider("悬停时长", value: binding(\.hoverDwellSeconds), seconds: preferences.hoverDwell,
                            range: 0.15...1.5, step: 0.05, digits: 2)
-            Toggle("显示词根词缀", isOn: binding(\.showWordParts))
+            settingsSwitch("显示词根词缀", isOn: binding(\.showWordParts))
         }
     }
 
     private var panelSection: some View {
         Section {
-            Toggle("鼠标移入时展开", isOn: binding(\.expandsOnHover))
-            Toggle("展开时触觉反馈", isOn: binding(\.hapticOnExpand))
+            settingsSwitch("鼠标移入时展开", isOn: binding(\.expandsOnHover))
+            settingsSwitch("展开时触觉反馈", isOn: binding(\.hapticOnExpand))
             durationSlider("自动收起", value: binding(\.autoHideSeconds), seconds: preferences.autoHideInterval,
                            range: 2...15, step: 0.5, digits: 1)
         } header: {
@@ -629,15 +696,16 @@ struct SettingsView: View {
                     .frame(minWidth: 48, alignment: .trailing)
                     .accessibilityHidden(true)
             }
+            .frame(maxWidth: 290)
         }
     }
 
     private var subtitleSection: some View {
         Section {
-            Toggle("启用浏览器字幕查询", isOn: binding(\.videoSubtitles))
-            Toggle("允许屏幕字幕识别", isOn: binding(\.screenSubtitles))
-            Toggle("查看字幕时暂停视频", isOn: binding(\.pausesVideoOnPeek))
-            Toggle("收起字幕时恢复视频", isOn: binding(\.resumesVideoAfterPeek))
+            settingsSwitch("启用浏览器字幕查询", isOn: binding(\.videoSubtitles))
+            settingsSwitch("允许屏幕字幕识别", isOn: binding(\.screenSubtitles))
+            settingsSwitch("查看字幕时暂停视频", isOn: binding(\.pausesVideoOnPeek))
+            settingsSwitch("收起字幕时恢复视频", isOn: binding(\.resumesVideoAfterPeek))
         } header: {
             Text("字幕与播放")
         } footer: {
@@ -685,8 +753,9 @@ struct SettingsView: View {
                 }
             }
             .listStyle(.plain)
+            .environment(\.defaultMinListRowHeight, 44)
             .scrollContentBackground(.hidden)
-            .frame(height: min(210, CGFloat(preferences.dictionarySources.count * 40 + 12)))
+            .frame(height: min(232, CGFloat(preferences.dictionarySources.count * 44 + 12)))
             Button("导入 StarDict…") { model.importDictionary(into: preferences) }
             if !model.dictionaryMessage.isEmpty {
                 Text(model.dictionaryMessage).font(.callout).foregroundStyle(Lexicon.secondary)
@@ -730,7 +799,7 @@ struct SettingsView: View {
             if !model.localExample.isEmpty { Text(model.localExample) }
         }
         Section {
-            Toggle("本地不可用时允许联网翻译", isOn: binding(\.onlineEnabled))
+            settingsSwitch("本地不可用时允许联网翻译", isOn: binding(\.onlineEnabled))
                 .onChange(of: preferences.onlineEnabled) { _, _ in refreshOnlineStatus() }
             if preferences.onlineEnabled {
                 Picker("翻译服务", selection: binding(\.translationPreset)) {
@@ -746,16 +815,22 @@ struct SettingsView: View {
                     refreshOnlineStatus()
                 }
                 if preferences.translationPreset == .custom {
-                    TextField("服务地址", text: binding(\.baseURL), prompt: Text("https://api.openai.com/v1"))
-                        .focused($translationField, equals: .address)
-                        .onSubmit(refreshOnlineStatus)
+                    LabeledContent("服务地址") {
+                        TextField("服务地址", text: binding(\.baseURL), prompt: Text("https://api.openai.com/v1"))
+                            .focused($translationField, equals: .address)
+                            .onSubmit(refreshOnlineStatus)
+                    }
                 } else {
                     LabeledContent("服务地址", value: preferences.onlineAddress)
                 }
-                TextField("模型", text: binding(\.onlineModel), prompt: Text(preferences.translationPreset.defaultModel))
-                    .focused($translationField, equals: .model)
-                    .onSubmit(refreshOnlineStatus)
-                SecureField("API 密钥", text: $model.apiKeyInput, prompt: Text("只保存到钥匙串"))
+                LabeledContent("模型") {
+                    TextField("模型", text: binding(\.onlineModel), prompt: Text(preferences.translationPreset.defaultModel))
+                        .focused($translationField, equals: .model)
+                        .onSubmit(refreshOnlineStatus)
+                }
+                LabeledContent("API 密钥") {
+                    SecureField("API 密钥", text: $model.apiKeyInput, prompt: Text("只保存到钥匙串"))
+                }
                 HStack {
                     Text("密钥" + model.keyMessage).font(.callout).foregroundStyle(Lexicon.secondary)
                     Spacer()
@@ -816,6 +891,17 @@ struct SettingsView: View {
     }
 }
 
+/// 分组内保留系统控件，将标签和值分别对齐到行的两端。
+private struct SettingsRowLabelStyle: LabeledContentStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 12) {
+            configuration.label.fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+            configuration.content
+        }
+    }
+}
+
 // MARK: - 语言包
 
 @MainActor
@@ -850,16 +936,25 @@ struct LanguagePackView: View {
     @ObservedObject var model: LanguagePackModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Image(systemName: "character.bubble")
-                .font(.system(size: 24, weight: .medium)).foregroundStyle(Lexicon.accent)
-                .accessibilityHidden(true)
-            Text("英译中语言包").font(.system(size: 17, weight: .semibold))
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 12) {
+                Image(systemName: "character.bubble")
+                    .font(.system(size: 21, weight: .medium))
+                    .foregroundStyle(Lexicon.link)
+                    .frame(width: 44, height: 44)
+                    .background(Lexicon.selected, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .accessibilityHidden(true)
+                Text("英译中语言包")
+                    .font(.system(size: 26, weight: .bold))
+                    .accessibilityAddTraits(.isHeader)
+            }
             ScrollView {
                 Text(model.status)
                     .font(.body).foregroundStyle(Lexicon.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
             }
+            .lexiconGroup()
             HStack(spacing: 9) {
                 Spacer()
                 if model.isPreparing { ProgressView().controlSize(.small).accessibilityHidden(true) }

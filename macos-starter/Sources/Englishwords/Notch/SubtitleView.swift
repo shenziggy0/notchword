@@ -30,13 +30,18 @@ struct SubtitleView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
-                Image(systemName: "captions.bubble.fill")
-                    .foregroundStyle(Lexicon.link).accessibilityHidden(true)
-                Text("视频字幕").font(.headline).accessibilityAddTraits(.isHeader)
-                if tracker.current != nil {
-                    Text("\(tracker.position + 1) / \(tracker.cues.count)")
-                        .monospacedDigit().font(.callout).foregroundStyle(Lexicon.secondary)
+            HStack(spacing: 6) {
+                Image(systemName: "captions.bubble")
+                    .foregroundStyle(Lexicon.link)
+                    .frame(width: 32, height: 32)
+                    .background(Lexicon.selected, in: RoundedRectangle(cornerRadius: 10))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("视频字幕").font(.headline).accessibilityAddTraits(.isHeader)
+                    if tracker.current != nil {
+                        Text("\(tracker.position + 1) / \(tracker.cues.count)")
+                            .monospacedDigit().font(.callout).foregroundStyle(Lexicon.secondary)
+                    }
                 }
                 Spacer()
                 Button { tracker.move(by: -1) } label: { LexiconIcon(.previous, size: 16) }
@@ -60,8 +65,6 @@ struct SubtitleView: View {
             }
             .buttonStyle(LexiconIconButtonStyle())
             .foregroundStyle(Lexicon.ink)
-            .padding(5)
-            .lexiconGlass(in: RoundedRectangle(cornerRadius: 10))
             if let cue = tracker.current {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(linkedWords(cue.text))
@@ -96,7 +99,7 @@ struct SubtitleView: View {
                 .font(.system(size: 12, weight: .medium)).foregroundStyle(Lexicon.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, 18).padding(.top, 4).padding(.bottom, 12)
+        .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 14)
         .foregroundStyle(Lexicon.ink)
         .frame(maxWidth: .infinity, alignment: .leading)
     }

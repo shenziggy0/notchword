@@ -2,21 +2,22 @@ import AppKit
 import CoreText
 import SwiftUI
 
+private typealias LexiconState<Value> = State<Value>
+
 enum Lexicon {
-    static let page = adaptive(0xFBFBFB, 0x101011)
-    static let surface = adaptive(0xFFFFFF, 0x141416)
-    static let subtle = adaptive(0xF3F3F4, 0x222224)
-    static let ink = adaptive(0x1D1D1F, 0xF0EFED)
-    static let secondary = adaptive(0x3C3C43, 0xCFCECC)
-    static let hairline = adaptive(0xEAEAEA, 0x2C2C2F)
-    static let edge = adaptive(0xD6D6DA, 0x414145)
-    static let accent = adaptive(0x2F6FEB, 0x3672D6)
-    // 小字号蓝字在浅色实底和深色选中底上都须保持可读。
-    static let link = adaptive(0x255BC1, 0xA4C6FF)
-    static let selected = adaptive(0xE8F0FE, 0x203451)
-    static let focus = adaptive(0x3B82F6, 0x88B3FF)
-    static let glassWash = Color.white.opacity(0.82)
-    static let glassHighlight = Color.white.opacity(0.88)
+    static let page = adaptive(0xF1F3F9, 0x12141A)
+    static let sidebar = adaptive(0xEEEFF8, 0x181B24)
+    static let surface = adaptive(0xFFFFFF, 0x1C1F2A)
+    static let subtle = adaptive(0xF3F5FA, 0x282D3A)
+    static let ink = adaptive(0x192334, 0xECF0F8)
+    static let secondary = adaptive(0x505E72, 0xBBC4D4)
+    static let hairline = adaptive(0xDEE4EE, 0x363E4E)
+    static let edge = adaptive(0xC6CFDE, 0x495265)
+    static let accent = adaptive(0x1763D7, 0x376DCB)
+    static let link = adaptive(0x1958B4, 0xA8C8FF)
+    static let selected = adaptive(0xE5EFFF, 0x243B5C)
+    static let focus = adaptive(0x1763D7, 0x94BBFF)
+    static let shadow = adaptive(0x263E66, 0x000000)
 
     private static func adaptive(_ light: Int, _ dark: Int) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
@@ -80,17 +81,16 @@ private struct ControlGlass<S: InsettableShape>: ViewModifier {
                 shape.fill(Lexicon.surface)
             } else {
                 glassBackground
-                    .overlay { shape.inset(by: 1).strokeBorder(Lexicon.glassHighlight, lineWidth: 1) }
             }
         }
-        .overlay { shape.strokeBorder(Lexicon.edge, lineWidth: 1).allowsHitTesting(false) }
-        .environment(\.colorScheme, .light)
+        .overlay { shape.strokeBorder(contrast == .increased ? Lexicon.secondary : Lexicon.edge,
+                                      lineWidth: contrast == .increased ? 1.5 : 0.5).allowsHitTesting(false) }
     }
 
     @ViewBuilder private var glassBackground: some View {
         #if compiler(>=6.2)
         if #available(macOS 26, *) {
-            Color.clear.glassEffect(.regular.tint(Lexicon.glassWash), in: shape)
+            Color.clear.glassEffect(.regular.tint(Lexicon.surface.opacity(0.46)), in: shape)
         } else {
             frostedMaterial
         }
@@ -100,7 +100,7 @@ private struct ControlGlass<S: InsettableShape>: ViewModifier {
     }
 
     private var frostedMaterial: some View {
-        shape.fill(.regularMaterial).overlay { shape.fill(Lexicon.glassWash) }
+        shape.fill(.regularMaterial).overlay { shape.fill(Lexicon.surface.opacity(0.65)) }
     }
 }
 
@@ -115,8 +115,17 @@ extension View {
         modifier(ControlGlass(shape: shape))
     }
 
+    func lexiconGroup(radius: CGFloat = 16) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return background {
+            shape.fill(Lexicon.surface)
+                .shadow(color: Lexicon.shadow.opacity(0.07), radius: 6, y: 2)
+        }
+        .overlay { shape.strokeBorder(Lexicon.hairline, lineWidth: 0.5).allowsHitTesting(false) }
+    }
+
     func notchSurface(compact: Bool = false) -> some View {
-        let radius: CGFloat = compact ? 12 : 16
+        let radius: CGFloat = compact ? 16 : 22
         let shape = UnevenRoundedRectangle(topLeadingRadius: 0, bottomLeadingRadius: radius,
                                            bottomTrailingRadius: radius, topTrailingRadius: 0)
         return background(Lexicon.surface)
@@ -158,14 +167,16 @@ struct LexiconIcon: View {
 struct LexiconIconButtonStyle: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isEnabled) private var enabled
+    @LexiconState private var hovered = false
     var active = false
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(active ? Lexicon.link : Lexicon.secondary)
-            .frame(width: 32, height: 32)
-            .background(active ? Lexicon.selected : Lexicon.subtle, in: RoundedRectangle(cornerRadius: 8))
-            .contentShape(Rectangle())
+            .foregroundStyle(active || hovered ? Lexicon.link : Lexicon.secondary)
+            .frame(width: 40, height: 40)
+            .background(active || hovered ? Lexicon.selected : Lexicon.subtle, in: Circle())
+            .contentShape(Circle())
+            .onHover { hovered = $0 && enabled }
             .opacity(enabled ? (configuration.isPressed ? 0.75 : 1) : 0.48)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
