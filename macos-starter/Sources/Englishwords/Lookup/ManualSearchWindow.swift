@@ -1,4 +1,5 @@
 import AppKit
+import QuartzCore
 import SwiftUI
 
 private final class SearchPanel: NSPanel {
@@ -60,7 +61,12 @@ private final class CandidateCell: NSTableCellView {
 @MainActor
 final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFieldDelegate,
                                 NSTableViewDataSource, NSTableViewDelegate {
-    private static let inputHeight: CGFloat = 80
+    private static let inputHeight: CGFloat = 88
+
+    private struct Candidate {
+        let word: String
+        let summary: String
+    }
 
     private let input = NSTextField()
     private let searchBox = NSBox()
@@ -69,16 +75,21 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
     private let candidateTable = NSTableView()
     private let candidateScroll = NSScrollView()
     private var previousApp: NSRunningApplication?
-    private var candidates: [ChineseWordMatch] = []
+    private var candidates: [Candidate] = []
+    private var highlightedPrefix: String?
+    private var hasShownCandidates = false
     private var searchTask: Task<Void, Never>?
-    private let chineseSearchEnabled: () -> Bool
+    private let builtinSearchEnabled: () -> Bool
+    private let suggestEnglish: (String) async throws -> [DictionaryStore.EnglishSuggestion]
     private let searchChinese: (String) async throws -> [ChineseWordMatch]
     private let submit: (String, NSScreen?) -> Void
 
-    init(chineseSearchEnabled: @escaping () -> Bool,
+    init(builtinSearchEnabled: @escaping () -> Bool,
+         suggestEnglish: @escaping (String) async throws -> [DictionaryStore.EnglishSuggestion],
          searchChinese: @escaping (String) async throws -> [ChineseWordMatch],
          submit: @escaping (String, NSScreen?) -> Void) {
-        self.chineseSearchEnabled = chineseSearchEnabled
+        self.builtinSearchEnabled = builtinSearchEnabled
+        self.suggestEnglish = suggestEnglish
         self.searchChinese = searchChinese
         self.submit = submit
         let window = SearchPanel(
@@ -96,9 +107,9 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         window.onFocusChange = { [weak self] in self?.updateSearchFocus() }
 
         input.delegate = self
-        input.placeholderString = "输入英文单词或中文释义"
+        input.placeholderString = "英文单词或中文释义"
         input.setAccessibilityLabel("英文单词或中文释义")
-        input.setAccessibilityHelp("按回车查询，使用上下键选择候选词")
+        input.setAccessibilityHelp("回车查询，按向下键选择英文建议")
         input.isBordered = false
         input.drawsBackground = false
         input.focusRingType = .none
@@ -108,7 +119,7 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         searchBox.boxType = .custom
         searchBox.titlePosition = .noTitle
         searchBox.borderWidth = 1
-        searchBox.cornerRadius = 15
+        searchBox.cornerRadius = 12
         searchBox.fillColor = NSColor(Lexicon.surface)
         searchBox.borderColor = NSColor(Lexicon.edge)
         searchBox.contentViewMargins = .zero
@@ -134,13 +145,14 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         hint.isHidden = true
         hint.translatesAutoresizingMaskIntoConstraints = false
 
-        let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("ChineseWord"))
+        let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("WordSuggestion"))
         column.resizingMask = .autoresizingMask
         candidateTable.addTableColumn(column)
         candidateTable.headerView = nil
         candidateTable.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
         candidateTable.style = .inset
         candidateTable.backgroundColor = NSColor(Lexicon.surface)
+        candidateTable.allowsEmptySelection = true
         candidateTable.rowHeight = 48
         candidateTable.intercellSpacing = NSSize(width: 0, height: 1)
         candidateTable.dataSource = self
@@ -153,7 +165,7 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         candidateScroll.autohidesScrollers = true
         candidateScroll.backgroundColor = candidateTable.backgroundColor
         candidateScroll.wantsLayer = true
-        candidateScroll.layer?.cornerRadius = 14
+        candidateScroll.layer?.cornerRadius = 12
         candidateScroll.layer?.masksToBounds = true
         candidateScroll.translatesAutoresizingMaskIntoConstraints = false
         candidateScroll.isHidden = true
@@ -167,8 +179,8 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         content.addSubview(candidateScroll)
         window.initialFirstResponder = input
         NSLayoutConstraint.activate([
-            searchBox.topAnchor.constraint(equalTo: content.topAnchor, constant: 12),
-            searchBox.heightAnchor.constraint(equalToConstant: 44),
+            searchBox.topAnchor.constraint(equalTo: content.topAnchor, constant: 16),
+            searchBox.heightAnchor.constraint(equalToConstant: 48),
             searchIcon.leadingAnchor.constraint(equalTo: boxContent.leadingAnchor, constant: 12),
             searchIcon.centerYAnchor.constraint(equalTo: boxContent.centerYAnchor),
             searchIcon.widthAnchor.constraint(equalToConstant: 18),
@@ -198,6 +210,7 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         if !window.isVisible {
             let front = NSWorkspace.shared.frontmostApplication
             previousApp = front?.processIdentifier == ProcessInfo.processInfo.processIdentifier ? nil : front
+            hasShownCandidates = false
             input.stringValue = ""
             searchButton.isEnabled = false
             showCandidates()
@@ -261,14 +274,38 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
     }
 
     func controlTextDidChange(_ notification: Notification) {
-        searchButton.isEnabled = !input.stringValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let text = input.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        searchButton.isEnabled = !text.isEmpty
         cancelSearch()
         if !candidates.isEmpty || !hint.isHidden { showCandidates() }
+        guard (input.currentEditor() as? NSTextView)?.hasMarkedText() != true,
+              builtinSearchEnabled(), let prefix = DictionaryStore.englishSuggestionKey(text) else { return }
+
+        searchTask = Task { [weak self, suggestEnglish] in
+            do {
+                try await Task.sleep(for: .milliseconds(100))
+                guard let self, self.builtinSearchEnabled(),
+                      (self.input.currentEditor() as? NSTextView)?.hasMarkedText() != true else { return }
+                let matches = try await suggestEnglish(prefix)
+                guard !Task.isCancelled, self.builtinSearchEnabled() else { return }
+                self.searchTask = nil
+                self.showCandidates(matches.map { Candidate(word: $0.word, summary: $0.summary) }, prefix: prefix)
+            } catch is CancellationError {
+                return
+            } catch {
+                guard let self, !Task.isCancelled, self.builtinSearchEnabled() else { return }
+                self.searchTask = nil
+                self.showCandidates(message: "英文建议暂不可用，仍可查询原文。")
+            }
+        }
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
         updateSearchFocus()
-        if !candidates.isEmpty { _ = checkChineseSearchEnabled() }
+        if !candidates.isEmpty, !builtinSearchEnabled() {
+            if highlightedPrefix == nil { _ = checkChineseSearchEnabled() }
+            else { showCandidates() }
+        }
     }
 
     func windowDidResignKey(_ notification: Notification) {
@@ -286,7 +323,7 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
     }
 
     private func checkChineseSearchEnabled() -> Bool {
-        if chineseSearchEnabled() { return true }
+        if builtinSearchEnabled() { return true }
         showCandidates(message: "请启用内置词库以使用中文搜词")
         return false
     }
@@ -299,7 +336,8 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
                 guard let self, !Task.isCancelled else { return }
                 self.searchTask = nil
                 guard self.checkChineseSearchEnabled() else { return }
-                self.showCandidates(matches, message: matches.isEmpty ? "未找到匹配词" : "")
+                self.showCandidates(matches.map { Candidate(word: $0.word, summary: $0.summary) },
+                                    message: matches.isEmpty ? "未找到匹配词" : "")
             } catch {
                 guard let self, !Task.isCancelled else { return }
                 self.searchTask = nil
@@ -314,8 +352,10 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         searchTask = nil
     }
 
-    private func showCandidates(_ matches: [ChineseWordMatch] = [], message: String = "") {
+    private func showCandidates(_ matches: [Candidate] = [], prefix: String? = nil, message: String = "") {
         candidates = matches
+        highlightedPrefix = prefix
+        candidateTable.deselectAll(nil)
         hint.stringValue = message
         hint.isHidden = message.isEmpty
         candidateScroll.isHidden = matches.isEmpty
@@ -334,7 +374,36 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
             }
             window.setFrame(frame, display: true)
         }
-        if !matches.isEmpty { selectCandidate(0) }
+        if !matches.isEmpty, prefix == nil { selectCandidate(0) }
+        if !matches.isEmpty, !hasShownCandidates, window?.isVisible == true {
+            hasShownCandidates = true
+            revealCandidateRows()
+        }
+    }
+
+    private func revealCandidateRows() {
+        guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
+        candidateScroll.layoutSubtreeIfNeeded()
+        for index in candidates.indices {
+            guard let row = candidateTable.rowView(atRow: index, makeIfNecessary: false) else { continue }
+            row.wantsLayer = true
+            guard let layer = row.layer else { continue }
+
+            let fade = CABasicAnimation(keyPath: "opacity")
+            fade.fromValue = 0
+            fade.toValue = 1
+            let slide = CABasicAnimation(keyPath: "transform.translation.y")
+            slide.fromValue = row.isFlipped ? 8 : -8
+            slide.toValue = 0
+
+            let reveal = CAAnimationGroup()
+            reveal.animations = [fade, slide]
+            reveal.duration = 0.22
+            reveal.beginTime = layer.convertTime(CACurrentMediaTime(), from: nil) + Double(index) * 0.035
+            reveal.fillMode = .backwards
+            reveal.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            layer.add(reveal, forKey: "candidateReveal")
+        }
     }
 
     private func selectCandidate(_ row: Int) {
@@ -348,7 +417,13 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
         let candidate = candidates[row]
         let word = NSTextField(labelWithString: candidate.word)
-        word.font = .systemFont(ofSize: 15, weight: .semibold)
+        word.font = .systemFont(ofSize: 15, weight: highlightedPrefix == nil ? .semibold : .medium)
+        if let prefix = highlightedPrefix, candidate.word.hasPrefix(prefix) {
+            let label = NSMutableAttributedString(string: candidate.word)
+            label.addAttribute(.font, value: NSFont.systemFont(ofSize: 15, weight: .bold),
+                               range: NSRange(location: 0, length: prefix.utf16.count))
+            word.attributedStringValue = label
+        }
         let definition = NSTextField(labelWithString: candidate.summary)
         definition.font = .systemFont(ofSize: 13)
         definition.lineBreakMode = .byTruncatingTail
@@ -369,7 +444,12 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
     }
 
     private func chooseCandidate(_ index: Int) {
-        guard candidates.indices.contains(index), checkChineseSearchEnabled() else { return }
+        guard candidates.indices.contains(index) else { return }
+        if highlightedPrefix != nil, !builtinSearchEnabled() {
+            submitWord(input.stringValue.trimmingCharacters(in: .whitespacesAndNewlines))
+            return
+        }
+        guard builtinSearchEnabled() || checkChineseSearchEnabled() else { return }
         submitWord(candidates[index].word)
     }
 

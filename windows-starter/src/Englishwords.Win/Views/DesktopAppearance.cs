@@ -62,22 +62,22 @@ internal sealed class DesktopAppearance : IDisposable
             _app.Resources[key] = brush;
         }
 
-        Set("CanvasBrush", "#F1F3F9", "#12141A", window);
-        Set("SurfaceBrush", "#FFFFFF", "#1C1F2A", window);
-        Set("TextBrush", "#1C2433", "#EDF1F8", text);
-        Set("SecondaryBrush", "#505E72", "#B4BFD1", text);
+        Set("CanvasBrush", "#F1F3F9", "#12161F", window);
+        Set("SurfaceBrush", "#FFFFFF", "#1D2532", window);
+        Set("TextBrush", "#182338", "#EDF2FA", text);
+        Set("SecondaryBrush", "#3D4B63", "#CCD6E6", text);
         Set("RuleBrush", "#DEE4EF", "#333A49", text);
         Set("FieldEdgeBrush", "#C0CAD9", "#566276", text);
         Set("AccentBrush", "#1763D7", "#4B8BF5", selected);
         Set("AccentHoverBrush", "#1155BC", "#69A0FA", selected);
         Set("OnAccentBrush", "#FFFFFF", "#101927", selectedText);
-        Set("FocusBrush", "#1763D7", "#8AB8FF", selected);
+        Set("FocusBrush", "#1763D7", "#77ABFF", selected);
         Set("TintBrush", "#E5EFFF", "#243957", selected);
         Set("TintTextBrush", "#174EAC", "#B7D3FF", selectedText);
         Set("LinkBrush", "#174EAC", "#A9CCFF", text);
         Set("ControlBrush", "#EFF2F8", "#292F3D", window);
         Set("HoverBrush", "#E3E9F3", "#353D4E", selected);
-        Set("HoverTextBrush", "#1C2433", "#EDF1F8", selectedText);
+        Set("HoverTextBrush", "#182338", "#EDF2FA", selectedText);
         Set("SwitchOffBrush", "#707D90", "#788496", text);
         Set("SwitchOnBrush", "#178251", "#268759", selected);
         Set("SwitchKnobBrush", "#FFFFFF", "#FFFFFF", window);
@@ -155,7 +155,7 @@ internal sealed class DesktopAppearance : IDisposable
         });
     }
 
-    public static void Reveal(UIElement content)
+    public static void Reveal(UIElement content, int delayMilliseconds = 0)
     {
         if (!MotionEnabled)
         {
@@ -164,11 +164,24 @@ internal sealed class DesktopAppearance : IDisposable
             return;
         }
 
-        var duration = TimeSpan.FromMilliseconds(180);
+        var duration = TimeSpan.FromMilliseconds(220);
+        var delay = TimeSpan.FromMilliseconds(delayMilliseconds);
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
         var translate = new TranslateTransform();
         content.RenderTransform = translate;
-        translate.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(4, 0, duration) { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
-        content.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0.45, 1, duration) { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
+        translate.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(8, 0, duration)
+        {
+            EasingFunction = ease, BeginTime = delay, FillBehavior = FillBehavior.Stop
+        });
+        content.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimationUsingKeyFrames
+        {
+            Duration = new Duration(delay + duration), FillBehavior = FillBehavior.Stop,
+            KeyFrames =
+            {
+                new DiscreteDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.Zero)),
+                new DiscreteDoubleKeyFrame(0, KeyTime.FromTimeSpan(delay)),
+                new EasingDoubleKeyFrame(1, KeyTime.FromTimeSpan(delay + duration), ease)
+            }
+        });
     }
 }

@@ -31,6 +31,9 @@ public sealed class Entry
 /// </summary>
 public sealed record Morphology(IReadOnlyList<Segment> Segments, string Origin);
 
+/// <summary>手动搜索的候选词头和首条释义。</summary>
+public sealed record EnglishWordMatch(string Word, string Summary);
+
 public enum DictionaryErrorKind
 {
     Unavailable,

@@ -60,20 +60,18 @@ struct ResultView: View {
     var onExpand: (() -> Void)? = nil
     var onDismiss: (() -> Void)? = nil
     var onAccessibilityFocusChanged: ((Bool) -> Void)? = nil
-    var speechVoice = ""
-    var speechRate = 0.48
     var isStaticPreview = false
 
     @ObservedObject private var speaker = Speaker.shared
     @AccessibilityFocusState(for: .voiceOver) private var accessibilityFocus: Focus?
     @ResultViewState private var focusHeadingOnExpand = false
-    @ScaledMetric(relativeTo: .largeTitle) private var headwordSize: CGFloat = 34
+    @ScaledMetric(relativeTo: .largeTitle) private var headwordSize: CGFloat = 38
     @ScaledMetric(relativeTo: .body) private var definitionSize: CGFloat = 15
-    @ScaledMetric(relativeTo: .title2) private var translationSize: CGFloat = 19
+    @ScaledMetric(relativeTo: .title2) private var translationSize: CGFloat = 18
 
     private enum Focus: Hashable {
-        case expand, back, heading, source, trigger, original, definition, note, speech, favorite, phonetic, input
-        case tag(String), morphology, segment(Int), origin, shortcut, dismiss
+        case expand, back, heading, source, trigger, definition, note, speech, favorite, phonetic, input
+        case morphology, segment(Int), origin, shortcut, dismiss
     }
 
     var body: some View {
@@ -100,9 +98,9 @@ struct ResultView: View {
                     }
                     expandedContent
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 4)
-                .padding(.bottom, 12)
+                .padding(.horizontal, 22)
+                .padding(.top, 10)
+                .padding(.bottom, 14)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
@@ -118,65 +116,71 @@ struct ResultView: View {
     }
 
     private var compactContent: some View {
-        HStack(spacing: 4) {
-            if let onExpand {
-                Button {
-                    focusHeadingOnExpand = accessibilityFocus == .expand
-                    onExpand()
-                } label: {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 6) {
+                if let onExpand {
+                    Button {
+                        focusHeadingOnExpand = accessibilityFocus == .expand
+                        onExpand()
+                    } label: {
+                        compactRow
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(compactTitle)，\(compactSubtitle)")
+                    .accessibilityHint("展开查词结果")
+                    .accessibilityFocused($accessibilityFocus, equals: .expand)
+                } else {
                     compactRow
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("\(compactTitle)，\(compactSubtitle)")
-                .accessibilityHint("展开查词结果")
-                .accessibilityFocused($accessibilityFocus, equals: .expand)
-            } else {
-                compactRow
-            }
-            if let onBackToSubtitle {
-                Button(action: onBackToSubtitle) {
-                    Image(systemName: "chevron.backward")
-                        .font(.system(size: 14, weight: .semibold))
+                if let word = pronunciationWord {
+                    pronunciationButton(word)
                 }
-                .buttonStyle(LexiconIconButtonStyle())
-                .accessibilityLabel("返回字幕")
-                .accessibilityFocused($accessibilityFocus, equals: .back)
-                .help("返回字幕")
-                .padding(.trailing, 8)
+                if let onBackToSubtitle {
+                    Button(action: onBackToSubtitle) {
+                        Image(systemName: "chevron.backward")
+                            .font(.system(size: 14, weight: .semibold))
+                    }
+                    .buttonStyle(LexiconIconButtonStyle())
+                    .accessibilityLabel("返回字幕")
+                    .accessibilityFocused($accessibilityFocus, equals: .back)
+                    .help("返回字幕")
+                }
+            }
+            if let word = pronunciationWord, let failure = speaker.failure(for: word) {
+                Text(failure)
+                    .font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
+                    .padding(.bottom, 8)
             }
         }
+        .padding(.leading, 15)
+        .padding(.trailing, 8)
     }
 
     private var compactRow: some View {
-        HStack(spacing: 9) {
-            Image(systemName: stateSymbol)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Lexicon.link)
-                .frame(width: 29, height: 29)
-                .background(Lexicon.selected, in: Circle())
-            Text(compactTitle)
-                .font(.system(size: 15, weight: .semibold)).foregroundStyle(Lexicon.ink)
-                .lineLimit(1).truncationMode(.tail).layoutPriority(1)
-            if !compactSubtitle.isEmpty {
-                Text(compactSubtitle)
-                    .font(.system(size: 12)).foregroundStyle(Lexicon.secondary).lineLimit(1)
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(compactTitle)
+                    .font(.system(size: 16, weight: .semibold)).foregroundStyle(Lexicon.ink)
+                    .lineLimit(1)
+                if !compactSubtitle.isEmpty {
+                    Text(compactSubtitle)
+                        .font(.system(size: 13)).foregroundStyle(Lexicon.secondary).lineLimit(1)
+                }
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.down")
-                .font(.system(size: 10, weight: .bold)).foregroundStyle(Lexicon.secondary)
+            if onExpand != nil {
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 11, weight: .semibold)).foregroundStyle(Lexicon.secondary)
+            }
         }
-        .padding(.horizontal, 15)
+        .padding(.vertical, 7)
         .frame(minHeight: 46)
         .contentShape(Rectangle())
     }
 
-    private var stateSymbol: String {
-        switch state {
-        case .loading: "magnifyingglass"
-        case .result(_, let result): result.kind == .sentence ? "translate" : "book.closed"
-        case .miss: "text.magnifyingglass"
-        case .failure: "exclamationmark.circle"
-        }
+    private var pronunciationWord: String? {
+        guard case .result(_, let result) = state, result.kind != .sentence else { return nil }
+        return result.title.isEmpty ? result.input : result.title
     }
 
     private var compactTitle: String {
@@ -192,7 +196,7 @@ struct ResultView: View {
     private var compactSubtitle: String {
         switch state {
         case .loading(let request), .miss(let request): return request.text
-        case .result(_, let result): return result.phrase ?? result.readings.first.map(firstLine) ?? firstLine(result.body)
+        case .result(_, let result): return firstLine(result.body)
         case .failure(_, let message): return firstLine(message)
         }
     }
@@ -203,23 +207,22 @@ struct ResultView: View {
         case .loading(let request):
             status(title: "正在查询", message: request.text)
         case .result(_, let result):
-            sourceLine(result)
             if result.kind == .sentence {
                 Text(result.originalText ?? result.input)
-                    .font(.system(size: definitionSize)).foregroundStyle(Lexicon.secondary)
-                    .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
-                    .accessibilityFocused($accessibilityFocus, equals: .original)
+                    .font(.system(size: translationSize, weight: .semibold)).foregroundStyle(Lexicon.ink)
+                    .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityFocused($accessibilityFocus, equals: .heading)
                 Text(result.body)
-                    .font(.system(size: translationSize, weight: .medium)).foregroundStyle(Lexicon.ink)
-                    .lineSpacing(4).fixedSize(horizontal: false, vertical: true).padding(.top, 12)
+                    .font(.system(size: definitionSize)).foregroundStyle(Lexicon.ink)
+                    .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Lexicon.subtle, in: RoundedRectangle(cornerRadius: 12))
+                    .padding(.top, 12)
                     .accessibilityFocused($accessibilityFocus, equals: .definition)
             } else {
-                if speaker.failedWord == (result.title.isEmpty ? result.input : result.title) {
-                    Text(Speaker.failureMessage)
-                        .font(.callout).foregroundStyle(Lexicon.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
                 header(result)
+                Divider().padding(.top, 12)
                 if let phrase = result.phrase {
                     Text(phrase).foregroundStyle(Lexicon.link).padding(.top, 8)
                 }
@@ -243,6 +246,7 @@ struct ResultView: View {
                     .fixedSize(horizontal: false, vertical: true).padding(.top, 10)
                     .accessibilityFocused($accessibilityFocus, equals: .note)
             }
+            sourceLine(result)
             footer
         case .miss(let request):
             status(title: "未收录", message: "词典里没有「\(request.text)」。选中一句话可以直接翻译。")
@@ -277,72 +281,65 @@ struct ResultView: View {
     }
 
     private func sourceLine(_ result: LookupResult) -> some View {
-        let word = result.title.isEmpty ? result.input : result.title
+        HStack(spacing: 8) {
+            Text(result.source)
+                .fontWeight(.semibold)
+                .accessibilityFocused($accessibilityFocus, equals: .source)
+            Text(state.request.trigger.label)
+                .accessibilityFocused($accessibilityFocus, equals: .trigger)
+        }
+        .font(.system(size: 13))
+        .foregroundStyle(Lexicon.secondary)
+        .padding(.top, 14)
+    }
+
+    private func pronunciationButton(_ word: String) -> some View {
         let speaking = speaker.playingWord == word
-        return HStack(spacing: 8) {
-            Image(systemName: stateSymbol)
-                .foregroundStyle(Lexicon.link)
-                .frame(width: 32, height: 32)
-                .background(Lexicon.selected, in: RoundedRectangle(cornerRadius: 10))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(result.source).font(.system(size: 13, weight: .semibold))
-                    .accessibilityFocused($accessibilityFocus, equals: result.kind == .sentence ? .heading : .source)
-                Text(state.request.trigger.label)
-                    .foregroundStyle(Lexicon.secondary)
-                    .accessibilityFocused($accessibilityFocus, equals: .trigger)
-            }
-            Spacer(minLength: 6)
-            if result.kind != .sentence {
-                Button {
-                    speaker.speak(word, voiceID: speechVoice, rate: speechRate)
-                } label: {
-                    LexiconIcon(speaking ? .stop : .volume, size: 17)
-                }
-                .buttonStyle(LexiconIconButtonStyle(active: speaking))
-                .help(speaking ? "停止朗读" : "朗读单词")
-                .accessibilityLabel(speaking ? "停止朗读" : "朗读单词")
-                .accessibilityFocused($accessibilityFocus, equals: .speech)
+        let label = speaking ? "停止播放" : "播放真人发音"
+        return Button {
+            speaker.speak(word)
+        } label: {
+            LexiconIcon(speaking ? .stop : .volume, size: 17)
+        }
+        .buttonStyle(LexiconIconButtonStyle(active: speaking))
+        .help(label)
+        .accessibilityLabel(label)
+        .accessibilityFocused($accessibilityFocus, equals: .speech)
+    }
+
+    private func header(_ result: LookupResult) -> some View {
+        let title = result.title.isEmpty ? result.input : result.title
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 6) {
+                Text(title)
+                    .font(.system(size: headwordSize, weight: .semibold))
+                    .foregroundStyle(Lexicon.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityFocused($accessibilityFocus, equals: .heading)
+                pronunciationButton(title)
                 if state.request.trigger != .example, let notebook, let word = result.notebookWord {
                     NotebookStar(model: notebook, word: word)
                         .accessibilityFocused($accessibilityFocus, equals: .favorite)
                 }
             }
-        }
-        .font(.system(size: 12, weight: .medium))
-        .foregroundStyle(Lexicon.ink)
-        .padding(.bottom, 10)
-    }
-
-    private func header(_ result: LookupResult) -> some View {
-        let title = result.title.isEmpty ? result.input : result.title
-        return VStack(alignment: .leading, spacing: 5) {
-            Text(title)
-                .font(.system(size: headwordSize, weight: .semibold, design: .serif))
-                .foregroundStyle(Lexicon.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityFocused($accessibilityFocus, equals: .heading)
+            if let failure = speaker.failure(for: title) {
+                Text(failure).font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if !result.phonetic.isEmpty || !result.pos.isEmpty {
                 Text([Self.displayPhonetic(result.phonetic), result.pos].filter { !$0.isEmpty }.joined(separator: "  ·  "))
-                    .font(.system(size: 14)).foregroundStyle(Lexicon.secondary)
+                    .font(.system(size: 15)).foregroundStyle(Lexicon.secondary)
                     .accessibilityFocused($accessibilityFocus, equals: .phonetic)
             }
             if !result.input.isEmpty, result.input != title.lowercased() {
-                Text("查询 \(result.input)").font(.callout).foregroundStyle(Lexicon.secondary)
+                Text("查询 \(result.input)").font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
                     .accessibilityFocused($accessibilityFocus, equals: .input)
             }
             if !result.tags.isEmpty {
-                FlowLayout(spacing: 6, lineSpacing: 5) {
-                    ForEach(result.tags, id: \.self) { tag in
-                        Text(tag).font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(Lexicon.secondary)
-                            .padding(.horizontal, 8).padding(.vertical, 3)
-                            .background(Lexicon.subtle, in: Capsule())
-                            .accessibilityFocused($accessibilityFocus, equals: .tag(tag))
-                    }
-                }
+                Text(result.tags.joined(separator: " · "))
+                    .font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
             }
         }
     }
@@ -352,7 +349,6 @@ struct ResultView: View {
             HStack(spacing: 8) {
                 Text("词根词缀").font(.system(size: 14, weight: .semibold)).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Text("\(result.segments.count) 段").monospacedDigit().foregroundStyle(Lexicon.secondary)
             }
             .font(.system(size: 12)).foregroundStyle(Lexicon.ink)
             .accessibilityElement(children: .combine)
@@ -432,8 +428,8 @@ struct ResultView: View {
                 Text("Esc  收起")
             }
         }
-        .font(.system(size: 12)).foregroundStyle(Lexicon.secondary)
-        .padding(.top, 14)
+        .font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
+        .padding(.top, 12)
     }
 
     private func status(title: String, message: String) -> some View {
@@ -442,7 +438,7 @@ struct ResultView: View {
                 if case .loading = state, !isStaticPreview {
                     ProgressView().controlSize(.small).accessibilityHidden(true)
                 } else {
-                    Image(systemName: stateSymbol).foregroundStyle(Lexicon.link).accessibilityHidden(true)
+                    Image(systemName: "info.circle").foregroundStyle(Lexicon.link).accessibilityHidden(true)
                 }
                 Text(title).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
                     .accessibilityFocused($accessibilityFocus, equals: .heading)
@@ -456,7 +452,7 @@ struct ResultView: View {
     }
 
     /// ECDICT 的音标不带斜杠，展示时补上，保持词典排版习惯。
-    private static func displayPhonetic(_ raw: String) -> String {
+    static func displayPhonetic(_ raw: String) -> String {
         let trimmed = raw.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return "" }
         if trimmed.hasPrefix("/") || trimmed.hasPrefix("[") { return trimmed }

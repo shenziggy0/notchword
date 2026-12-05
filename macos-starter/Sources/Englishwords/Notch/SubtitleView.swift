@@ -31,17 +31,14 @@ struct SubtitleView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 6) {
-                Image(systemName: "captions.bubble")
-                    .foregroundStyle(Lexicon.link)
-                    .frame(width: 32, height: 32)
-                    .background(Lexicon.selected, in: RoundedRectangle(cornerRadius: 10))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("视频字幕").font(.headline).accessibilityAddTraits(.isHeader)
-                    if tracker.current != nil {
-                        Text("\(tracker.position + 1) / \(tracker.cues.count)")
-                            .monospacedDigit().font(.callout).foregroundStyle(Lexicon.secondary)
-                    }
+                Text("视频字幕")
+                    .font(.system(size: 16, weight: .semibold))
+                    .accessibilityAddTraits(.isHeader)
+                if tracker.current != nil {
+                    Text("\(tracker.position + 1) / \(tracker.cues.count)")
+                        .monospacedDigit()
+                        .font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
+                        .accessibilityLabel("第 \(tracker.position + 1) 句，共 \(tracker.cues.count) 句")
                 }
                 Spacer()
                 Button { tracker.move(by: -1) } label: { LexiconIcon(.previous, size: 16) }
@@ -87,19 +84,23 @@ struct SubtitleView: View {
                             return .handled
                         })
                     if !tracker.translation.isEmpty {
-                        Text(tracker.translation).font(.system(size: translationSize))
-                            .lineSpacing(3).foregroundStyle(Lexicon.secondary)
+                        Text(tracker.translation)
+                            .font(.system(size: translationSize))
+                            .lineSpacing(4).foregroundStyle(Lexicon.ink)
                             .fixedSize(horizontal: false, vertical: true)
+                            .padding(12)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Lexicon.subtle, in: RoundedRectangle(cornerRadius: 12))
                     }
                 }
                 .contentTransition(.opacity)
-                .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: tracker.position)
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: tracker.position)
             }
             Text(tracker.status)
-                .font(.system(size: 12, weight: .medium)).foregroundStyle(Lexicon.secondary)
+                .font(.system(size: 13, weight: .medium)).foregroundStyle(Lexicon.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 14)
+        .padding(.horizontal, 22).padding(.top, 6).padding(.bottom, 14)
         .foregroundStyle(Lexicon.ink)
         .frame(maxWidth: .infinity, alignment: .leading)
     }

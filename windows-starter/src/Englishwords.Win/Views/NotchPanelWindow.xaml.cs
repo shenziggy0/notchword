@@ -19,6 +19,7 @@ public partial class NotchPanelWindow : Window
     private readonly DispatcherTimer _avoidanceTimer;
 
     private LookupState? _currentState;
+    private PronunciationPlayer? _pronunciation;
     private bool _isExpanded = true;
     private bool _isPointerInside;
     private bool _isFavorite;
@@ -156,6 +157,7 @@ public partial class NotchPanelWindow : Window
                 break;
         }
 
+        RefreshPronunciation();
         ApplyPosition(state.Request);
         if (!IsVisible)
         {
@@ -376,7 +378,7 @@ public partial class NotchPanelWindow : Window
     private void ApplyExpansionState()
     {
         var wasCompact = ExpandedContent.Visibility != Visibility.Visible;
-        TitleText.FontSize = _isExpanded ? 30 : 19;
+        TitleText.FontSize = _isExpanded ? 34 : 24;
         SourceLine.Visibility = _isExpanded ? Visibility.Visible : Visibility.Collapsed;
         PhoneticText.Visibility = _isExpanded && !string.IsNullOrEmpty(PhoneticText.Text)
             ? Visibility.Visible : Visibility.Collapsed;
@@ -579,6 +581,26 @@ public partial class NotchPanelWindow : Window
         FavoriteButton.ToolTip = _isFavorite ? "取消收藏" : "收藏单词";
         FavoriteButton.Tag = _isFavorite ? "saved" : null;
         System.Windows.Automation.AutomationProperties.SetName(FavoriteButton, (string)FavoriteButton.ToolTip);
+    }
+
+    internal void UpdatePronunciation(PronunciationPlayer player)
+    {
+        _pronunciation = player;
+        RefreshPronunciation();
+    }
+
+    private void RefreshPronunciation()
+    {
+        var word = (_currentState as LookupState.Result)?.Value.NotebookWord;
+        var playing = word is not null && string.Equals(word, _pronunciation?.PlayingWord, StringComparison.OrdinalIgnoreCase);
+        var failure = word is not null && string.Equals(word, _pronunciation?.FailedWord, StringComparison.OrdinalIgnoreCase)
+            ? _pronunciation?.FailureMessage : null;
+        SpeakButton.Content = playing ? "\uE16A" : "\uE1AA";
+        var action = playing ? "停止播放" : "播放真人发音";
+        SpeakButton.ToolTip = action;
+        System.Windows.Automation.AutomationProperties.SetName(SpeakButton, action);
+        PronunciationText.Text = failure ?? string.Empty;
+        PronunciationText.Visibility = failure is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void SpeakButton_Click(object sender, RoutedEventArgs e)

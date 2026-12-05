@@ -113,12 +113,6 @@ final class Preferences: ObservableObject {
     }
     var onlineAddress: String { translationPreset == .custom ? baseURL : translationPreset.address }
 
-    var speechVoice = "" {
-        didSet { persist(speechVoice, "speech.voice", oldValue) }
-    }
-    var speechRate = 0.48 {
-        didSet { persist(speechRate, "speech.rate", oldValue) }
-    }
     var hapticOnExpand = true {
         didSet { persist(hapticOnExpand, "panel.hapticOnExpand", oldValue) }
     }
@@ -186,8 +180,6 @@ final class Preferences: ObservableObject {
         nextSubtitleHotKey = Self.decodeHotKey(defaults, "hotkey.nextSubtitle", .nextSubtitle)
         translationPreset = defaults.string(forKey: "translation.preset").flatMap(ProviderPreset.init(rawValue:)) ?? .custom
         presetModels = defaults.dictionary(forKey: "translation.models") as? [String: String] ?? [:]
-        speechVoice = defaults.string(forKey: "speech.voice") ?? ""
-        speechRate = defaults.object(forKey: "speech.rate") as? Double ?? 0.48
         hapticOnExpand = defaults.object(forKey: "panel.hapticOnExpand") as? Bool ?? true
         userExcluded = defaults.stringArray(forKey: "apprules.userExcluded") ?? []
         sawOnboarding = defaults.bool(forKey: "firstRun.sawOnboarding")

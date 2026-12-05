@@ -80,37 +80,19 @@ private struct OnboardingView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                HStack(spacing: 5) {
-                    ForEach(0..<3) { index in
-                        Capsule()
-                            .fill(index <= controller.step ? Lexicon.accent : Lexicon.edge)
-                            .frame(width: 22, height: 4)
-                    }
-                    Text("\(controller.step + 1) / 3")
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(Lexicon.secondary)
-                        .padding(.leading, 3)
-                }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("使用引导")
-                .accessibilityValue("第 \(controller.step + 1) 步，共 3 步")
-                Spacer()
+            HStack(alignment: .firstTextBaseline) {
+                Text(["查第一个单词", "允许辅助功能", "识别图片与字幕"][controller.step])
+                    .font(.system(size: 29, weight: .semibold))
+                    .foregroundStyle(Lexicon.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 12)
                 Button("稍后") { controller.finish() }
                     .buttonStyle(.borderless).keyboardShortcut(.cancelAction)
             }
-            HStack(spacing: 12) {
-                Image(systemName: ["text.cursor", "hand.raised", "viewfinder"][controller.step])
-                    .font(.system(size: 21, weight: .semibold))
-                    .foregroundStyle(Lexicon.link)
-                    .frame(width: 44, height: 44)
-                    .background(Lexicon.selected, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
-                    .accessibilityHidden(true)
-                Text(["查第一个单词", "允许辅助功能", "识别图片与字幕"][controller.step])
-                    .font(.system(size: 28, weight: .bold))
-                    .foregroundStyle(Lexicon.ink)
-                    .accessibilityAddTraits(.isHeader)
-            }
+            ProgressView(value: Double(controller.step + 1), total: 3)
+                .progressViewStyle(.linear)
+                .accessibilityLabel("使用引导")
+                .accessibilityValue("第 \(controller.step + 1) 步，共 3 步")
             ScrollView {
                 stepContent
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -135,7 +117,8 @@ private struct OnboardingView: View {
                     .keyboardShortcut(.defaultAction)
             }
         }
-        .padding(24)
+        .padding(26)
+        .foregroundStyle(Lexicon.ink)
     }
 
     private var stepContent: some View {
@@ -145,7 +128,7 @@ private struct OnboardingView: View {
                 (Text("The villagers foiled an attempt to ") +
                  Text("abduct").foregroundColor(Lexicon.accent).bold() +
                  Text(" the young prince."))
-                    .font(.system(size: 19, design: .serif))
+                    .font(.system(size: 19, weight: .medium))
                     .foregroundStyle(Lexicon.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("查 abduct") { controller.lookupExample?() }
@@ -180,7 +163,7 @@ private struct OnboardingView: View {
     }
 
     private func advance(_ action: () -> Void) {
-        withAnimation(.easeOut(duration: reduceMotion ? 0.12 : 0.18)) { action() }
+        withAnimation(.easeOut(duration: reduceMotion ? 0.12 : 0.22)) { action() }
     }
 
     private func shortcut(_ label: String, keys: String) -> some View {

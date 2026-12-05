@@ -164,7 +164,7 @@ final class PanelController {
         }
         NSAnimationContext.runAnimationGroup({ context in
             context.duration = 0.14
-            context.timingFunction = CAMediaTimingFunction(name: .easeIn)
+            context.timingFunction = CAMediaTimingFunction(name: .easeOut)
             panel.animator().alphaValue = 0
         }, completionHandler: { [weak self] in
             Task { @MainActor in
@@ -286,7 +286,7 @@ final class PanelController {
         if isVisible, !reduceMotion, previous != frame, screen.frame.contains(NSPoint(x: previous.midX, y: previous.midY)) {
             let opening = frame.height > previous.height || frame.width > previous.width
             NSAnimationContext.runAnimationGroup { context in
-                context.duration = opening ? 0.18 : 0.12
+                context.duration = opening ? 0.22 : 0.16
                 context.timingFunction = CAMediaTimingFunction(controlPoints: 0.22, 0.82, 0.22, 1)
                 panel.animator().setFrame(frame, display: true)
             }
@@ -333,9 +333,7 @@ final class PanelController {
                 guard let self, self.isVisible, self.resultRevision == revision else { return }
                 self.accessibilityFocusInside = inside
                 self.restartHideTimer()
-            } : nil,
-            speechVoice: preferences.speechVoice,
-            speechRate: preferences.speechRate
+            } : nil
         ).id(revision))
     }
 

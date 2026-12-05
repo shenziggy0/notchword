@@ -11,7 +11,6 @@ final class NotebookModel: ObservableObject {
     @Published private(set) var updating: Set<String> = []
     @Published private(set) var error: String?
     @Published private(set) var didLoad = false
-    @Published private(set) var favoriteMeanings: [String: String] = [:]
     @Published private(set) var examples: [String: [FavoriteExample]] = [:]
     @Published private(set) var review: [ReviewCard] = []
     @Published private(set) var reviewStarted = false
@@ -50,9 +49,6 @@ final class NotebookModel: ObservableObject {
         do {
             let saved = try await store.examples(word: word)
             examples[word] = saved
-            if saved.isEmpty, let dictionary, let entry = try? await dictionary.lookupAsync(word).get() {
-                favoriteMeanings[word] = String(entry.translation.split(separator: "\n").first ?? "")
-            }
         } catch { self.error = error.localizedDescription }
     }
 
@@ -96,7 +92,6 @@ final class NotebookModel: ObservableObject {
             try await store.setFavorite(word: word, on: on)
             if !on {
                 examples[word] = nil
-                favoriteMeanings[word] = nil
             }
             favorites = try await store.favorites()
             error = nil
@@ -133,7 +128,7 @@ final class NotebookWindow: NSObject, NSWindowDelegate {
             window.title = "笔记本"
             window.styleMask = [.titled, .closable, .resizable, .miniaturizable]
             window.tabbingMode = .disallowed
-            window.setContentSize(NSSize(width: 760, height: 540))
+            window.setContentSize(NSSize(width: 840, height: 560))
             window.contentMinSize = NSSize(width: 460, height: 345)
             window.isReleasedWhenClosed = false
             window.delegate = self
@@ -190,6 +185,13 @@ struct NotebookView: View {
     @NotebookViewState private var pendingRemoval: String?
     @NotebookViewState private var confirmsRemoval = false
     @NotebookViewState private var loadingReview = false
+    @NotebookViewState private var selection: Selection?
+
+    private struct Selection: Equatable {
+        let word: String
+        var historyID: Int64? = nil
+    }
+
     private var page: NotebookPage { model.page }
 
     var body: some View {
@@ -219,19 +221,27 @@ struct NotebookView: View {
                 if reviewing { reviewList }
                 else {
                     switch page {
-                    case .favorites: favoriteList
-                    case .history: historyList
+                    case .favorites, .history: wordWorkspace
                     case .statistics: statistics
                     }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: reviewing)
         }
         .padding(20)
         .lexiconPage()
         .confirmationDialog("移除收藏及该词的例句？", isPresented: $confirmsRemoval) {
             Button("移除收藏", role: .destructive) {
                 if let word = pendingRemoval { Task { await model.setFavorite(word, on: false) } }
+            }
+        }
+        .onChange(of: model.search) { _, _ in
+            if page == .favorites { selection = nil }
+        }
+        .onChange(of: model.favorites) { _, favorites in
+            if page == .favorites, let selection, !favorites.contains(selection.word) {
+                self.selection = nil
             }
         }
     }
@@ -265,27 +275,30 @@ struct NotebookView: View {
             if model.review.isEmpty {
                 empty(title: "暂时没有需要复习的词", message: "最近七天在不同日期主动查过的词会出现在这里。", icon: "book")
             } else {
-                List(model.review) { card in
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(card.prompt).font(.system(size: 16))
-                            .fixedSize(horizontal: false, vertical: true)
-                        if revealed.contains(card.word) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(verbatim: card.word).font(.headline).foregroundStyle(Lexicon.link)
-                                Text(card.meaning).foregroundStyle(Lexicon.secondary)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(model.review) { card in
+                            if card.word != model.review.first?.word { Divider() }
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text(card.prompt).font(.system(size: 16))
+                                    .fixedSize(horizontal: false, vertical: true)
+                                if revealed.contains(card.word) {
+                                    Text(verbatim: card.word).font(.headline).foregroundStyle(Lexicon.link)
+                                    Text(card.meaning).foregroundStyle(Lexicon.secondary)
+                                } else {
+                                    Button("显示答案") { _ = revealed.insert(card.word) }
+                                        .buttonStyle(.bordered)
+                                        .controlSize(.large)
+                                }
                             }
-                        } else {
-                            Button("显示答案") { _ = revealed.insert(card.word) }
-                                .buttonStyle(.bordered)
-                                .buttonBorderShape(.capsule)
-                                .controlSize(.large)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 14)
                         }
                     }
-                    .padding(.vertical, 12)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 18, bottom: 0, trailing: 18))
-                    .listRowBackground(Lexicon.surface)
+                    .padding(.horizontal, 18)
                 }
-                .notebookList()
+                .scrollBounceBehavior(.basedOnSize)
+                .lexiconGroup()
             }
         }
     }
@@ -347,8 +360,9 @@ struct NotebookView: View {
                 let selected = page == item && !reviewing
                 Button {
                     guard !selected || reviewing else { return }
-                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.14)) {
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.22)) {
                         reviewing = false
+                        if page != item { selection = nil }
                         model.page = item
                     }
                 } label: {
@@ -410,81 +424,130 @@ struct NotebookView: View {
                                          lineWidth: searching ? 2 : 1).allowsHitTesting(false))
     }
 
+    private var wordWorkspace: some View {
+        GeometryReader { geometry in
+            let narrow = geometry.size.width < 620
+            let showingDetail = narrow && selection != nil
+            HStack(spacing: 0) {
+                ZStack {
+                    Group {
+                        if page == .favorites { favoriteList }
+                        else { historyList }
+                    }
+                    .opacity(showingDetail ? 0 : 1)
+                    .allowsHitTesting(!showingDetail)
+                    .accessibilityHidden(showingDetail)
+                    .disabled(showingDetail)
+
+                    // 窄窗保留词表实例，返回详情前的滚动位置。
+                    if showingDetail, let selection {
+                        wordDetail(selection, showsBack: true)
+                            .transition(.opacity)
+                    }
+                }
+                .frame(width: narrow ? nil : min(geometry.size.width * 0.4, 310))
+                if !narrow {
+                    Rectangle().fill(Lexicon.hairline).frame(width: 1)
+                        .accessibilityHidden(true)
+                    if let selection {
+                        wordDetail(selection, showsBack: false)
+                    } else {
+                        Text("选择单词查看详情")
+                            .font(.system(size: 15))
+                            .foregroundStyle(Lexicon.secondary)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .lexiconGroup()
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: showingDetail)
+        }
+    }
+
     @ViewBuilder private var favoriteList: some View {
         let query = model.search.trimmingCharacters(in: .whitespacesAndNewlines)
         let words = model.favorites.filter { query.isEmpty || $0.localizedCaseInsensitiveContains(query) }
         if words.isEmpty {
-            empty(title: query.isEmpty ? "还没有收藏单词" : "找不到匹配的收藏",
-                  message: query.isEmpty ? "在查词面板点一下书签，单词就会出现在这里。" : "试试更短的拼写，或清除搜索。",
-                  icon: query.isEmpty ? "bookmark" : "magnifyingglass")
+            emptyState(title: query.isEmpty ? "还没有收藏单词" : "找不到匹配的收藏",
+                       message: query.isEmpty ? "在查词面板点一下书签，单词就会出现在这里。" : "试试更短的拼写，或清除搜索。",
+                       icon: query.isEmpty ? "bookmark" : "magnifyingglass")
         } else {
             List(words, id: \.self) { word in
-                HStack(alignment: .top, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 5) {
-                        wordButton(word)
-                        if let examples = model.examples[word], !examples.isEmpty {
-                            exampleRows(Array(examples.prefix(1)))
-                            if examples.count > 1 {
-                                DisclosureGroup("更多原句") { exampleRows(Array(examples.dropFirst())) }
-                            }
-                        } else if let meaning = model.favoriteMeanings[word] {
-                            Text(meaning).font(.system(size: 14)).foregroundStyle(Lexicon.secondary)
-                        }
-                    }.task(id: word) { await model.loadExamples(word) }
-                    Button(role: .destructive) {
-                        Task {
-                            await model.loadExamples(word)
-                            if model.examples[word]?.isEmpty == false {
-                                pendingRemoval = word
-                                confirmsRemoval = true
-                            } else if model.examples[word] != nil {
-                                await model.setFavorite(word, on: false)
-                            }
-                        }
-                    } label: {
-                        LexiconIcon(.trash, size: 16)
-                            .foregroundStyle(Lexicon.secondary)
-                            .frame(width: 40, height: 40)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.borderless)
-                    .help("移除收藏")
-                    .accessibilityLabel("移除 \(word) 的收藏")
-                    .disabled(model.updating.contains(word))
-                }
-                .listRowInsets(EdgeInsets(top: 4, leading: 18, bottom: 9, trailing: 8))
-                .listRowBackground(Lexicon.surface)
+                wordRow(Selection(word: word))
             }
-            .notebookList()
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
         }
     }
 
-    @ViewBuilder
-    private var historyList: some View {
+    @ViewBuilder private var historyList: some View {
         if model.history.isEmpty {
-            empty(title: "还没有查词记录", message: "查过的单词会按时间出现在这里。", icon: "clock")
+            emptyState(title: "还没有查词记录", message: "查过的单词会按时间出现在这里。", icon: "clock")
         } else {
             List(model.history) { row in
-                Button { lookup(row.word) } label: {
-                    HStack(spacing: 12) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(verbatim: row.word).font(.system(.title3, weight: .semibold))
-                            Text(verbatim: row.source).font(.callout).foregroundStyle(Lexicon.secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        Text(row.date.formatted(date: .abbreviated, time: .shortened))
-                            .font(.callout.monospacedDigit()).foregroundStyle(Lexicon.secondary)
-                            .fixedSize(horizontal: true, vertical: false)
-                    }
-                    .frame(minHeight: 50)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .help("查询 \(row.word)")
-                .listRowInsets(EdgeInsets(top: 2, leading: 16, bottom: 2, trailing: 16))
-                .listRowBackground(Lexicon.surface)
+                wordRow(Selection(word: row.word, historyID: row.id),
+                        summary: "\(row.source) · \(row.date.formatted(date: .abbreviated, time: .shortened))")
             }
-            .notebookList()
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+        }
+    }
+
+    private func wordRow(_ item: Selection, summary: String? = nil) -> some View {
+        let selected = selection == item
+        return Button {
+            selection = item
+        } label: {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: item.word)
+                        .font(.system(size: 17, weight: .semibold))
+                        .lineLimit(1)
+                    if let summary {
+                        Text(summary)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Lexicon.secondary)
+                    }
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Lexicon.link)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 48)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .help("查看 \(item.word)")
+        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+        .listRowBackground(selected ? Lexicon.selected : Lexicon.surface)
+    }
+
+    private func wordDetail(_ item: Selection, showsBack: Bool) -> some View {
+        NotebookWordDetail(model: model, word: item.word, favorite: page == .favorites,
+                           back: showsBack ? { selection = nil } : nil,
+                           lookup: { lookup(item.word) },
+                           remove: { removeFavorite(item.word) }) { examples in
+            exampleRows(examples)
+        }
+        .id(item.word)
+    }
+
+    private func removeFavorite(_ word: String) {
+        Task {
+            await model.loadExamples(word)
+            guard let examples = model.examples[word] else { return }
+            if examples.isEmpty {
+                await model.setFavorite(word, on: false)
+            } else {
+                pendingRemoval = word
+                confirmsRemoval = true
+            }
         }
     }
 
@@ -564,6 +627,10 @@ struct NotebookView: View {
     }
 
     private func empty(title: String, message: String, icon: String) -> some View {
+        emptyState(title: title, message: message, icon: icon).lexiconGroup()
+    }
+
+    private func emptyState(title: String, message: String, icon: String) -> some View {
         Group {
             if !model.didLoad && model.error == nil {
                 ProgressView("正在读取笔记本")
@@ -586,16 +653,85 @@ struct NotebookView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .lexiconGroup()
     }
 }
 
-private extension View {
-    func notebookList() -> some View {
-        listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .lexiconGroup()
+/// 详情只读取当前选中的词条和原句，切换列表行时取消旧视图的加载任务。
+private struct NotebookWordDetail<Examples: View>: View {
+    @ObservedObject var model: NotebookModel
+    let word: String
+    let favorite: Bool
+    let back: (() -> Void)?
+    let lookup: () -> Void
+    let remove: () -> Void
+    @ViewBuilder let examples: ([FavoriteExample]) -> Examples
+    @NotebookViewState private var entry: Entry?
+    @NotebookViewState private var loading = true
+    @FocusState private var backFocused: Bool
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if let back {
+                    Button(action: back) {
+                        Label("返回词表", systemImage: "chevron.backward")
+                    }
+                    .focused($backFocused)
+                    .keyboardShortcut(.cancelAction)
+                }
+                HStack(alignment: .top, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(verbatim: word)
+                            .font(.system(size: 34, weight: .semibold))
+                            .accessibilityAddTraits(.isHeader)
+                        if let entry, !entry.phonetic.isEmpty {
+                            Text(ResultView.displayPhonetic(entry.phonetic))
+                                .font(.system(size: 15)).foregroundStyle(Lexicon.secondary)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    if favorite {
+                        Button(role: .destructive, action: remove) {
+                            LexiconIcon(.trash, size: 16).foregroundStyle(Lexicon.secondary)
+                        }
+                        .buttonStyle(LexiconIconButtonStyle())
+                        .help("移除收藏")
+                        .accessibilityLabel("移除 \(word) 的收藏")
+                        .disabled(model.updating.contains(word))
+                    }
+                }
+                Divider()
+                if let entry, !entry.translation.isEmpty {
+                    Text(entry.translation).font(.system(size: 15))
+                        .lineSpacing(4)
+                        .textSelection(.enabled)
+                } else if loading {
+                    ProgressView("正在读取释义")
+                }
+                if favorite, let saved = model.examples[word], !saved.isEmpty {
+                    Divider()
+                    Text("收藏的原句").font(.system(size: 17, weight: .semibold))
+                        .accessibilityAddTraits(.isHeader)
+                    examples(saved)
+                }
+                Button("在查词面板打开", action: lookup)
+                    .buttonStyle(.bordered)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(Lexicon.ink)
+            .padding(22)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Lexicon.surface)
+        .onAppear { backFocused = back != nil }
+        .task {
+            if let dictionary = model.dictionary {
+                entry = try? await dictionary.lookupAsync(word).get()
+            }
+            loading = false
+            if favorite, !Task.isCancelled { await model.loadExamples(word) }
+        }
     }
 }
 

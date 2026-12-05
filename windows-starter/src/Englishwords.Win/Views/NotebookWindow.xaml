@@ -27,125 +27,158 @@
     </Window.Resources>
     <DockPanel Margin="24,16,24,22">
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
-            <Button DockPanel.Dock="Right" Content="复习 3 个词" Tag="primary" Margin="10,0,0,0" Click="Review_Click"
+            <Button x:Name="ReviewButton" DockPanel.Dock="Right" Content="复习 3 个词" Tag="primary" Margin="10,0,0,0" Click="Review_Click"
                     Background="{DynamicResource AccentBrush}" Foreground="{DynamicResource OnAccentBrush}"/>
             <TextBlock Style="{StaticResource PageTitle}" Text="笔记本" VerticalAlignment="Center" Margin="0"/>
         </DockPanel>
-        <TabControl x:Name="Pages" AutomationProperties.Name="笔记本栏目">
-            <TabItem Header="收藏">
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource GroupTitle}"
-                               Text="{Binding Items.Count, ElementName=FavoritesList, StringFormat='已收藏 {0} 个单词'}"/>
-                    <Border Style="{StaticResource ContentCard}" Padding="6">
-                        <Grid>
-                            <ListBox x:Name="FavoritesList" AutomationProperties.Name="收藏单词" FontSize="15"
-                                     PreviewKeyDown="LookupList_KeyDown" MouseDoubleClick="WordList_MouseDoubleClick">
-                                <ListBox.ItemTemplate><DataTemplate>
-                                    <DockPanel>
-                                        <Path DockPanel.Dock="Right" Data="M 1,1 L 6,6 1,11" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" StrokeThickness="1.5" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                                        <StackPanel Loaded="FavoriteDetails_Loaded">
-                                        <TextBlock Text="{Binding Word}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                        <StackPanel/>
+        <Grid>
+            <Grid x:Name="NotebookWorkspace">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="NotebookListColumn" Width="*"/>
+                    <ColumnDefinition x:Name="NotebookDetailsColumn" Width="0"/>
+                </Grid.ColumnDefinitions>
+                <TabControl x:Name="Pages" AutomationProperties.Name="笔记本栏目">
+                    <TabItem Header="收藏">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Style="{StaticResource GroupTitle}"
+                                       Text="{Binding Items.Count, ElementName=FavoritesList, StringFormat='已收藏 {0} 个单词'}"/>
+                            <Border Style="{StaticResource ContentCard}" Padding="6">
+                                <Grid>
+                                    <ListBox x:Name="FavoritesList" AutomationProperties.Name="收藏单词" FontSize="15"
+                                             PreviewKeyDown="LookupList_KeyDown" MouseLeftButtonUp="LookupList_MouseUp"
+                                             SelectionChanged="LookupList_SelectionChanged">
+                                        <ListBox.ItemTemplate><DataTemplate>
+                                            <DockPanel>
+                                                <Path DockPanel.Dock="Right" Data="M 1,1 L 6,6 1,11" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" StrokeThickness="1.5" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                                <TextBlock Text="{Binding Word}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            </DockPanel>
+                                        </DataTemplate></ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <StackPanel Style="{StaticResource EmptyMessage}" DataContext="{Binding ElementName=FavoritesList}">
+                                        <Path Style="{StaticResource EmptyIcon}" Data="M 5,21 L 5,4 Q 5,2 7,2 L 17,2 Q 19,2 19,4 L 19,21 12,16 Z"/>
+                                        <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="15" Text="还没有收藏"/>
+                                        <TextBlock Margin="0,6,0,0" TextAlignment="Center" Foreground="{DynamicResource SecondaryBrush}" TextWrapping="Wrap" Text="点查词面板的书签，就能在这里找到那个词。"/>
                                     </StackPanel>
-                                    </DockPanel>
-                                </DataTemplate></ListBox.ItemTemplate>
-                            </ListBox>
-                            <StackPanel Style="{StaticResource EmptyMessage}" DataContext="{Binding ElementName=FavoritesList}">
-                                <Path Style="{StaticResource EmptyIcon}" Data="M 5,21 L 5,4 Q 5,2 7,2 L 17,2 Q 19,2 19,4 L 19,21 12,16 Z"/>
-                                <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="15" Text="还没有收藏"/>
-                                <TextBlock Margin="0,6,0,0" TextAlignment="Center" Foreground="{DynamicResource SecondaryBrush}" TextWrapping="Wrap" Text="点查词面板的书签，就能在这里找到那个词。"/>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
-                </DockPanel>
-            </TabItem>
-            <TabItem Header="历史">
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource GroupTitle}" Text="{Binding Items.Count, ElementName=HistoryList, StringFormat='最近 {0} 条查词记录'}"/>
-                    <Border Style="{StaticResource ContentCard}" Padding="6">
-                        <Grid>
-                            <ListBox x:Name="HistoryList" AutomationProperties.Name="查词历史" PreviewKeyDown="LookupList_KeyDown" MouseDoubleClick="HistoryList_MouseDoubleClick">
-                                <ListBox.ItemTemplate><DataTemplate>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                        <StackPanel Margin="0,0,12,0">
-                                            <TextBlock Text="{Binding Word}" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Text="{Binding Source}" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
-                                        </StackPanel>
-                                        <TextBlock Grid.Column="1" Text="{Binding DateText}" VerticalAlignment="Center" FontSize="12"/>
-                                    </Grid>
-                                </DataTemplate></ListBox.ItemTemplate>
-                            </ListBox>
-                            <StackPanel Style="{StaticResource EmptyMessage}" DataContext="{Binding ElementName=HistoryList}">
-                                <Path Style="{StaticResource EmptyIcon}" Data="M 2,4 L 2,9 7,9 M 2,9 A 9,9 0 1 1 3,17 M 12,6 L 12,12 16,14"/>
-                                <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="15" Text="还没有查词记录"/>
-                                <TextBlock Margin="0,6,0,0" TextAlignment="Center" Foreground="{DynamicResource SecondaryBrush}" TextWrapping="Wrap" Text="查过的单词会按时间出现在这里。"/>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
-                </DockPanel>
-            </TabItem>
-            <TabItem Header="统计">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Margin="0,0,5,0">
-                        <Border Style="{StaticResource ContentCard}" Margin="0,0,0,16">
-                            <StackPanel>
-                                <TextBlock Text="累计查词" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryBrush}"/>
-                                <TextBlock x:Name="TotalCountText" Margin="0,2,0,12" FontSize="32" FontWeight="Bold" Typography.NumeralAlignment="Tabular"/>
-                                <Border Style="{StaticResource RowRule}" Margin="0,0,0,12"/>
-                                <TextBlock Text="最近七天" Foreground="{DynamicResource SecondaryBrush}" Margin="0,0,0,6"/>
-                                <ItemsControl x:Name="DailyList">
-                                    <ItemsControl.ItemTemplate><DataTemplate>
-                                        <Grid Margin="0,4" Typography.NumeralAlignment="Tabular">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
-                                            <TextBlock Text="{Binding Label}" FontSize="13"/>
-                                            <Grid Grid.Column="1" Height="7">
-                                                <Border Background="{DynamicResource ControlBrush}" CornerRadius="4"/>
-                                                <Border Background="{DynamicResource AccentBrush}" CornerRadius="4">
-                                                    <Border.RenderTransform><ScaleTransform ScaleX="{Binding Fraction}"/></Border.RenderTransform>
-                                                </Border>
+                                </Grid>
+                            </Border>
+                        </DockPanel>
+                    </TabItem>
+                    <TabItem Header="历史">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Style="{StaticResource GroupTitle}" Text="{Binding Items.Count, ElementName=HistoryList, StringFormat='最近 {0} 条查词记录'}"/>
+                            <Border Style="{StaticResource ContentCard}" Padding="6">
+                                <Grid>
+                                    <ListBox x:Name="HistoryList" AutomationProperties.Name="查词历史" PreviewKeyDown="LookupList_KeyDown" MouseLeftButtonUp="LookupList_MouseUp"
+                                             SelectionChanged="LookupList_SelectionChanged">
+                                        <ListBox.ItemTemplate><DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <StackPanel Margin="0,0,12,0">
+                                                    <TextBlock Text="{Binding Word}" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Source}" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding DateText}" VerticalAlignment="Center" FontSize="12"/>
                                             </Grid>
-                                            <TextBlock Grid.Column="2" Text="{Binding Count}" HorizontalAlignment="Right" FontSize="13"/>
-                                        </Grid>
-                                    </DataTemplate></ItemsControl.ItemTemplate>
-                                </ItemsControl>
+                                        </DataTemplate></ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <StackPanel Style="{StaticResource EmptyMessage}" DataContext="{Binding ElementName=HistoryList}">
+                                        <Path Style="{StaticResource EmptyIcon}" Data="M 2,4 L 2,9 7,9 M 2,9 A 9,9 0 1 1 3,17 M 12,6 L 12,12 16,14"/>
+                                        <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="15" Text="还没有查词记录"/>
+                                        <TextBlock Margin="0,6,0,0" TextAlignment="Center" Foreground="{DynamicResource SecondaryBrush}" TextWrapping="Wrap" Text="查过的单词会按时间出现在这里。"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DockPanel>
+                    </TabItem>
+                    <TabItem Header="统计">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="0,0,5,0">
+                                <Border Style="{StaticResource ContentCard}" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <TextBlock Text="累计查词" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryBrush}"/>
+                                        <TextBlock x:Name="TotalCountText" Margin="0,2,0,12" FontSize="32" FontWeight="Bold" Typography.NumeralAlignment="Tabular"/>
+                                        <Border Style="{StaticResource RowRule}" Margin="0,0,0,12"/>
+                                        <TextBlock Text="最近七天" Foreground="{DynamicResource SecondaryBrush}" Margin="0,0,0,6"/>
+                                        <ItemsControl x:Name="DailyList">
+                                            <ItemsControl.ItemTemplate><DataTemplate>
+                                                <Grid Margin="0,4" Typography.NumeralAlignment="Tabular">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Label}" FontSize="13"/>
+                                                    <Grid Grid.Column="1" Height="7">
+                                                        <Border Background="{DynamicResource ControlBrush}" CornerRadius="4"/>
+                                                        <Border Background="{DynamicResource AccentBrush}" CornerRadius="4">
+                                                            <Border.RenderTransform><ScaleTransform ScaleX="{Binding Fraction}"/></Border.RenderTransform>
+                                                        </Border>
+                                                    </Grid>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Count}" HorizontalAlignment="Right" FontSize="13"/>
+                                                </Grid>
+                                            </DataTemplate></ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Style="{StaticResource GroupTitle}" Text="最常查的 20 个词"/>
+                                <Border Style="{StaticResource ContentCard}" Padding="6">
+                                    <Grid>
+                                        <ListBox x:Name="FrequentList" MaxHeight="360" TextSearch.TextPath="Word" AutomationProperties.Name="最常查的单词">
+                                            <ListBox.ItemContainerStyle>
+                                                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                                    <Setter Property="AutomationProperties.Name">
+                                                        <Setter.Value>
+                                                            <MultiBinding StringFormat="{}{0}，{1:N0} 次">
+                                                                <Binding Path="Word"/>
+                                                                <Binding Path="Count"/>
+                                                            </MultiBinding>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </ListBox.ItemContainerStyle>
+                                            <ListBox.ItemTemplate><DataTemplate>
+                                                <DockPanel>
+                                                    <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0" Typography.NumeralAlignment="Tabular"
+                                                               Text="{Binding Count, StringFormat='{}{0:N0} 次'}"/>
+                                                    <TextBlock Text="{Binding Word}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                </DockPanel>
+                                            </DataTemplate></ListBox.ItemTemplate>
+                                        </ListBox>
+                                        <TextBlock Foreground="{DynamicResource SecondaryBrush}" Margin="12" IsHitTestVisible="False" Text="有查词记录后，这里会显示单词和次数。">
+                                            <TextBlock.Style><Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers><DataTrigger Binding="{Binding HasItems, ElementName=FrequentList}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                                            </Style></TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
                             </StackPanel>
-                        </Border>
-                        <TextBlock Style="{StaticResource GroupTitle}" Text="最常查的 20 个词"/>
-                        <Border Style="{StaticResource ContentCard}" Padding="6">
-                            <Grid>
-                                <ListBox x:Name="FrequentList" MaxHeight="360" TextSearch.TextPath="Word" AutomationProperties.Name="最常查的单词">
-                                    <ListBox.ItemContainerStyle>
-                                        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
-                                            <Setter Property="AutomationProperties.Name">
-                                                <Setter.Value>
-                                                    <MultiBinding StringFormat="{}{0}，{1:N0} 次">
-                                                        <Binding Path="Word"/>
-                                                        <Binding Path="Count"/>
-                                                    </MultiBinding>
-                                                </Setter.Value>
-                                            </Setter>
-                                        </Style>
-                                    </ListBox.ItemContainerStyle>
-                                    <ListBox.ItemTemplate><DataTemplate>
-                                        <DockPanel>
-                                            <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0" Typography.NumeralAlignment="Tabular"
-                                                       Text="{Binding Count, StringFormat='{}{0:N0} 次'}"/>
-                                            <TextBlock Text="{Binding Word}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                        </DockPanel>
-                                    </DataTemplate></ListBox.ItemTemplate>
-                                </ListBox>
-                                <TextBlock Foreground="{DynamicResource SecondaryBrush}" Margin="12" IsHitTestVisible="False" Text="有查词记录后，这里会显示单词和次数。">
-                                    <TextBlock.Style><Style TargetType="TextBlock">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                        <Style.Triggers><DataTrigger Binding="{Binding HasItems, ElementName=FrequentList}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
-                                    </Style></TextBlock.Style>
-                                </TextBlock>
-                            </Grid>
-                        </Border>
-                    </StackPanel>
-                </ScrollViewer>
-            </TabItem>
-        </TabControl>
+                        </ScrollViewer>
+                    </TabItem>
+                </TabControl>
+                <Border x:Name="NotebookDetails" Grid.Column="1" Style="{StaticResource ContentCard}"
+                        Margin="16,0,0,0" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <Button x:Name="BackToListButton" Content="返回列表" HorizontalAlignment="Left"
+                                    Margin="0,0,0,14" Click="BackToList_Click"/>
+                            <TextBlock x:Name="NotebookDetailTitle" FontSize="30" FontWeight="SemiBold"
+                                       TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1"/>
+                            <TextBlock x:Name="NotebookDetailPhonetic" Foreground="{DynamicResource SecondaryBrush}"
+                                       FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            <StackPanel x:Name="NotebookDetailBody" Margin="0,12,0,0"/>
+                            <Button Content="打开查词结果" Margin="0,14,0,0" HorizontalAlignment="Left" Click="OpenDetailLookup_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+            <Border x:Name="ReviewSurface" Style="{StaticResource ContentCard}" Visibility="Collapsed">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <Button x:Name="ReviewBackButton" DockPanel.Dock="Right" Content="返回笔记本" Click="CloseReview_Click"/>
+                        <TextBlock Text="单词复习" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="ReviewContent"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
     </DockPanel>
 </Window>

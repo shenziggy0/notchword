@@ -6,10 +6,49 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "changes": "Converted to mono AAC in an M4A container at 64 kbps. No editing of speech or timing.",
+  "ambiguousWords": [
+    "address",
+    "affect",
+    "close",
+    "house",
+    "impact",
+    "increase",
+    "lead",
+    "live",
+    "minute",
+    "mouth",
+    "present",
+    "produce",
+    "project",
+    "read",
+    "record",
+    "research",
+    "subject",
+    "use",
+    "wind"
+  ],
   "recordings": {
+    "a": {
+      "file": "a.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-a.ogg",
+      "author": "Xnux",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Xnux",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "abandon": {
       "file": "abandon.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-abandon.ogg"
+    },
+    "ability": {
+      "file": "ability.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ability.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "able": {
       "file": "able.m4a",
@@ -59,6 +98,15 @@
       "file": "activity.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-activity.ogg"
     },
+    "actually": {
+      "file": "actually.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-actually.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "add": {
       "file": "add.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-add.ogg"
@@ -66,6 +114,24 @@
     "additional": {
       "file": "additional.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-additional.ogg"
+    },
+    "administration": {
+      "file": "administration.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-administration.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "admit": {
+      "file": "admit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-admit.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "adult": {
       "file": "adult.m4a",
@@ -90,6 +156,24 @@
     "against": {
       "file": "against.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-against.ogg"
+    },
+    "age": {
+      "file": "age.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-age.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "agency": {
+      "file": "agency.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-agency.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "agent": {
       "file": "agent.m4a",
@@ -123,6 +207,15 @@
       "file": "allow.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-allow.ogg"
     },
+    "almost": {
+      "file": "almost.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-almost.ogg",
+      "author": "Connel MacKenzie",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Connel_MacKenzie",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "alone": {
       "file": "alone.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-alone.ogg"
@@ -131,9 +224,27 @@
       "file": "along.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-along.ogg"
     },
+    "already": {
+      "file": "already.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-already.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "also": {
       "file": "also.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-also.ogg"
+    },
+    "although": {
+      "file": "although.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-although.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "always": {
       "file": "always.m4a",
@@ -143,6 +254,15 @@
       "file": "am.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-am.ogg"
     },
+    "american": {
+      "file": "american.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-american.ogg",
+      "author": "G. Allen Morris III",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Gam3",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "among": {
       "file": "among.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-among.ogg"
@@ -150,6 +270,15 @@
     "amount": {
       "file": "amount.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-amount.ogg"
+    },
+    "analysis": {
+      "file": "analysis.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-analysis.ogg",
+      "author": "Sylvanmoon",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Sylvanmoon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "and": {
       "file": "and.m4a",
@@ -219,6 +348,15 @@
       "file": "around.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-around.ogg"
     },
+    "arrive": {
+      "file": "arrive.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-arrive.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "art": {
       "file": "art.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-art.ogg"
@@ -231,9 +369,27 @@
       "file": "artist.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-artist.ogg"
     },
+    "as": {
+      "file": "as.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-as.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "ask": {
       "file": "ask.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-ask.ogg"
+    },
+    "assume": {
+      "file": "assume.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-assume.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "at": {
       "file": "at.m4a",
@@ -258,6 +414,15 @@
     "attitude": {
       "file": "attitude.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-attitude.ogg"
+    },
+    "attorney": {
+      "file": "attorney.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-attorney.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "audience": {
       "file": "audience.m4a",
@@ -355,6 +520,15 @@
       "file": "bed.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg"
     },
+    "before": {
+      "file": "before.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-before.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "begin": {
       "file": "begin.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-begin.ogg"
@@ -362,6 +536,15 @@
     "beginning": {
       "file": "beginning.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-beginning.ogg"
+    },
+    "behavior": {
+      "file": "behavior.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-behavior.ogg",
+      "author": "K schadd",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:K_schadd",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "behind": {
       "file": "behind.m4a",
@@ -395,6 +578,15 @@
       "file": "big.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-big.ogg"
     },
+    "billion": {
+      "file": "billion.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-billion.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "bird": {
       "file": "bird.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-bird.ogg"
@@ -402,6 +594,15 @@
     "bit": {
       "file": "bit.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-bit.ogg"
+    },
+    "black": {
+      "file": "black.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-Black.ogg",
+      "author": "Atcovi",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Atcovi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "block": {
       "file": "block.m4a",
@@ -414,6 +615,15 @@
     "blue": {
       "file": "blue.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-blue.ogg"
+    },
+    "board": {
+      "file": "board.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-board.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "boat": {
       "file": "boat.m4a",
@@ -447,6 +657,15 @@
       "file": "brain.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-brain.ogg"
     },
+    "break": {
+      "file": "break.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-break.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "bright": {
       "file": "bright.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-bright.ogg"
@@ -458,6 +677,15 @@
     "brother": {
       "file": "brother.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-brother.ogg"
+    },
+    "budget": {
+      "file": "budget.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-budget.ogg",
+      "author": "Neoglitch",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neoglitch",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "build": {
       "file": "build.m4a",
@@ -483,6 +711,15 @@
       "file": "by.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-by.ogg"
     },
+    "call": {
+      "file": "call.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-call.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "camera": {
       "file": "camera.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-camera.ogg"
@@ -498,6 +735,15 @@
     "can": {
       "file": "can.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-can.ogg"
+    },
+    "cancer": {
+      "file": "cancer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cancer.ogg",
+      "author": "EncycloPetey",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:EncycloPetey",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "candidate": {
       "file": "candidate.m4a",
@@ -523,6 +769,15 @@
       "file": "career.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-career.ogg"
     },
+    "carry": {
+      "file": "carry.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-carry.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "case": {
       "file": "case.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-case.ogg"
@@ -530,6 +785,24 @@
     "catch": {
       "file": "catch.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-catch.ogg"
+    },
+    "cause": {
+      "file": "cause.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cause.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "cell": {
+      "file": "cell.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cell.ogg",
+      "author": "BirdHopper",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:BirdHopper",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "center": {
       "file": "center.m4a",
@@ -555,6 +828,15 @@
       "file": "chair.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-chair.ogg"
     },
+    "challenge": {
+      "file": "challenge.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-challenge.ogg",
+      "author": "BirdHopper",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:BirdHopper",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "chance": {
       "file": "chance.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-chance.ogg"
@@ -579,6 +861,15 @@
       "file": "child.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-child.ogg"
     },
+    "choice": {
+      "file": "choice.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-choice.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "choose": {
       "file": "choose.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-choose.ogg"
@@ -590,6 +881,15 @@
     "citizen": {
       "file": "citizen.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-citizen.ogg"
+    },
+    "city": {
+      "file": "city.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-city.ogg",
+      "author": "Muke",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "civil": {
       "file": "civil.m4a",
@@ -614,6 +914,15 @@
     "club": {
       "file": "club.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-club.ogg"
+    },
+    "coach": {
+      "file": "coach.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-coach.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "cold": {
       "file": "cold.m4a",
@@ -659,6 +968,15 @@
       "file": "company.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-company.ogg"
     },
+    "compare": {
+      "file": "compare.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-compare.ogg",
+      "author": "TreeMama",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TreeMama",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "complete": {
       "file": "complete.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-complete.ogg"
@@ -671,6 +989,15 @@
       "file": "computer.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-computer.ogg"
     },
+    "concern": {
+      "file": "concern.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-concern.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "concerned": {
       "file": "concerned.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-concerned.ogg"
@@ -678,6 +1005,15 @@
     "condition": {
       "file": "condition.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-condition.ogg"
+    },
+    "congress": {
+      "file": "congress.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-congress.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "consider": {
       "file": "consider.m4a",
@@ -727,6 +1063,15 @@
       "file": "court.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-court.ogg"
     },
+    "cover": {
+      "file": "cover.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cover.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "create": {
       "file": "create.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-create.ogg"
@@ -747,9 +1092,27 @@
       "file": "critical.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-critical.ogg"
     },
+    "cultural": {
+      "file": "cultural.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cultural.ogg",
+      "author": "LegionMammal978",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:LegionMammal978",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "culture": {
       "file": "culture.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-culture.ogg"
+    },
+    "cup": {
+      "file": "cup.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-cup.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "current": {
       "file": "current.m4a",
@@ -763,6 +1126,15 @@
       "file": "dark.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-dark.ogg"
     },
+    "data": {
+      "file": "data.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-data1.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "date": {
       "file": "date.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-date.ogg"
@@ -770,6 +1142,15 @@
     "daughter": {
       "file": "daughter.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-daughter.ogg"
+    },
+    "day": {
+      "file": "day.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-day.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "dead": {
       "file": "dead.m4a",
@@ -803,6 +1184,15 @@
       "file": "deep.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-deep.ogg"
     },
+    "defense": {
+      "file": "defense.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-defense.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "degree": {
       "file": "degree.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-degree.ogg"
@@ -810,6 +1200,15 @@
     "demand": {
       "file": "demand.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-demand.ogg"
+    },
+    "democrat": {
+      "file": "democrat.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-democrat.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "describe": {
       "file": "describe.m4a",
@@ -867,6 +1266,15 @@
       "file": "directly.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-directly.ogg"
     },
+    "director": {
+      "file": "director.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-director.ogg",
+      "author": "Ocelots33",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Ocelots33",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "discover": {
       "file": "discover.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-discover.ogg"
@@ -890,6 +1298,15 @@
     "district": {
       "file": "district.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-district.ogg"
+    },
+    "do": {
+      "file": "do.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-do-verb.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "doctor": {
       "file": "doctor.m4a",
@@ -971,6 +1388,15 @@
       "file": "eat.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-eat.ogg"
     },
+    "economic": {
+      "file": "economic.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-economic.ogg",
+      "author": "Persent101",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Persent101",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "economy": {
       "file": "economy.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-economy.ogg"
@@ -990,6 +1416,33 @@
     "effort": {
       "file": "effort.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-effort.ogg"
+    },
+    "eight": {
+      "file": "eight.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-eight.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "either": {
+      "file": "either.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-either.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "election": {
+      "file": "election.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-election.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "element": {
       "file": "element.m4a",
@@ -1019,17 +1472,53 @@
       "file": "enough.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-enough.ogg"
     },
+    "enter": {
+      "file": "enter.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-enter.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "entire": {
       "file": "entire.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-entire.ogg"
+    },
+    "environment": {
+      "file": "environment.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-environment.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "especially": {
       "file": "especially.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-especially.ogg"
     },
+    "establish": {
+      "file": "establish.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-establish.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "even": {
       "file": "even.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-even.ogg"
+    },
+    "evening": {
+      "file": "evening.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-evening_(noun).ogg",
+      "author": "Muke Tever",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "event": {
       "file": "event.m4a",
@@ -1055,9 +1544,36 @@
       "file": "everything.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-everything.ogg"
     },
+    "evidence": {
+      "file": "evidence.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-evidence.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "exactly": {
       "file": "exactly.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-exactly.ogg"
+    },
+    "example": {
+      "file": "example.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-example.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "executive": {
+      "file": "executive.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-executive.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "exist": {
       "file": "exist.m4a",
@@ -1083,9 +1599,27 @@
       "file": "express.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-express.ogg"
     },
+    "eye": {
+      "file": "eye.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-eye.ogg",
+      "author": "Muke Tever",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "face": {
       "file": "face.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-face.ogg"
+    },
+    "fact": {
+      "file": "fact.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fact.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "factor": {
       "file": "factor.m4a",
@@ -1115,6 +1649,15 @@
       "file": "farm.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-farm.ogg"
     },
+    "fast": {
+      "file": "fast.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fast.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "father": {
       "file": "father.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-father.ogg"
@@ -1126,6 +1669,15 @@
     "feature": {
       "file": "feature.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-feature.ogg"
+    },
+    "federal": {
+      "file": "federal.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-federal.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "feed": {
       "file": "feed.m4a",
@@ -1147,6 +1699,15 @@
       "file": "field.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-field.ogg"
     },
+    "fight": {
+      "file": "fight.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fight.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "figure": {
       "file": "figure.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-figure.ogg"
@@ -1155,6 +1716,15 @@
       "file": "fill.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-fill.ogg"
     },
+    "film": {
+      "file": "film.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-film.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "final": {
       "file": "final.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-final.ogg"
@@ -1162,6 +1732,15 @@
     "finally": {
       "file": "finally.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-finally.ogg"
+    },
+    "financial": {
+      "file": "financial.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-financial.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "find": {
       "file": "find.m4a",
@@ -1191,6 +1770,24 @@
       "file": "first.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-first.ogg"
     },
+    "fish": {
+      "file": "fish.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fish.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "five": {
+      "file": "five.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-five.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "flight": {
       "file": "flight.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-flight.ogg"
@@ -1199,9 +1796,36 @@
       "file": "floor.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-floor.ogg"
     },
+    "fly": {
+      "file": "fly.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-fly.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "focus": {
+      "file": "focus.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-focus.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "follow": {
       "file": "follow.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-follow.ogg"
+    },
+    "food": {
+      "file": "food.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En_US_Food.wav",
+      "author": "SalomeCzapiewski",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:SalomeCzapiewski",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "foot": {
       "file": "foot.m4a",
@@ -1234,6 +1858,24 @@
     "forward": {
       "file": "forward.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-forward.ogg"
+    },
+    "four": {
+      "file": "four.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-four.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "free": {
+      "file": "free.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-free.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "freedom": {
       "file": "freedom.m4a",
@@ -1271,6 +1913,33 @@
       "file": "game.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-game.ogg"
     },
+    "garden": {
+      "file": "garden.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-garden.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "gas": {
+      "file": "gas.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-gas.ogg",
+      "author": "EncycloPetey",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:EncycloPetey",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "general": {
+      "file": "general.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-general.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "generally": {
       "file": "generally.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-generally.ogg"
@@ -1287,6 +1956,15 @@
       "file": "girl.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-girl.ogg"
     },
+    "give": {
+      "file": "give.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-give.ogg",
+      "author": "Muke",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "glass": {
       "file": "glass.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-glass.ogg"
@@ -1295,13 +1973,40 @@
       "file": "go.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-go.ogg"
     },
+    "goal": {
+      "file": "goal.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-goal.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "gold": {
       "file": "gold.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-gold.ogg"
     },
+    "good": {
+      "file": "good.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-good.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-user",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "government": {
       "file": "government.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-government.ogg"
+    },
+    "great": {
+      "file": "great.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-great.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "green": {
       "file": "green.m4a",
@@ -1339,9 +2044,27 @@
       "file": "gun.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-gun.ogg"
     },
+    "guy": {
+      "file": "guy.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-guy.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "hair": {
       "file": "hair.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-hair.ogg"
+    },
+    "half": {
+      "file": "half.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-half.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "hand": {
       "file": "hand.m4a",
@@ -1367,9 +2090,27 @@
       "file": "hard.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-hard.ogg"
     },
+    "have": {
+      "file": "have.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-have.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "he": {
       "file": "he.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-he.ogg"
+    },
+    "head": {
+      "file": "head.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-head.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "health": {
       "file": "health.m4a",
@@ -1379,6 +2120,15 @@
       "file": "hear.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-hear.ogg"
     },
+    "heart": {
+      "file": "heart.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-heart.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "heat": {
       "file": "heat.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-heat.ogg"
@@ -1386,6 +2136,15 @@
     "heavy": {
       "file": "heavy.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-heavy.ogg"
+    },
+    "help": {
+      "file": "help.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-help.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "her": {
       "file": "her.m4a",
@@ -1427,6 +2186,15 @@
       "file": "history.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-history.ogg"
     },
+    "hit": {
+      "file": "hit.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hit.ogg",
+      "author": "Muke",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "hold": {
       "file": "hold.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-hold.ogg"
@@ -1443,6 +2211,15 @@
       "file": "hope.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-hope.ogg"
     },
+    "hospital": {
+      "file": "hospital.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hospital.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "hot": {
       "file": "hot.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-hot.ogg"
@@ -1451,9 +2228,27 @@
       "file": "hotel.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-hotel.ogg"
     },
+    "hour": {
+      "file": "hour.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hour.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "how": {
       "file": "how.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-how.ogg"
+    },
+    "however": {
+      "file": "however.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-however.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "huge": {
       "file": "huge.m4a",
@@ -1463,6 +2258,15 @@
       "file": "human.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-human.ogg"
     },
+    "hundred": {
+      "file": "hundred.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-hundred.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "hurt": {
       "file": "hurt.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-hurt.ogg"
@@ -1470,6 +2274,15 @@
     "husband": {
       "file": "husband.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-husband.ogg"
+    },
+    "i": {
+      "file": "i.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-i.ogg",
+      "author": "Geoff Sebastian",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Grandin",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "idea": {
       "file": "idea.m4a",
@@ -1507,6 +2320,15 @@
       "file": "in.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-in.ogg"
     },
+    "include": {
+      "file": "include.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-include.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "including": {
       "file": "including.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-including.ogg"
@@ -1543,9 +2365,27 @@
       "file": "instead.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-instead.ogg"
     },
+    "institution": {
+      "file": "institution.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-institution.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "insurance": {
       "file": "insurance.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-insurance.ogg"
+    },
+    "interest": {
+      "file": "interest.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-interest.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "interested": {
       "file": "interested.m4a",
@@ -1566,6 +2406,15 @@
     "into": {
       "file": "into.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-into.ogg"
+    },
+    "investment": {
+      "file": "investment.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-investment.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "involved": {
       "file": "involved.m4a",
@@ -1619,9 +2468,45 @@
       "file": "kid.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-kid.ogg"
     },
+    "kill": {
+      "file": "kill.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-kill.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "kind": {
       "file": "kind.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-kind.ogg"
+    },
+    "kitchen": {
+      "file": "kitchen.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-kitchen.ogg",
+      "author": "EncycloPetey",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:EncycloPetey",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "know": {
+      "file": "know.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-know.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "knowledge": {
+      "file": "knowledge.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-knowledge.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "labor": {
       "file": "labor.m4a",
@@ -1655,6 +2540,15 @@
       "file": "later.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-later.ogg"
     },
+    "laugh": {
+      "file": "laugh.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-laugh.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "law": {
       "file": "law.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-law.ogg"
@@ -1666,6 +2560,15 @@
     "lay": {
       "file": "lay.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-lay.ogg"
+    },
+    "leader": {
+      "file": "leader.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-leader.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "learn": {
       "file": "learn.m4a",
@@ -1723,6 +2626,24 @@
       "file": "lie.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-lie.ogg"
     },
+    "life": {
+      "file": "life.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-life.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "light": {
+      "file": "light.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-light.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "like": {
       "file": "like.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-like.ogg"
@@ -1751,6 +2672,24 @@
       "file": "local.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-local.ogg"
     },
+    "long": {
+      "file": "long.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-long.ogg",
+      "author": "Muke",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "look": {
+      "file": "look.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-look.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "lose": {
       "file": "lose.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-lose.ogg"
@@ -1775,6 +2714,15 @@
       "file": "machine.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-machine.ogg"
     },
+    "magazine": {
+      "file": "magazine.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-magazine.ogg",
+      "author": "DroEsperanto",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:DroEsperanto",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "main": {
       "file": "main.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-main.ogg"
@@ -1782,6 +2730,15 @@
     "maintain": {
       "file": "maintain.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-maintain.ogg"
+    },
+    "major": {
+      "file": "major.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-major.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "majority": {
       "file": "majority.m4a",
@@ -1798,6 +2755,15 @@
     "manage": {
       "file": "manage.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-manage.ogg"
+    },
+    "management": {
+      "file": "management.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-management.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "manager": {
       "file": "manager.m4a",
@@ -1823,6 +2789,15 @@
       "file": "matter.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-matter.ogg"
     },
+    "may": {
+      "file": "may.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-may.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "maybe": {
       "file": "maybe.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-maybe.ogg"
@@ -1834,6 +2809,24 @@
     "mean": {
       "file": "mean.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-mean.ogg"
+    },
+    "measure": {
+      "file": "measure.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-measure.ogg",
+      "author": "Muke",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "media": {
+      "file": "media.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-media.oga",
+      "author": "Paul2520",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Paul2520",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "medical": {
       "file": "medical.m4a",
@@ -1879,6 +2872,15 @@
       "file": "military.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-military.ogg"
     },
+    "million": {
+      "file": "million.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-million.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "mind": {
       "file": "mind.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-mind.ogg"
@@ -1890,6 +2892,15 @@
     "mission": {
       "file": "mission.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-mission.ogg"
+    },
+    "model": {
+      "file": "model.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-model.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "modern": {
       "file": "modern.m4a",
@@ -1934,6 +2945,24 @@
     "movie": {
       "file": "movie.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-movie.ogg"
+    },
+    "mr": {
+      "file": "mr.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-mr.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "mrs": {
+      "file": "mrs.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-mrs.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "much": {
       "file": "much.m4a",
@@ -2047,9 +3076,27 @@
       "file": "north.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-north.ogg"
     },
+    "not": {
+      "file": "not.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-not.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "note": {
       "file": "note.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-note.ogg"
+    },
+    "nothing": {
+      "file": "nothing.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-nothing.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "notice": {
       "file": "notice.m4a",
@@ -2058,6 +3105,15 @@
     "now": {
       "file": "now.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-now.ogg"
+    },
+    "number": {
+      "file": "number.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-number.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "observe": {
       "file": "observe.m4a",
@@ -2071,6 +3127,15 @@
       "file": "occur.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-occur.ogg"
     },
+    "of": {
+      "file": "of.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-of.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "off": {
       "file": "off.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-off.ogg"
@@ -2078,6 +3143,15 @@
     "offer": {
       "file": "offer.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-offer.ogg"
+    },
+    "office": {
+      "file": "office.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-office.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "officer": {
       "file": "officer.m4a",
@@ -2091,9 +3165,27 @@
       "file": "often.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-often.ogg"
     },
+    "oh": {
+      "file": "oh.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-oh-surprise.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "oil": {
       "file": "oil.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-oil.ogg"
+    },
+    "ok": {
+      "file": "ok.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-okay.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "old": {
       "file": "old.m4a",
@@ -2107,9 +3199,36 @@
       "file": "once.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-once.ogg"
     },
+    "one": {
+      "file": "one.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-one.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "only": {
       "file": "only.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-only.ogg"
+    },
+    "onto": {
+      "file": "onto.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-onto.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "open": {
+      "file": "open.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-open.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "operate": {
       "file": "operate.m4a",
@@ -2127,6 +3246,15 @@
       "file": "opportunity.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-opportunity.ogg"
     },
+    "option": {
+      "file": "option.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-option.ogg",
+      "author": "Sylvanmoon",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Sylvanmoon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "or": {
       "file": "or.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-or.ogg"
@@ -2134,6 +3262,15 @@
     "order": {
       "file": "order.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-order.ogg"
+    },
+    "organization": {
+      "file": "organization.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-organisation.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "original": {
       "file": "original.m4a",
@@ -2179,6 +3316,15 @@
       "file": "pain.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-pain.ogg"
     },
+    "painting": {
+      "file": "painting.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-painting.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "paper": {
       "file": "paper.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-paper.ogg"
@@ -2199,6 +3345,15 @@
       "file": "particularly.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-particularly.ogg"
     },
+    "partner": {
+      "file": "partner.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-partner.ogg",
+      "author": "TreeMama",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TreeMama",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "party": {
       "file": "party.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-party.ogg"
@@ -2206,6 +3361,15 @@
     "pass": {
       "file": "pass.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-pass.ogg"
+    },
+    "past": {
+      "file": "past.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-past.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "patient": {
       "file": "patient.m4a",
@@ -2299,9 +3463,27 @@
       "file": "play.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-play.ogg"
     },
+    "player": {
+      "file": "player.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-player.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "please": {
       "file": "please.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-please.ogg"
+    },
+    "pm": {
+      "file": "pm.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-p.m..ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "point": {
       "file": "point.m4a",
@@ -2314,6 +3496,15 @@
     "policy": {
       "file": "policy.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-policy.ogg"
+    },
+    "political": {
+      "file": "political.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-political.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "politics": {
       "file": "politics.m4a",
@@ -2335,6 +3526,15 @@
       "file": "position.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-position.ogg"
     },
+    "positive": {
+      "file": "positive.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-positive.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "possible": {
       "file": "possible.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-possible.ogg"
@@ -2342,6 +3542,15 @@
     "pound": {
       "file": "pound.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-pound.ogg"
+    },
+    "power": {
+      "file": "power.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-power.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "powerful": {
       "file": "powerful.m4a",
@@ -2383,13 +3592,40 @@
       "file": "previous.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-previous.ogg"
     },
+    "price": {
+      "file": "price.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-price.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "private": {
       "file": "private.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-private.ogg"
     },
+    "probably": {
+      "file": "probably.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-probably.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "problem": {
       "file": "problem.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-problem.ogg"
+    },
+    "process": {
+      "file": "process.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-process.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "product": {
       "file": "product.m4a",
@@ -2399,13 +3635,40 @@
       "file": "production.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-production.ogg"
     },
+    "professional": {
+      "file": "professional.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-professional.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "professor": {
       "file": "professor.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-professor.ogg"
     },
+    "program": {
+      "file": "program.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-program.ogg",
+      "author": "Rappo",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Rappo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "pronunciation": {
       "file": "pronunciation.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-pronunciation.ogg"
+    },
+    "property": {
+      "file": "property.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-property.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "protect": {
       "file": "protect.m4a",
@@ -2443,6 +3706,24 @@
       "file": "put.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-put.ogg"
     },
+    "quality": {
+      "file": "quality.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-quality.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "question": {
+      "file": "question.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-question.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "quick": {
       "file": "quick.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-quick.ogg"
@@ -2450,6 +3731,15 @@
     "quickly": {
       "file": "quickly.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-quickly.ogg"
+    },
+    "quite": {
+      "file": "quite.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-quite.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "race": {
       "file": "race.m4a",
@@ -2470,6 +3760,15 @@
     "rate": {
       "file": "rate.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-rate.ogg"
+    },
+    "rather": {
+      "file": "rather.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-rather.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "reach": {
       "file": "reach.m4a",
@@ -2510,6 +3809,15 @@
     "recent": {
       "file": "recent.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-recent.ogg"
+    },
+    "recently": {
+      "file": "recently.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-recently.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "recognize": {
       "file": "recognize.m4a",
@@ -2575,6 +3883,15 @@
       "file": "represent.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-represent.ogg"
     },
+    "republican": {
+      "file": "republican.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-republican.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "require": {
       "file": "require.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-require.ogg"
@@ -2583,9 +3900,27 @@
       "file": "resource.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-resource.ogg"
     },
+    "respond": {
+      "file": "respond.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-respond.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "response": {
       "file": "response.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-response.ogg"
+    },
+    "responsibility": {
+      "file": "responsibility.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-responsibility.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "rest": {
       "file": "rest.m4a",
@@ -2626,6 +3961,33 @@
     "river": {
       "file": "river.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-river.ogg"
+    },
+    "road": {
+      "file": "road.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-road.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "rock": {
+      "file": "rock.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-rock.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "role": {
+      "file": "role.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-role.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "roll": {
       "file": "roll.m4a",
@@ -2675,6 +4037,15 @@
       "file": "schedule.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-schedule.ogg"
     },
+    "school": {
+      "file": "school.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Qwertygiy-school.wav",
+      "author": "Qwertygiy",
+      "authorUrl": "https://lingualibre.org/wiki/Q1367043",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "science": {
       "file": "science.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-science.ogg"
@@ -2699,6 +4070,15 @@
       "file": "second.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-second.ogg"
     },
+    "section": {
+      "file": "section.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-section.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "security": {
       "file": "security.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-security.ogg"
@@ -2722,6 +4102,15 @@
     "send": {
       "file": "send.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-send.ogg"
+    },
+    "senior": {
+      "file": "senior.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-US_senior.ogg",
+      "author": "Daviddwd",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Daviddwd",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "sense": {
       "file": "sense.m4a",
@@ -2763,6 +4152,15 @@
       "file": "sex.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-sex.ogg"
     },
+    "sexual": {
+      "file": "sexual.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sexual.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "shake": {
       "file": "shake.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-shake.ogg"
@@ -2791,6 +4189,15 @@
       "file": "shot.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-shot.ogg"
     },
+    "should": {
+      "file": "should.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-should.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "shoulder": {
       "file": "shoulder.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-shoulder.ogg"
@@ -2806,6 +4213,15 @@
     "sign": {
       "file": "sign.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-sign.ogg"
+    },
+    "significant": {
+      "file": "significant.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-significant.ogg",
+      "author": "Neskaya",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Neskaya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "similar": {
       "file": "similar.m4a",
@@ -2823,6 +4239,15 @@
       "file": "since.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-since.ogg"
     },
+    "sing": {
+      "file": "sing.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sing.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "single": {
       "file": "single.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-single.ogg"
@@ -2835,9 +4260,27 @@
       "file": "sit.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-sit.ogg"
     },
+    "site": {
+      "file": "site.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-site.ogg",
+      "author": "EncycloPetey",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:EncycloPetey",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "situation": {
       "file": "situation.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-situation.ogg"
+    },
+    "six": {
+      "file": "six.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-six.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "size": {
       "file": "size.m4a",
@@ -2923,13 +4366,49 @@
       "file": "sort.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-sort.ogg"
     },
+    "sound": {
+      "file": "sound.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-sound.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "source": {
       "file": "source.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-source.ogg"
     },
+    "south": {
+      "file": "south.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-south.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "southern": {
+      "file": "southern.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-southern.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "space": {
       "file": "space.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-space.ogg"
+    },
+    "speak": {
+      "file": "speak.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-speak.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "special": {
       "file": "special.m4a",
@@ -2938,6 +4417,15 @@
     "species": {
       "file": "species.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-species.ogg"
+    },
+    "specific": {
+      "file": "specific.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-specific.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "speech": {
       "file": "speech.m4a",
@@ -2959,6 +4447,15 @@
       "file": "spot.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-spot.ogg"
     },
+    "spring": {
+      "file": "spring.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-spring.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "staff": {
       "file": "staff.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-staff.ogg"
@@ -2974,6 +4471,15 @@
     "standard": {
       "file": "standard.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-standard.ogg"
+    },
+    "star": {
+      "file": "star.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-star.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "start": {
       "file": "start.m4a",
@@ -3047,6 +4553,15 @@
       "file": "study.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-study.ogg"
     },
+    "stuff": {
+      "file": "stuff.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-stuff.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "style": {
       "file": "style.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-style.ogg"
@@ -3067,9 +4582,27 @@
       "file": "suddenly.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-suddenly.ogg"
     },
+    "suffer": {
+      "file": "suffer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-suffer.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "suggest": {
       "file": "suggest.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-suggest.ogg"
+    },
+    "summer": {
+      "file": "summer.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-summer.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "sun": {
       "file": "sun.m4a",
@@ -3111,6 +4644,15 @@
       "file": "task.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-task.ogg"
     },
+    "tax": {
+      "file": "tax.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tax.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "teach": {
       "file": "teach.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-teach.ogg"
@@ -3130,6 +4672,15 @@
     "tell": {
       "file": "tell.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-tell.ogg"
+    },
+    "ten": {
+      "file": "ten.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-ten.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "tend": {
       "file": "tend.m4a",
@@ -3151,6 +4702,15 @@
       "file": "text.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-text.ogg"
     },
+    "than": {
+      "file": "than.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-than.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "thank": {
       "file": "thank.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-thank.ogg"
@@ -3162,6 +4722,15 @@
     "that": {
       "file": "that.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-that.ogg"
+    },
+    "the": {
+      "file": "the.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-the.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "their": {
       "file": "their.m4a",
@@ -3183,6 +4752,15 @@
       "file": "theory.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-theory.ogg"
     },
+    "there": {
+      "file": "there.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-there.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "therefore": {
       "file": "therefore.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-therefore.ogg"
@@ -3195,6 +4773,15 @@
       "file": "they.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-they.ogg"
     },
+    "thing": {
+      "file": "thing.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-thing.ogg",
+      "author": "Muke",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "think": {
       "file": "think.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-think.ogg"
@@ -3202,6 +4789,15 @@
     "third": {
       "file": "third.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-third.ogg"
+    },
+    "this": {
+      "file": "this.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-this.ogg",
+      "author": "Muke",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "those": {
       "file": "those.m4a",
@@ -3214,6 +4810,15 @@
     "thought": {
       "file": "thought.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-thought.ogg"
+    },
+    "thousand": {
+      "file": "thousand.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-thousand.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "threat": {
       "file": "threat.m4a",
@@ -3247,6 +4852,15 @@
       "file": "tiny.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-tiny.ogg"
     },
+    "to": {
+      "file": "to.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-to.wav",
+      "author": "Wodencafe",
+      "authorUrl": "https://lingualibre.org/wiki/Q1207413",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "today": {
       "file": "today.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-today.ogg"
@@ -3275,6 +4889,15 @@
       "file": "touch.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-touch.ogg"
     },
+    "tough": {
+      "file": "tough.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tough.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "toward": {
       "file": "toward.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-toward.ogg"
@@ -3290,6 +4913,24 @@
     "tradition": {
       "file": "tradition.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-tradition.ogg"
+    },
+    "traditional": {
+      "file": "traditional.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-traditional.ogg",
+      "author": "Persent101",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Persent101",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "training": {
+      "file": "training.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-training.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "travel": {
       "file": "travel.m4a",
@@ -3315,6 +4956,15 @@
       "file": "trip.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-trip.ogg"
     },
+    "trouble": {
+      "file": "trouble.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-trouble.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "truck": {
       "file": "truck.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-truck.ogg"
@@ -3334,6 +4984,24 @@
     "turn": {
       "file": "turn.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-turn.ogg"
+    },
+    "tv": {
+      "file": "tv.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-tv.ogg",
+      "author": "Persent101",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Persent101",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
+    "two": {
+      "file": "two.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-two.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "type": {
       "file": "type.m4a",
@@ -3394,6 +5062,15 @@
     "version": {
       "file": "version.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-version.ogg"
+    },
+    "very": {
+      "file": "very.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-very.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "victim": {
       "file": "victim.m4a",
@@ -3471,6 +5148,15 @@
       "file": "wear.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-wear.ogg"
     },
+    "week": {
+      "file": "week.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-week.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "weekend": {
       "file": "weekend.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-weekend.ogg"
@@ -3530,6 +5216,15 @@
     "whole": {
       "file": "whole.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-whole.ogg"
+    },
+    "whom": {
+      "file": "whom.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-whom.ogg",
+      "author": "TheDaveRoss",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:TheDaveRoss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "whose": {
       "file": "whose.m4a",
@@ -3599,9 +5294,27 @@
       "file": "word.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-word.ogg"
     },
+    "work": {
+      "file": "work.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-work.ogg",
+      "author": "Dvortygirl",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dvortygirl",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
+    },
     "worker": {
       "file": "worker.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-worker.ogg"
+    },
+    "world": {
+      "file": "world.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-world.oga",
+      "author": "Dsm.wiki",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Dsm.wiki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "worry": {
       "file": "worry.m4a",
@@ -3618,6 +5331,15 @@
     "writer": {
       "file": "writer.m4a",
       "source": "https://commons.wikimedia.org/wiki/File:En-us-writer.ogg"
+    },
+    "wrong": {
+      "file": "wrong.m4a",
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-wrong.ogg",
+      "author": "Muke",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Muke",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "changes": "Downmixed where needed and converted to mono AAC in an M4A container at 64 kbps. Timing unchanged."
     },
     "yard": {
       "file": "yard.m4a",

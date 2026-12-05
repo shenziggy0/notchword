@@ -36,7 +36,7 @@ public partial class App : System.Windows.Application
     private TranslationCoordinator? _translator;
     private LookupCoordinator? _coordinator;
     private NotebookStore? _notebookStore;
-    private SpeechSynthesizerService? _speech;
+    private PronunciationPlayer? _pronunciation;
 
     private SelectionCapture? _selectionCapture;
     private SelectionMonitor? _selectionMonitor;
@@ -172,14 +172,19 @@ public partial class App : System.Windows.Application
         _translator = new TranslationCoordinator(_preferences, _secretStore);
         _coordinator = new LookupCoordinator(_dictionaryStore, _translator, _preferences, _starDictionaries);
         _notebookStore = new NotebookStore(Path.Combine(_appDataDir, "user.sqlite"));
-        _speech = new SpeechSynthesizerService();
+        _pronunciation = new PronunciationPlayer();
         _ocrEngine = new WindowsOcrEngine();
     }
 
     private void InitializeUiAndHooks()
     {
         _panel = new NotchPanelWindow(_preferences);
-        _panel.SpeakRequested += word => _speech?.Speak(word);
+        if (_pronunciation is { } pronunciation)
+        {
+            _panel.SpeakRequested += pronunciation.Play;
+            _panel.UpdatePronunciation(pronunciation);
+            pronunciation.Changed += () => _panel.UpdatePronunciation(pronunciation);
+        }
         _panel.Dismissed += () =>
         {
             // 记录主动关闭次数，后续迟到的笔记本写入不能再把面板「诈尸」出来
@@ -479,8 +484,11 @@ public partial class App : System.Windows.Application
             CancelAllRegionTasks();
             _coordinator?.Cancel();
             _panel?.HidePanel(cancelActive: false);
-            _manualSearchWindow = new ManualSearchWindow(previousWindow, word =>
-                SubmitLookup(new LookupRequest(word, LookupTrigger.ManualSearch)));
+            if (_dictionaryStore is not { } dictionary) return;
+            _manualSearchWindow = new ManualSearchWindow(previousWindow,
+                () => _preferences.DictionarySources.Any(source => source.Kind == DictionarySourceKind.Builtin && source.Enabled),
+                dictionary.SearchEnglishAsync,
+                word => SubmitLookup(new LookupRequest(word, LookupTrigger.ManualSearch)));
             _manualSearchWindow.Closed += (_, _) => _manualSearchWindow = null;
             _manualSearchWindow.Show();
         }
@@ -491,25 +499,51 @@ public partial class App : System.Windows.Application
     {
         if (_welcomeWindow is not null) { _welcomeWindow.Activate(); return; }
         var content = new System.Windows.Controls.StackPanel { Margin = new Thickness(24) };
-        content.Children.Add(new System.Windows.Controls.TextBlock
+        var title = new System.Windows.Controls.TextBlock
+        {
+            Text = "试一次查词", Style = (Style)FindResource("PageTitle")
+        };
+        System.Windows.Automation.AutomationProperties.SetHeadingLevel(title, System.Windows.Automation.AutomationHeadingLevel.Level1);
+        content.Children.Add(title);
+        var example = new System.Windows.Controls.TextBlock
         {
             Text = "The villagers foiled an attempt to abduct the young prince.",
-            TextWrapping = TextWrapping.Wrap, FontSize = 20
-        });
-        var tryButton = new System.Windows.Controls.Button { Content = "查 abduct", Margin = new Thickness(0, 16, 0, 8) };
-        tryButton.Click += (_, _) => SubmitLookup(new LookupRequest("abduct", LookupTrigger.Example));
-        content.Children.Add(tryButton);
-        content.Children.Add(new System.Windows.Controls.TextBlock
+            TextWrapping = TextWrapping.Wrap, FontSize = 17
+        };
+        content.Children.Add(new System.Windows.Controls.Border
         {
-            Text = "在其他应用里选中英文，按 Alt+D 查词。", TextWrapping = TextWrapping.Wrap
+            Style = (Style)FindResource("ContentCard"),
+            Child = example
         });
-        var done = new System.Windows.Controls.Button { Content = "完成", Margin = new Thickness(0, 12, 0, 0) };
+        var instructions = new System.Windows.Controls.TextBlock
+        {
+            Text = $"在其他应用里选中文字后按 {_preferences.LookupHotKey.Display} 查词。",
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 12, 0, 0)
+        };
+        content.Children.Add(instructions);
+        var actions = new System.Windows.Controls.DockPanel { Margin = new Thickness(0, 16, 0, 0) };
+        var done = new System.Windows.Controls.Button { Content = "完成", Margin = new Thickness(16, 0, 0, 0) };
+        System.Windows.Controls.DockPanel.SetDock(done, System.Windows.Controls.Dock.Right);
         done.Click += (_, _) => _welcomeWindow?.Close();
-        content.Children.Add(done);
+        actions.Children.Add(done);
+        var tryButton = new System.Windows.Controls.Button
+        {
+            Content = "查 abduct", Tag = "primary", HorizontalAlignment = System.Windows.HorizontalAlignment.Left
+        };
+        tryButton.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, "AccentBrush");
+        tryButton.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, "OnAccentBrush");
+        tryButton.Click += (_, _) => SubmitLookup(new LookupRequest("abduct", LookupTrigger.Example));
+        actions.Children.Add(tryButton);
+        content.Children.Add(actions);
         _welcomeWindow = new Window
         {
             Style = (Style)FindResource("PageWindow"), Title = "开始使用 Englishwords", Width = 460, SizeToContent = SizeToContent.Height,
             WindowStartupLocation = WindowStartupLocation.CenterScreen, Content = content
+        };
+        _welcomeWindow.SourceInitialized += (sender, _) =>
+        {
+            if (sender is Window window) Appearance?.ApplyTitleBar(window);
         };
         _welcomeWindow.Closed += (_, _) =>
         {
@@ -543,7 +577,7 @@ public partial class App : System.Windows.Application
 
     private void OpenSettingsWindow()
     {
-        if (_starDictionaries is null || _secretStore is null || _translator is null) return;
+        if (_starDictionaries is null || _secretStore is null || _translator is null || _pronunciation is null) return;
         if (_settingsWindow is null || !_settingsWindow.IsLoaded)
         {
             _settingsWindow = new SettingsWindow(
@@ -552,6 +586,7 @@ public partial class App : System.Windows.Application
                 _starDictionaries,
                 _secretStore,
                 _translator,
+                _pronunciation,
                 () =>
                 {
                     var conflicts = _hotKeys?.ApplyPreferences(_preferences) ?? new List<string>();
@@ -593,7 +628,7 @@ public partial class App : System.Windows.Application
         _trayIcon?.ContextMenuStrip?.Dispose();
         using var trayImage = _trayIcon?.Icon;
         _trayIcon?.Dispose();
-        _speech?.Dispose();
+        _pronunciation?.Dispose();
         _notebookStore?.Dispose();
         _dictionaryStore?.Dispose();
         _singleInstanceMutex?.Dispose();

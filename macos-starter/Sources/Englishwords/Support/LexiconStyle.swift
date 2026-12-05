@@ -5,18 +5,18 @@ import SwiftUI
 private typealias LexiconState<Value> = State<Value>
 
 enum Lexicon {
-    static let page = adaptive(0xF1F3F9, 0x12141A)
-    static let sidebar = adaptive(0xEEEFF8, 0x181B24)
-    static let surface = adaptive(0xFFFFFF, 0x1C1F2A)
-    static let subtle = adaptive(0xF3F5FA, 0x282D3A)
-    static let ink = adaptive(0x192334, 0xECF0F8)
-    static let secondary = adaptive(0x505E72, 0xBBC4D4)
-    static let hairline = adaptive(0xDEE4EE, 0x363E4E)
-    static let edge = adaptive(0xC6CFDE, 0x495265)
-    static let accent = adaptive(0x1763D7, 0x376DCB)
-    static let link = adaptive(0x1958B4, 0xA8C8FF)
-    static let selected = adaptive(0xE5EFFF, 0x243B5C)
-    static let focus = adaptive(0x1763D7, 0x94BBFF)
+    static let page = adaptive(0xF1F3F9, 0x12161F)
+    static let sidebar = adaptive(0xE8EDF6, 0x182130)
+    static let surface = adaptive(0xFFFFFF, 0x1D2532)
+    static let subtle = adaptive(0xF0F3F8, 0x263140)
+    static let ink = adaptive(0x182338, 0xEDF2FA)
+    static let secondary = adaptive(0x3D4B63, 0xCCD6E6)
+    static let hairline = adaptive(0xDFE5EF, 0x313D4E)
+    static let edge = adaptive(0xBCC7D7, 0x4A596D)
+    static let accent = adaptive(0x1763D7, 0x295FBA)
+    static let link = adaptive(0x1555B4, 0x88B3FF)
+    static let selected = adaptive(0xE5EFFF, 0x223B60)
+    static let focus = adaptive(0x3B82F6, 0x77ABFF)
     static let shadow = adaptive(0x263E66, 0x000000)
 
     private static func adaptive(_ light: Int, _ dark: Int) -> Color {

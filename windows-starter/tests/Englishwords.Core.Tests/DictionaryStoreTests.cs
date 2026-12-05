@@ -22,6 +22,37 @@ public sealed class DictionaryStoreTests
         throw new FileNotFoundException("未能定位 macos-starter/Sources/Englishwords/Resources/*.sqlite");
     }
 
+    [Theory]
+    [InlineData("apple", "apple", true)]
+    [InlineData("  APPL  ", "apple", false)]
+    [InlineData("aplpe", "apple", false)]
+    [InlineData("aple", "apple", false)]
+    [InlineData("appple", "apple", false)]
+    [InlineData("apqle", "apple", false)]
+    [InlineData("abandoning", "abandon", true)]
+    public async Task SearchEnglish_UsesProductionDictionary(string input, string expected, bool first)
+    {
+        var (dictionary, parts) = LocateRepoResources();
+        using var store = new DictionaryStore(dictionary, parts);
+        var suggestions = await store.SearchEnglishAsync(input);
+
+        Assert.InRange(suggestions.Count, 1, 8);
+        Assert.Equal(suggestions.Count, suggestions.Select(match => match.Word).Distinct().Count());
+        Assert.Contains(suggestions, match => match.Word == expected && !string.IsNullOrWhiteSpace(match.Summary));
+        if (first) Assert.Equal(expected, suggestions[0].Word);
+    }
+
+    [Fact]
+    public async Task SearchEnglish_LeavesPhrasesAndShortInputsWithoutTypoCorrections()
+    {
+        var (dictionary, parts) = LocateRepoResources();
+        using var store = new DictionaryStore(dictionary, parts);
+        Assert.Empty(await store.SearchEnglishAsync("walk through"));
+        var shortMatches = await store.SearchEnglishAsync("ap");
+        Assert.NotEmpty(shortMatches);
+        Assert.All(shortMatches, match => Assert.StartsWith("ap", match.Word));
+    }
+
     [Fact]
     public void Lookup_InflectedAndUnbelievable_ReturnsEntryMorphologyAndDistinguishesMiss()
     {

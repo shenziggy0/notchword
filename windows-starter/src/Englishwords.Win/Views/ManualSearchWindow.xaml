@@ -1,19 +1,41 @@
 <Window x:Class="Englishwords.Win.Views.ManualSearchWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:ClassModifier="internal" Style="{StaticResource PageWindow}" Title="搜索单词" Width="400" KeyDown="OnKeyDown"
-        SizeToContent="Height" WindowStartupLocation="CenterScreen"
+        x:ClassModifier="internal" Style="{StaticResource PageWindow}" Title="搜索单词" Width="456"
+        PreviewKeyDown="OnKeyDown" SizeToContent="Height" WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize" ShowInTaskbar="False">
-    <StackPanel Margin="20,16,20,20">
-        <Label Target="{Binding ElementName=WordInput}" Foreground="{DynamicResource SecondaryBrush}" FontWeight="SemiBold"
-               Content="输入英文单词，按回车查询" Padding="2,0,0,9"/>
+    <StackPanel Margin="18,14,18,18">
         <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <TextBox x:Name="WordInput" AutomationProperties.Name="输入英文单词"
-                     Background="{DynamicResource SurfaceBrush}" FontSize="17" VerticalContentAlignment="Center"/>
-            <Button x:Name="SearchButton" Grid.Column="1" Content="查询" Tag="primary" MinWidth="72" Margin="8,0,0,0"
+            <TextBox x:Name="WordInput" AutomationProperties.Name="英文单词"
+                     AutomationProperties.HelpText="按回车查询原文，或按方向键选择候选词"
+                     Background="{DynamicResource SurfaceBrush}" FontSize="17" MinHeight="44" VerticalContentAlignment="Center"/>
+            <Button x:Name="SearchButton" Grid.Column="1" Content="查询" Tag="primary" MinWidth="68" Margin="8,0,0,0"
                     Background="{DynamicResource AccentBrush}" Foreground="{DynamicResource OnAccentBrush}"
                     IsEnabled="False" Click="SearchButton_Click"/>
         </Grid>
+        <TextBlock x:Name="SearchStatus" Visibility="Collapsed" Margin="3,10,3,0" FontSize="13" TextWrapping="Wrap"
+                   Foreground="{DynamicResource SecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+        <Border x:Name="CandidateSurface" Visibility="Collapsed" Margin="0,8,0,0" Padding="4"
+                Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource RuleBrush}" BorderThickness="1" CornerRadius="12">
+            <ListBox x:Name="CandidateList" AutomationProperties.Name="搜索候选" BorderThickness="0" Background="Transparent"
+                     MaxHeight="310" HorizontalContentAlignment="Stretch" Focusable="False"
+                     IsTabStop="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="Candidate_Click">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="Focusable" Value="False"/>
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock FontSize="17" TextTrimming="CharacterEllipsis"><Run Text="{Binding Prefix}" FontWeight="Bold"/><Run Text="{Binding Suffix}"/></TextBlock>
+                            <TextBlock FontSize="13" Text="{Binding Summary}" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
     </StackPanel>
 </Window>

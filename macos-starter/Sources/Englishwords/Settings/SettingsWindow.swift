@@ -2,7 +2,6 @@ import AppKit
 import SwiftUI
 import Translation
 import UniformTypeIdentifiers
-import AVFoundation
 import ServiceManagement
 
 // MARK: - 窗口
@@ -310,7 +309,7 @@ final class SettingsModel: ObservableObject {
 
 fileprivate enum SettingsPane: String, CaseIterable, Identifiable {
     case general = "通用", lookup = "取词", dictionaries = "词典", translation = "翻译"
-    case subtitles = "字幕", speech = "朗读", rules = "应用规则", about = "关于"
+    case subtitles = "字幕", speech = "真人发音", rules = "应用规则", about = "关于"
 
     var id: Self { self }
     var symbol: String {
@@ -382,7 +381,7 @@ struct SettingsView: View {
                     formContent
                         .id(model.selectedTab)
                         .transition(.opacity)
-                        .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: model.selectedTab)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: model.selectedTab)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
@@ -432,9 +431,9 @@ struct SettingsView: View {
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 8)
+            .padding(.vertical, 12)
         }
-        .font(.system(size: 14))
+        .font(.system(size: 15))
         .labeledContentStyle(SettingsRowLabelStyle())
     }
 
@@ -465,9 +464,7 @@ struct SettingsView: View {
                 Image(systemName: pane.symbol)
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(selected ? Color.primary : Lexicon.link)
-                    .frame(width: 28, height: 28)
-                    .background(selected ? Color.primary.opacity(0.09) : Lexicon.selected,
-                                in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .frame(width: 24, height: 28)
                     .accessibilityHidden(true)
                 Text(pane.rawValue)
                     .font(.system(size: 14, weight: selected ? .semibold : .medium))
@@ -570,40 +567,25 @@ struct SettingsView: View {
         }
     }
 
-    /// 英文声音列表只取一次，不与视图刷新挂钩。
-    private static let englishVoices: [AVSpeechSynthesisVoice] = AVSpeechSynthesisVoice.speechVoices()
-        .filter { $0.language.hasPrefix("en") }
-        .sorted { $0.name < $1.name }
-
     private var speechSection: some View {
-        let voices = Self.englishVoices
-        let selected = preferences.speechVoice
         let previewWord = "apple"
         let playingPreview = speaker.playingWord == previewWord
-        // 之前选的声音已不可用时仍保留在下拉里，避免值被静默改成默认
-        let missing = !selected.isEmpty && !voices.contains { $0.identifier == selected }
-        return Section("声音与语速") {
-            Picker("英语声音", selection: binding(\.speechVoice)) {
-                Text("自动（真人优先）").tag("")
-                if missing { Text("不可用：\(selected)").tag(selected) }
-                ForEach(voices, id: \.identifier) { voice in
-                    Text(Self.voiceLabel(voice, among: voices)).tag(voice.identifier)
+        return Section {
+            LabeledContent("美式英语录音") {
+                Button {
+                    speaker.speak(previewWord)
+                } label: {
+                    Label(playingPreview ? "停止试听" : "试听 apple",
+                          systemImage: playingPreview ? "stop.fill" : "speaker.wave.2")
                 }
+                .controlSize(.large)
             }
-            Slider(value: binding(\.speechRate), in: 0.15...0.65) { Text("合成语速") }
-            Button {
-                speaker.speak(previewWord, voiceID: preferences.speechVoice, rate: preferences.speechRate)
-            } label: { Label(playingPreview ? "停止试听" : "播放示例", systemImage: playingPreview ? "stop.fill" : "speaker.wave.2") }
-            if speaker.failedWord == previewWord {
-                Text(Speaker.failureMessage).foregroundStyle(Lexicon.secondary)
+            if let failure = speaker.failure(for: previewWord) {
+                Text(failure).foregroundStyle(Lexicon.secondary)
             }
+        } footer: {
+            Text("单词发音可离线播放。查到未收录录音的单词时，查词面板会提示。")
         }
-    }
-
-    /// 同名声音加上语言标签区分，比如两个 "Samantha"。
-    private static func voiceLabel(_ voice: AVSpeechSynthesisVoice, among voices: [AVSpeechSynthesisVoice]) -> String {
-        let duplicated = voices.contains { $0.identifier != voice.identifier && $0.name == voice.name }
-        return duplicated ? "\(voice.name)（\(voice.language)）" : voice.name
     }
 
     private var appRulesSection: some View {

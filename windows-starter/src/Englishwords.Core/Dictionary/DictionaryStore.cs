@@ -75,6 +75,111 @@ public sealed class DictionaryStore : IDisposable
             return Lookup(word);
         }, cancellationToken);
 
+    /// <summary>从内置词库为单个英文词提供最多八条候选。</summary>
+    public Task<IReadOnlyList<EnglishWordMatch>> SearchEnglishAsync(string input, CancellationToken cancellationToken = default)
+        => Task.Run<IReadOnlyList<EnglishWordMatch>>(() =>
+        {
+            lock (_sync)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                try
+                {
+                    return SearchEnglish(NormalizeKey(input.Trim()), cancellationToken);
+                }
+                catch (SqliteException ex)
+                {
+                    throw new DictionaryException(DictionaryErrorKind.Query, ex.Message);
+                }
+            }
+        }, cancellationToken);
+
+    private IReadOnlyList<EnglishWordMatch> SearchEnglish(string word, CancellationToken cancellationToken)
+    {
+        if (word.Length is < 1 or > 32 || word.Any(letter => letter is < 'a' or > 'z')) return [];
+        if (_openError is not null) throw _openError;
+        if (_db is null) throw new DictionaryException(DictionaryErrorKind.Unavailable, "词库未打开");
+
+        // BINARY 排序下，将最后一个 ASCII 字母加一就是前缀区间的上界。
+        using var prefix = _db.CreateCommand();
+        prefix.CommandText = """
+            WITH ranks AS (
+                SELECT word, CASE WHEN word = $word THEN 0 ELSE 2 END AS tier
+                FROM words WHERE word >= $word AND word < $upper
+                UNION ALL
+                SELECT lemma, 1 FROM forms WHERE form = $word
+            ), matches AS (
+                SELECT word, MIN(tier) AS tier FROM ranks GROUP BY word
+            )
+            SELECT w.word, w.translation FROM matches m JOIN words w ON w.word = m.word
+            ORDER BY m.tier, CASE WHEN w.frq > 0 THEN w.frq ELSE 2147483647 END, w.word LIMIT 8
+            """;
+        prefix.Parameters.AddWithValue("$word", word);
+        prefix.Parameters.AddWithValue("$upper", word[..^1] + (char)(word[^1] + 1));
+        var matches = new List<EnglishWordMatch>();
+        using (var reader = prefix.ExecuteReader())
+        {
+            while (reader.Read()) matches.Add(ReadMatch(reader));
+        }
+        if (matches.Count == 8 || word.Length < 3) return matches;
+
+        var excluded = matches.Select(match => match.Word).Append(word).ToHashSet(StringComparer.Ordinal);
+        var corrections = new List<(string Word, int Frequency)>();
+        foreach (var batch in SingleEdits(word).Where(variant => !excluded.Contains(variant)).Chunk(200))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            using var command = _db.CreateCommand();
+            var parameters = batch.Select((_, index) => "$p" + index).ToArray();
+            command.CommandText = $"SELECT word, frq FROM words WHERE word IN ({string.Join(",", parameters)})";
+            for (var index = 0; index < batch.Length; index++)
+                command.Parameters.AddWithValue(parameters[index], batch[index]);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var frequency = reader.IsDBNull(1) ? 0 : reader.GetInt32(1);
+                corrections.Add((reader.GetString(0), frequency > 0 ? frequency : int.MaxValue));
+            }
+        }
+
+        using var detail = _db.CreateCommand();
+        detail.CommandText = "SELECT word, translation FROM words WHERE word = $word";
+        var key = detail.Parameters.Add("$word", SqliteType.Text);
+        foreach (var correction in corrections.OrderBy(match => match.Frequency)
+                     .ThenBy(match => match.Word, StringComparer.Ordinal).Take(8 - matches.Count))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            key.Value = correction.Word;
+            using var reader = detail.ExecuteReader();
+            if (reader.Read()) matches.Add(ReadMatch(reader));
+        }
+        return matches;
+    }
+
+    private static EnglishWordMatch ReadMatch(SqliteDataReader reader)
+        => new(reader.GetString(0), reader.GetString(1)
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .FirstOrDefault() ?? string.Empty);
+
+    private static HashSet<string> SingleEdits(string word)
+    {
+        var variants = new HashSet<string>(StringComparer.Ordinal);
+        for (var index = 0; index <= word.Length; index++)
+        {
+            var before = word[..index];
+            var after = word[index..];
+            for (var letter = 'a'; letter <= 'z'; letter++)
+            {
+                variants.Add(before + letter + after);
+                if (after.Length > 0 && letter != after[0])
+                    variants.Add(before + letter + after[1..]);
+            }
+
+            if (after.Length > 0) variants.Add(before + after[1..]);
+            if (after.Length > 1 && after[0] != after[1])
+                variants.Add(before + after[1] + after[0] + after[2..]);
+        }
+        return variants;
+    }
+
     /// <summary>
     /// 词素补充查询。缺失或故障时返回 <c>null</c>，不阻断主释义展示。
     /// </summary>

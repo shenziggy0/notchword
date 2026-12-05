@@ -1,3 +1,4 @@
+import AppKit
 import AVFoundation
 import Foundation
 import SQLite3
@@ -225,6 +226,22 @@ private struct SQLiteTestError: Error, CustomStringConvertible {
 @Suite("词库大小写与屈折回归")
 struct DictionaryLookupTests {
 
+    @Test("英文候选按精确、词形、前缀和拼写容错排序")
+    func bundledEnglishSuggestions() async throws {
+        let store = DictionaryStore(dictionaryURL: repositoryResources.appendingPathComponent("dictionary.sqlite"),
+                                    wordpartsURL: nil)
+        #expect(try await store.suggestEnglish("APPLE").first?.word == "apple")
+        #expect(try await store.suggestEnglish("abandoning").first?.word == "abandon")
+        for input in ["appl", "aplpe", "aple", "appple", "applr"] {
+            let matches = try await store.suggestEnglish(input)
+            #expect(matches.contains { $0.word == "apple" && !$0.summary.isEmpty }, Comment(rawValue: input))
+            #expect(matches.count <= 8)
+            #expect(Set(matches.map(\.word)).count == matches.count)
+        }
+        #expect(try await store.suggestEnglish("xp").allSatisfy { $0.word.hasPrefix("xp") })
+        #expect(try await store.suggestEnglish("apple pie").isEmpty)
+    }
+
     @Test("随包词库按完整释义和义项顺序反查")
     func bundledChineseSearch() async throws {
         let dictionaryURL = repositoryResources.appendingPathComponent("dictionary.sqlite")
@@ -298,17 +315,93 @@ struct DictionaryLookupTests {
     }
 }
 
-@Test("真人录音可由系统播放器打开，多音词使用语音回退")
+@Test("真人录音可由系统播放器打开，多音词提示需区分读音")
 @MainActor
 func bundledPronunciationDecodes() throws {
     let manifest = repositoryResources.appendingPathComponent("Pronunciations/manifest.json")
     let catalog = try AppResources.PronunciationCatalog(manifestURL: manifest)
-    for word in ["apple", "abandon", "photograph", "photography"] {
+    for word in ["apple", "abandon", "photograph", "photography", "the"] {
         let url = try #require(catalog.url(for: word))
         let recording = try AVAudioPlayer(contentsOf: url)
         #expect(recording.duration > 0.2)
     }
     #expect(catalog.url(for: "record") == nil)
+    #expect(catalog.unavailableReason(for: "record") == .ambiguous)
+    #expect(catalog.unavailableReason(for: "zzzzword") == .missing)
+    let speaker = Speaker(catalog: catalog)
+    speaker.speak("record")
+    #expect(speaker.playingWord == nil)
+    #expect(speaker.failure(for: "record") == "需区分读音")
+    speaker.speak("zzzzword")
+    #expect(speaker.failure(for: "zzzzword") == "暂无真人发音")
+    // CI 环境未必有输出设备，在有设备的实机上显式执行播放分支。
+    if ProcessInfo.processInfo.environment["EW_TEST_AUDIO_OUTPUT"] == "1" {
+        speaker.speak("apple")
+        #expect(speaker.playingWord == "apple")
+        speaker.speak("the")
+        #expect(speaker.playingWord == "the")
+        speaker.speak("the")
+        #expect(speaker.playingWord == nil)
+    }
+
+    let brokenDirectory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: brokenDirectory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: brokenDirectory) }
+    let brokenManifest = brokenDirectory.appendingPathComponent("manifest.json")
+    try FileManager.default.copyItem(at: manifest, to: brokenManifest)
+    try Data("invalid recording".utf8).write(to: brokenDirectory.appendingPathComponent("apple.m4a"))
+    let brokenSpeaker = Speaker(catalog: try AppResources.PronunciationCatalog(manifestURL: brokenManifest))
+    brokenSpeaker.speak("apple")
+    #expect(brokenSpeaker.failure(for: "apple") == "录音播放失败")
+    #expect(brokenSpeaker.playingWord == nil)
+}
+
+@Test("手动搜索保留原文，方向键确认候选")
+@MainActor
+func manualSearchKeyboardSubmission() async throws {
+    _ = NSApplication.shared
+    let store = DictionaryStore(dictionaryURL: repositoryResources.appendingPathComponent("dictionary.sqlite"),
+                                wordpartsURL: nil)
+    var submitted: [String] = []
+    let controller = ManualSearchWindow(builtinSearchEnabled: { true },
+                                        suggestEnglish: { try await store.suggestEnglish($0) },
+                                        searchChinese: { try await store.searchChineseAsync($0) },
+                                        submit: { word, _ in submitted.append(word) })
+    let content = try #require(controller.window?.contentView)
+    let input = try #require(controller.window?.initialFirstResponder as? NSTextField)
+    let scroll = try #require(content.subviews.compactMap { $0 as? NSScrollView }.first)
+    let table = try #require(scroll.documentView as? NSTableView)
+    let editor = NSTextView()
+
+    func type(_ text: String) {
+        editor.string = text
+        input.stringValue = text
+        controller.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification, object: input))
+    }
+
+    func waitForSuggestions() async throws {
+        for _ in 0..<100 where table.numberOfRows == 0 {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        try #require(table.numberOfRows > 0)
+    }
+
+    type("appl")
+    type("aplpe")
+    try await waitForSuggestions()
+    #expect(table.selectedRow == -1)
+    #expect(controller.control(input, textView: editor, doCommandBy: #selector(NSResponder.insertNewline(_:))))
+    #expect(submitted == ["aplpe"])
+
+    type("aplpe")
+    try await waitForSuggestions()
+    #expect(controller.control(input, textView: editor, doCommandBy: #selector(NSResponder.moveDown(_:))))
+    #expect(controller.control(input, textView: editor, doCommandBy: #selector(NSResponder.insertNewline(_:))))
+    #expect(submitted == ["aplpe", "apple"])
+
+    type("appl")
+    #expect(controller.control(input, textView: editor, doCommandBy: #selector(NSResponder.cancelOperation(_:))))
+    #expect(submitted.count == 2)
 }
 
 @Suite("文本分类边界")

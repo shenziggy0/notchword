@@ -21,6 +21,8 @@ public partial class SettingsWindow : Window
     private readonly StarDictLibrary _starDictionaries;
     private readonly DpapiSecretStore _secretStore;
     private readonly TranslationCoordinator _translator;
+    private readonly PronunciationPlayer _pronunciation;
+    private const string PreviewWord = "apple";
     private readonly Func<IReadOnlyList<string>> _onPreferencesChanged;
     private bool _isInitializing = true;
     private bool _isRefreshingList;
@@ -32,6 +34,7 @@ public partial class SettingsWindow : Window
         StarDictLibrary starDictionaries,
         DpapiSecretStore secretStore,
         TranslationCoordinator translator,
+        PronunciationPlayer pronunciation,
         Func<IReadOnlyList<string>> onPreferencesChanged)
     {
         _preferences = preferences;
@@ -39,6 +42,7 @@ public partial class SettingsWindow : Window
         _starDictionaries = starDictionaries;
         _secretStore = secretStore;
         _translator = translator;
+        _pronunciation = pronunciation;
         _onPreferencesChanged = onPreferencesChanged;
 
         InitializeComponent();
@@ -46,8 +50,20 @@ public partial class SettingsWindow : Window
         AddHandler(System.Windows.Controls.Primitives.ToggleButton.CheckedEvent, new RoutedEventHandler(DesktopAppearance.SwitchChanged));
         AddHandler(System.Windows.Controls.Primitives.ToggleButton.UncheckedEvent, new RoutedEventHandler(DesktopAppearance.SwitchChanged));
         SourceInitialized += (_, _) => (System.Windows.Application.Current as App)?.Appearance?.ApplyTitleBar(this);
+        _pronunciation.Changed += UpdatePreview;
+        Closed += (_, _) => _pronunciation.Changed -= UpdatePreview;
+        UpdatePreview();
         LoadInitialState();
         _isInitializing = false;
+    }
+
+    private void PronunciationPreview_Click(object sender, RoutedEventArgs e) => _pronunciation.Play(PreviewWord);
+
+    private void UpdatePreview()
+    {
+        PronunciationPreview.Content = _pronunciation.PlayingWord == PreviewWord ? "停止试听" : "试听 apple";
+        PronunciationStatus.Text = _pronunciation.FailedWord == PreviewWord ? _pronunciation.FailureMessage : string.Empty;
+        PronunciationStatus.Visibility = string.IsNullOrEmpty(PronunciationStatus.Text) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void LoadInitialState()

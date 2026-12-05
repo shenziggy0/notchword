@@ -34,9 +34,15 @@ enum AppResources {
     }
 
     struct PronunciationCatalog {
+        enum UnavailableReason {
+            case ambiguous
+            case missing
+        }
+
         private struct Manifest: Decodable {
             struct Recording: Decodable { let file: String }
             let recordings: [String: Recording]
+            let ambiguousWords: Set<String>?
         }
 
         private let directory: URL
@@ -47,8 +53,16 @@ enum AppResources {
             manifest = try JSONDecoder().decode(Manifest.self, from: Data(contentsOf: manifestURL))
         }
 
+        func unavailableReason(for word: String) -> UnavailableReason? {
+            let key = word.lowercased()
+            if manifest.ambiguousWords?.contains(key) == true { return .ambiguous }
+            if manifest.recordings[key] == nil { return .missing }
+            return nil
+        }
+
         func url(for word: String) -> URL? {
-            guard let recording = manifest.recordings[word.lowercased()],
+            guard unavailableReason(for: word) == nil,
+                  let recording = manifest.recordings[word.lowercased()],
                   recording.file == "\(word.lowercased()).m4a",
                   recording.file == URL(fileURLWithPath: recording.file).lastPathComponent else { return nil }
             let url = directory.appendingPathComponent(recording.file)
@@ -56,7 +70,7 @@ enum AppResources {
         }
     }
 
-    private static let pronunciationCatalog: PronunciationCatalog? = {
+    static let pronunciationCatalog: PronunciationCatalog? = {
         guard let url = locate("Pronunciations/manifest.json") else { return nil }
         do {
             return try PronunciationCatalog(manifestURL: url)
@@ -65,10 +79,6 @@ enum AppResources {
             return nil
         }
     }()
-
-    static func pronunciationURL(for word: String) -> URL? {
-        pronunciationCatalog?.url(for: word)
-    }
 
     private static func locate(_ name: String, override: String? = nil) -> URL? {
         if let override, let raw = ProcessInfo.processInfo.environment[override], !raw.isEmpty {

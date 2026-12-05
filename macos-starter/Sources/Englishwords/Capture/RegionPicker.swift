@@ -267,8 +267,9 @@ private final class RegionOverlay: NSView {
         NSColor.black.withAlphaComponent(0.75).setStroke()
         border.lineWidth = 3
         border.stroke()
-        NSColor.white.setStroke()
-        border.lineWidth = contrast ? 2 : 1
+        let accent = NSColor(srgbRed: 0.47, green: 0.67, blue: 1, alpha: 1)
+        (contrast ? NSColor.white : accent).setStroke()
+        border.lineWidth = 2
         border.stroke()
         let radius: CGFloat = contrast ? 4 : 3
         for x in [selection.minX, selection.maxX] {
@@ -299,7 +300,7 @@ private final class RegionOverlay: NSView {
         let pill = NSBezierPath(roundedRect: CGRect(origin: origin, size: size),
                                 xRadius: size.height / 2, yRadius: size.height / 2)
         let opaque = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
-        NSColor(calibratedWhite: 0.10, alpha: opaque ? 1 : 0.92).setFill()
+        NSColor(srgbRed: 0.11, green: 0.15, blue: 0.20, alpha: opaque ? 1 : 0.95).setFill()
         pill.fill()
         NSColor.white.withAlphaComponent(0.44).setStroke()
         pill.stroke()

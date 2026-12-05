@@ -1,5 +1,6 @@
 import Foundation
 import SQLite3
+import os
 
 /// 词素元数据（`parts` 表一行）。
 struct Morpheme {
@@ -94,6 +95,36 @@ final class DictionaryStore: @unchecked Sendable {
         return matches
     }
 
+    struct EnglishSuggestion: Sendable {
+        let word: String
+        let summary: String
+    }
+
+    /// 只给单个英文词提供拼写建议，其他输入保留原有查词入口。
+    static func englishSuggestionKey(_ text: String) -> String? {
+        let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard (1...32).contains(input.utf8.count),
+              input.utf8.allSatisfy({ (65...90).contains($0) || (97...122).contains($0) }) else { return nil }
+        return input.lowercased()
+    }
+
+    func suggestEnglish(_ input: String) async throws -> [EnglishSuggestion] {
+        guard let word = Self.englishSuggestionKey(input) else { return [] }
+        try Task.checkCancellation()
+        let cancelled = OSAllocatedUnfairLock(initialState: false)
+        let suggestions = try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                queue.async {
+                    continuation.resume(with: Result { try self.englishSuggestions(for: word, cancelled: cancelled) })
+                }
+            }
+        } onCancel: {
+            cancelled.withLock { $0 = true }
+        }
+        try Task.checkCancellation()
+        return suggestions
+    }
+
     func morphologyAsync(_ word: String) async -> Morphology? {
         await withCheckedContinuation { continuation in
             queue.async { continuation.resume(returning: self.morphologySync(word.lowercased())) }
@@ -167,6 +198,92 @@ final class DictionaryStore: @unchecked Sendable {
                 throw DictionaryError.query(String(cString: sqlite3_errmsg(db)))
             }
         }
+    }
+
+    private func englishSuggestions(for word: String, cancelled: OSAllocatedUnfairLock<Bool>)
+        throws -> [EnglishSuggestion] {
+        if cancelled.withLock({ $0 }) { throw CancellationError() }
+        if let openError { throw openError }
+        guard let db else { throw DictionaryError.unavailable("词库未打开") }
+        let limit = 8
+        let bytes = Array(word.utf8)
+        // 最后一个 ASCII 字节加一，得到所有以该输入开头的词头的查询上界。
+        let upperBound = String(decoding: bytes.dropLast() + [bytes[bytes.count - 1] + 1], as: UTF8.self)
+        let ranking = "CASE WHEN frq > 0 THEN frq ELSE 2147483647 END"
+        let prefixes = try readSuggestionWords(db, """
+            SELECT word, \(ranking) FROM words
+            WHERE word >= ?1 AND word < ?2 OR word = (SELECT lemma FROM forms WHERE form = ?1)
+            ORDER BY CASE WHEN word = ?1 THEN 0
+                          WHEN word = (SELECT lemma FROM forms WHERE form = ?1) THEN 1
+                          ELSE 2 END, \(ranking), word
+            LIMIT 8
+            """, arguments: [word, upperBound])
+        var words = prefixes.map(\.word)
+        if word.count >= 3, words.count < limit {
+            let variants = Self.singleEditVariants(of: word).subtracting(words).sorted()
+            var matches: [(word: String, rank: Int)] = []
+            for start in stride(from: 0, to: variants.count, by: 200) {
+                if cancelled.withLock({ $0 }) { throw CancellationError() }
+                let batch = Array(variants[start..<min(start + 200, variants.count)])
+                let bindings = Array(repeating: "?", count: batch.count).joined(separator: ",")
+                matches += try readSuggestionWords(db, """
+                    SELECT word, \(ranking) FROM words WHERE word IN (\(bindings))
+                    ORDER BY 2, word LIMIT 8
+                    """, arguments: batch)
+            }
+            let closest = matches.sorted { ($0.rank, $0.word) < ($1.rank, $1.word) }
+            words += closest.prefix(limit - words.count).map(\.word)
+        }
+        return try words.compactMap { headword in
+            try queryWord(db, headword).map { entry in
+                EnglishSuggestion(word: headword, summary: entry.translation.split(separator: "\n").first.map(String.init) ?? "")
+            }
+        }
+    }
+
+    private func readSuggestionWords(_ db: OpaquePointer, _ sql: String, arguments: [String]) throws
+        -> [(word: String, rank: Int)] {
+        let stmt = try SQLite.prepare(db, sql)
+        defer { sqlite3_finalize(stmt) }
+        for (index, argument) in arguments.enumerated() {
+            sqlite3_bind_text(stmt, Int32(index + 1), argument, -1, SQLITE_TRANSIENT)
+        }
+        var rows: [(word: String, rank: Int)] = []
+        while true {
+            switch sqlite3_step(stmt) {
+            case SQLITE_ROW:
+                rows.append((String(cString: sqlite3_column_text(stmt, 0)), Int(sqlite3_column_int64(stmt, 1))))
+            case SQLITE_DONE:
+                return rows
+            default:
+                throw DictionaryError.query(String(cString: sqlite3_errmsg(db)))
+            }
+        }
+    }
+
+    private static func singleEditVariants(of word: String) -> Set<String> {
+        let letters = Array(word.utf8)
+        let alphabet = UInt8(97)...UInt8(122)
+        var variants: Set<String> = []
+        for index in 0...letters.count {
+            let tail = letters[index...]
+            let prefix = letters[..<index]
+            for letter in alphabet {
+                variants.insert(String(decoding: prefix + [letter] + tail, as: UTF8.self))
+            }
+            guard index < letters.count else { continue }
+            let rest = letters[(index + 1)...]
+            variants.insert(String(decoding: prefix + rest, as: UTF8.self))
+            for letter in alphabet where letter != letters[index] {
+                variants.insert(String(decoding: prefix + [letter] + rest, as: UTF8.self))
+            }
+            if index + 1 < letters.count, letters[index] != letters[index + 1] {
+                var swapped = letters
+                swapped.swapAt(index, index + 1)
+                variants.insert(String(decoding: swapped, as: UTF8.self))
+            }
+        }
+        return variants
     }
 
     private func findEntry(_ word: String) throws -> Entry? {

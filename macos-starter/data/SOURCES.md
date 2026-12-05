@@ -126,11 +126,18 @@ python3 scripts/sample_wordparts.py \
 
 ## 6. 美式英语单词发音
 
-从内置词库的高频词和 RFC 0014 的验收词中挑选 Dvortygirl 的美式单词录音。以 Commons 单文件页核对署名及 CC BY-SA 3.0 许可，逐条来源记录在 `Sources/Englishwords/Resources/Pronunciations/manifest.json`。需要靠词性区分读音的词，例如 `record`，保留系统英语合成回退。[发音资源分类](https://commons.wikimedia.org/wiki/Category:U.S._English_pronunciation)
+RFC 0014 的首批素材来自 Dvortygirl 的美式单词录音。以 Commons 单文件页核对署名及 CC BY-SA 3.0 许可，逐条来源记录在 `Sources/Englishwords/Resources/Pronunciations/manifest.json`。[发音资源分类](https://commons.wikimedia.org/wiki/Category:U.S._English_pronunciation)
 
 批量输入为 Shtooka 的 `eng-wcp-us_flac.tar.xz`，SHA-256 为 `ded8442282f60855cb0b09a3a5e7693d13c288cbe0b3fe0c950eb9379e5753a1`。按文件标签核对词头、英语地区和录音作者。档案缺少的少数音频从清单所列 Commons 页面取得。[Shtooka 档案索引](https://www.yojik.eu/audiocollections/audiocollections.html#eng-wcp-us)
 
-用 macOS 原生工具转换为单声道 64 kbps AAC，保留原始发音长度。替换录音时同步更新清单并查验对应文件能够播放。
+RFC 0015 从 Commons 和 Lingua Libre 补充高频缺词。以 Commons 文件名、单文件页的描述和音频作者为依据核对词形与美式读音；在 Lingua Libre 的素材中选用已确认美式口音的说话者。新增资源逐条记录作者、许可、原始页面和转换方式。需依词义或词性区分发音的词记在 `ambiguousWords`，应用显示“需区分读音”。[Lingua Libre 的美式录音示例](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-onto.wav)
+
+随包录音使用单声道 64 kbps AAC。多声道原件先解码成 PCM，并以各声道均值混成单声道，再编码为 M4A。转换后复查声道数、可解码时长及有效信号。替换录音时同步更新清单，按 `frq > 0 ORDER BY frq, word LIMIT 1000` 选出前 1,000 个词头，只统计可正确点读的交集。
+
+本批新增 189 条。资源合计 1,101 条，覆盖前 1,000 个高频词中的 964 个。AAC 文件合计增加 2,149,631 字节。
+
+- 19 个词需区分读音。address、affect、close、house、impact、increase、lead、live、minute、mouth、present、produce、project、read、record、research、subject、use、wind。
+- 17 个词暂无录音。`n't`、story、technology、involve、fund、environmental、strategy、democratic、contain、conference、pattern、skin、consumer、scientist、customer、participant、eventually。
 
 ```bash
 afconvert -f m4af -d aac -c 1 -b 64000 -q 127 input.flac apple.m4a
