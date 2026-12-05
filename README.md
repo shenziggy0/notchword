@@ -24,11 +24,12 @@
 | 自动取词 | 鼠标悬停、拖选后查询；也可通过快捷键主动查词或翻译 |
 | 词典查询 | 内置词库、屈折变化还原、StarDict 导入和词典排序 |
 | 中文搜词（macOS） | 启用内置词库，在「搜索单词…」输入中文释义并回车，再选择英文词条 |
-| 真人发音（macOS） | 自动音色优先播放随包录音，其余单词使用本机英语声音 |
 | 词根词缀 | 拆解词素、展示词源，帮助理解单词构成 |
 | 翻译 | macOS 优先使用 Apple 本地翻译；可选配置联网翻译服务 |
 | 字幕与区域取词 | 字幕查询、上下句导航、双语显示；支持屏幕区域 OCR |
 | 笔记本 | 收藏、历史、近七天查询和常查词统计，数据保存在本机 |
+
+从 v0.7.0 起，macOS 和 Windows 均支持英文搜索建议。输入 `appl` 或 `aplpe` 可用方向键选择 `apple`，直接回车查询原文。词条发音使用随包美式真人录音，缺少录音时会在词条上显示提示。版本 0.6.2 的 Mac 发音仍沿用当时的自动音色规则。详见 [RFC 0015](docs/design/0015-双端界面重做与模糊搜词及真人发音.md)。
 
 ## 快捷键
 
@@ -48,11 +49,11 @@
 | 平台 | 安装包 | 备注 |
 | --- | --- | --- |
 | macOS（Apple Silicon / Intel） | Universal DMG 或 PKG | 安装前退出旧版；安装后首次启动可能需要重新授权 |
-| Windows x64 | [v0.6.2 ZIP](https://github.com/shenziggy0/notchword/releases/download/v0.6.2/Englishwords-0.6.2-win-x64.zip) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
+| Windows x64 | [v0.7.0 ZIP](https://github.com/shenziggy0/notchword/releases/download/v0.7.0/Englishwords-0.7.0-win-x64.zip) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
 
 安装包附带 SHA-256 校验文件。macOS 需要 **macOS 15+** 和 Xcode Command Line Tools 才能从源码构建；Windows 构建使用 .NET 8。
 
-使用此前的 GitHub 正式版（macOS v0.6.1、Windows v0.6.0）时，请从发布页手动下载本次更新。从 v0.6.2 起，普通安装包会在启动时、以及持续运行期间每隔 24 小时检查一次 GitHub Releases。打开 Mac 菜单栏或 Windows 托盘菜单，即可看到本平台可用的新版本，也可以点「检查更新…」立即查询。选择打开发布页后，下载对应安装包即可升级。已配置 Sparkle 的 Mac 构建使用 Sparkle 更新窗口。
+使用此前的 GitHub 正式版（macOS v0.6.1、Windows v0.6.0）时，请从发布页手动下载新版本。从 v0.6.2 起，普通安装包会在启动时、以及持续运行期间每隔 24 小时检查一次 GitHub Releases。打开 Mac 菜单栏或 Windows 托盘菜单，即可看到本平台可用的新版本，也可以点「检查更新…」立即查询。选择打开发布页后，下载对应安装包即可升级。已配置 Sparkle 的 Mac 构建使用 Sparkle 更新窗口。
 
 ## 取词安全策略
 
@@ -122,6 +123,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
 | 项目代码 | 本项目 | MIT |
 | 内置英语词典 | ECDICT | MIT |
 | 词根词缀整理数据 | 本项目整理 | CC BY-SA 4.0 |
-| 美式英语单词发音 | Wikimedia Commons（Dvortygirl） | CC BY-SA 3.0 |
+| 美式英语单词发音 | Wikimedia Commons、Lingua Libre | 按录音署名，见第三方声明 |
 
 完整第三方组件与数据来源见 [THIRD-PARTY-NOTICES.md](macos-starter/Sources/Englishwords/Resources/THIRD-PARTY-NOTICES.md)。Dipword 为专有软件，其代码、图标和 UI 素材均未用于本项目。

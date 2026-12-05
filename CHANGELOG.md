@@ -15,6 +15,23 @@
 - 打包工作流若未从 tag 运行，或版本号无法解析为严格的 `x.y.z`，直接失败，不再回退到最近的 `v*` tag 继续构建
 - 打包完成后将安装包上传到 Release 草稿。新建草稿时正文留空，由维护者在公开发布前补写。补跑时可更新已有草稿的同名附件，并保留已写的正文
 
+## [0.7.0] - 2026-12-05
+
+### 新增
+
+- macOS 和 Windows 的手动搜索支持英文前缀和常见拼写错误。候选适用于 1–32 个英文字母，带连字符或撇号的词仍可按原文查询。输入 `aplpe` 可用方向键选中 `apple`，直接回车查询原文。
+- 两端共用 1,101 条离线美式真人录音。本次新增 189 条，覆盖内置词库词频前 1,000 词中的 964 个。
+
+### 改进
+
+- 重做双端搜索、词条详情、单词本、复习和设置。宽窗可同时看词表和详情，窄窗可从详情返回原列表。macOS 另更新了字幕与引导界面。
+- 单词点读和设置试听使用同一个播放器。缺音、读法待区分或播放失败时，界面会显示对应提示。macOS 原合成音色和语速设置已从朗读页移除。
+
+### 安装与升级
+
+- macOS 15 及以上可下载 Universal DMG 或 PKG。Windows x64 用户解压 ZIP 后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64）。
+- v0.6.2 可通过菜单栏或托盘的「检查更新…」找到本次更新。macOS v0.6.1 和 Windows v0.6.0 的 GitHub 正式包需要手动下载。三个安装包均附同名 SHA-256 校验文件。
+
 ## [0.6.2] - 2026-12-03
 
 ### Added
@@ -123,7 +140,8 @@ macOS 应用首次发布。
 - 修复取词、翻译取消与密钥保存缺陷
 - 修正自动化权限状态码类型，消除 `AXPicker.describe` 中 bounds 命名歧义
 
-[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.6.2...HEAD
+[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/shenziggy0/notchword/compare/v0.6.2...v0.7.0
 [0.6.2]: https://github.com/shenziggy0/notchword/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/shenziggy0/notchword/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/shenziggy0/notchword/compare/v0.5.6...v0.6.0
