@@ -24,7 +24,8 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         super.init()
     }
 
-    func show(installationPermissionMessage: String? = nil) {
+    func show(installationPermissionMessage: String? = nil, openTranslation: Bool = false) {
+        if openTranslation { model.selectedTab = .translation }
         model.installationPermissionMessage = installationPermissionMessage
         if window == nil {
             let view = SettingsView(preferences: preferences, model: model, translator: translator,

@@ -555,11 +555,11 @@ struct LookupRegressionTests {
         try await withTimeout(1) {
             var output = states.makeAsyncIterator()
             guard case .loading? = await output.next(),
-                  case .failure(_, let message)? = await output.next() else {
-                Issue.record("预期加载后提示语言包缺失")
+                  case .languagePackRequired(_, let message)? = await output.next() else {
+                Issue.record("预期加载后进入可打开翻译设置的缺语言包状态")
                 return
             }
-            #expect(message.contains("准备语言包"))
+            #expect(message.contains("下载语言包"))
         }
     }
 

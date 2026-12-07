@@ -48,6 +48,7 @@ struct ResultView: View {
     var relatedWords: ((Int32, String) async -> [Entry])? = nil
     var lookupRelated: ((String, LookupRequest) -> Void)? = nil
     var lookupPrevious: ((String, NSScreen?) -> Void)? = nil
+    @ResultViewState private var morphologyExpanded = false
     @ResultViewState private var family: [Entry] = []
     @ResultViewState private var familyRoot: String?
     @ResultViewState private var loadingFamily = false
@@ -56,6 +57,7 @@ struct ResultView: View {
     @ResultViewState private var exampleStatus = ""
     @ResultViewState private var savingInProgress = false
     var onBackToSubtitle: (() -> Void)? = nil
+    var onOpenTranslationSettings: (() -> Void)? = nil
     var onHeightChanged: ((CGFloat) -> Void)? = nil
     var onExpand: (() -> Void)? = nil
     var onDismiss: (() -> Void)? = nil
@@ -71,7 +73,7 @@ struct ResultView: View {
 
     private enum Focus: Hashable {
         case expand, back, heading, source, trigger, definition, note, speech, favorite, phonetic, input
-        case morphology, segment(Int), origin, shortcut, dismiss
+        case morphology, segment(Int), origin, shortcut, dismiss, translationSettings
     }
 
     var body: some View {
@@ -190,6 +192,7 @@ struct ResultView: View {
             return result.kind == .sentence ? "翻译" : (result.title.isEmpty ? result.input : result.title)
         case .miss: return "未收录"
         case .failure: return "查询失败"
+        case .languagePackRequired: return "缺少语言包"
         }
     }
 
@@ -197,7 +200,7 @@ struct ResultView: View {
         switch state {
         case .loading(let request), .miss(let request): return request.text
         case .result(_, let result): return firstLine(result.body)
-        case .failure(_, let message): return firstLine(message)
+        case .failure(_, let message), .languagePackRequired(_, let message): return firstLine(message)
         }
     }
 
@@ -252,6 +255,8 @@ struct ResultView: View {
             status(title: "未收录", message: "词典里没有「\(request.text)」。选中一句话可以直接翻译。")
         case .failure(_, let message):
             status(title: "没能完成查询", message: message)
+        case .languagePackRequired(_, let message):
+            status(title: "缺少语言包", message: message, settingsAction: onOpenTranslationSettings)
         }
     }
 
@@ -345,60 +350,96 @@ struct ResultView: View {
     }
 
     private func morphology(_ result: LookupResult) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
+        let firstRoot = result.segments.first { $0.role == "root" && $0.partID != nil }
+        let canLoadFamily = firstRoot != nil && relatedWords != nil
+        let summary = result.segments.map { $0.label }.joined(separator: " + ")
+
+        return VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 8) {
-                Text("词根词缀").font(.system(size: 14, weight: .semibold)).accessibilityAddTraits(.isHeader)
-                Spacer()
-            }
-            .font(.system(size: 12)).foregroundStyle(Lexicon.ink)
-            .accessibilityElement(children: .combine)
-            .accessibilityFocused($accessibilityFocus, equals: .morphology)
-            FlowLayout(spacing: 7, lineSpacing: 7) {
-                ForEach(Array(result.segments.enumerated()), id: \.offset) { index, segment in
-                    if segment.role == "root", let id = segment.partID, let relatedWords {
-                        Button {
-                            familyRevision += 1
-                            let revision = familyRevision
-                            familyRoot = segment.label
-                            family = []
-                            loadingFamily = true
-                            Task {
-                                let entries = await relatedWords(id, result.title)
-                                if familyRevision == revision {
-                                    family = entries
-                                    loadingFamily = false
-                                }
-                            }
-                        } label: { SegmentChip(seg: segment, opensFamily: true) }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("查看同族词")
-                        .accessibilityFocused($accessibilityFocus, equals: .segment(index))
-                    } else {
-                        SegmentChip(seg: segment)
-                            .accessibilityFocused($accessibilityFocus, equals: .segment(index))
+                Text("词根词缀")
+                    .fontWeight(.semibold)
+                Text(summary)
+                    .foregroundStyle(Lexicon.secondary)
+                    .lineLimit(1)
+                    .accessibilityFocused($accessibilityFocus, equals: .morphology)
+                Spacer(minLength: 0)
+                Button {
+                    morphologyExpanded.toggle()
+                    if morphologyExpanded, familyRoot == nil,
+                       let root = firstRoot, let id = root.partID, let relatedWords {
+                        loadFamily(id: id, root: root.label, word: result.title, using: relatedWords)
                     }
+                } label: {
+                    Label(morphologyExpanded ? "收起" : (canLoadFamily ? "查看同族词" : "查看拆词"),
+                          systemImage: morphologyExpanded ? "chevron.up" : "chevron.down")
+                        .fontWeight(.medium)
+                        .fixedSize()
+                        .padding(.vertical, 5)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .foregroundStyle(Lexicon.link)
             }
-            if let familyRoot {
-                let heading = loadingFamily ? "正在查找同族词…" :
-                    family.isEmpty ? "暂无 \(familyRoot) 同族词" : "\(familyRoot) 的同族词"
-                Text(heading).font(.callout.weight(.semibold))
-                ForEach(family, id: \.word) { item in
-                    Button("\(item.word) · \(firstLine(item.translation))") { lookupRelated?(item.word, state.request) }
-                        .buttonStyle(.plain).foregroundStyle(Lexicon.link)
-                }
-            }
-            if !result.origin.isEmpty {
-                Text(result.origin).font(.callout).foregroundStyle(Lexicon.secondary)
-                    .lineSpacing(2).fixedSize(horizontal: false, vertical: true)
-                    .accessibilityLabel("词源，\(result.origin)")
-                    .accessibilityFocused($accessibilityFocus, equals: .origin)
+            .font(.system(size: 13))
+
+            if morphologyExpanded {
+                morphologyDetails(result)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
-        .background(Lexicon.subtle, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .background(Lexicon.subtle, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .padding(.top, 14)
+    }
+
+    @ViewBuilder
+    private func morphologyDetails(_ result: LookupResult) -> some View {
+        FlowLayout(spacing: 7, lineSpacing: 7) {
+            ForEach(Array(result.segments.enumerated()), id: \.offset) { index, segment in
+                if segment.role == "root", let id = segment.partID, let relatedWords {
+                    Button {
+                        loadFamily(id: id, root: segment.label, word: result.title, using: relatedWords)
+                    } label: { SegmentChip(seg: segment, opensFamily: true) }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("查看同族词")
+                    .accessibilityFocused($accessibilityFocus, equals: .segment(index))
+                } else {
+                    SegmentChip(seg: segment)
+                        .accessibilityFocused($accessibilityFocus, equals: .segment(index))
+                }
+            }
+        }
+        if let familyRoot {
+            let heading = loadingFamily ? "正在查找同族词…" :
+                family.isEmpty ? "暂无 \(familyRoot) 同族词" : "\(familyRoot) 的同族词"
+            Text(heading).font(.callout.weight(.semibold))
+            ForEach(family, id: \.word) { item in
+                Button("\(item.word) · \(firstLine(item.translation))") { lookupRelated?(item.word, state.request) }
+                    .buttonStyle(.plain).foregroundStyle(Lexicon.link)
+            }
+        }
+        if !result.origin.isEmpty {
+            Text(result.origin).font(.callout).foregroundStyle(Lexicon.secondary)
+                .lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel("词源，\(result.origin)")
+                .accessibilityFocused($accessibilityFocus, equals: .origin)
+        }
+    }
+
+    private func loadFamily(id: Int32, root: String, word: String,
+                            using relatedWords: @escaping (Int32, String) async -> [Entry]) {
+        familyRevision += 1
+        let revision = familyRevision
+        familyRoot = root
+        family = []
+        loadingFamily = true
+        Task {
+            let entries = await relatedWords(id, word)
+            guard familyRevision == revision else { return }
+            family = entries
+            loadingFamily = false
+        }
     }
 
     private var footer: some View {
@@ -432,7 +473,7 @@ struct ResultView: View {
         .padding(.top, 12)
     }
 
-    private func status(title: String, message: String) -> some View {
+    private func status(title: String, message: String, settingsAction: (() -> Void)? = nil) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 9) {
                 if case .loading = state, !isStaticPreview {
@@ -446,6 +487,20 @@ struct ResultView: View {
             Text(message).font(.body).foregroundStyle(Lexicon.secondary)
                 .lineSpacing(3).fixedSize(horizontal: false, vertical: true).padding(.top, 9)
                 .accessibilityFocused($accessibilityFocus, equals: .definition)
+            if let settingsAction {
+                Button(action: settingsAction) {
+                    Label("打开翻译设置", systemImage: "gearshape")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 36)
+                        .background(Lexicon.accent, in: RoundedRectangle(cornerRadius: 8))
+                        .contentShape(RoundedRectangle(cornerRadius: 8))
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 12)
+                .accessibilityFocused($accessibilityFocus, equals: .translationSettings)
+            }
             footer
         }
         .foregroundStyle(Lexicon.ink)

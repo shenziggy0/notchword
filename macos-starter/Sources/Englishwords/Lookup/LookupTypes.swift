@@ -191,10 +191,24 @@ enum LookupState {
     case result(LookupRequest, LookupResult)
     case miss(LookupRequest)
     case failure(LookupRequest, String)
+    case languagePackRequired(LookupRequest, String)
+
+    static func failure(_ request: LookupRequest, error: Error, note: String? = nil) -> LookupState {
+        let needsLanguagePack = (error as? TranslationError).map {
+            if case .languagePackRequired = $0 { return true }
+            return false
+        } ?? false
+        let message = needsLanguagePack
+            ? "本地翻译需要先下载语言包。"
+            : error.localizedDescription
+        let detail = [message, note].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n")
+        return needsLanguagePack ? .languagePackRequired(request, detail) : .failure(request, detail)
+    }
 
     var request: LookupRequest {
         switch self {
-        case .loading(let request), .result(let request, _), .miss(let request), .failure(let request, _):
+        case .loading(let request), .result(let request, _), .miss(let request), .failure(let request, _),
+             .languagePackRequired(let request, _):
             return request
         }
     }

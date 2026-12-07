@@ -41,7 +41,7 @@ final class OnboardingWindow: NSObject, NSWindowDelegate, ObservableObject {
             exampleFeedback = result.body.components(separatedBy: "\n").first ?? result.body
         case .miss:
             exampleFeedback = "随包词库缺少示例词。"
-        case .failure(_, let detail):
+        case .failure(_, let detail), .languagePackRequired(_, let detail):
             exampleFeedback = detail
         }
     }

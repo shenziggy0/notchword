@@ -61,7 +61,7 @@ final class LookupCoordinator {
                 // 取消不显示为查询失败；其他错误必须落地，避免面板永久停在 loading。
                 guard !Task.isCancelled, currentGeneration == self.generation else { return }
                 self.task = nil
-                self.onState?(.failure(request, Self.describe(error)))
+                self.onState?(.failure(request, error: error))
             }
         }
         return true
@@ -143,18 +143,7 @@ final class LookupCoordinator {
             return .result(request, mapped)
         } catch {
             if Task.isCancelled || TranslationError.isCancellation(error) { throw error }
-            let message = Self.describe(error)
-            if let note, !note.isEmpty {
-                return .failure(request, message + "\n" + note)
-            }
-            return .failure(request, message)
+            return .failure(request, error: error, note: note)
         }
-    }
-
-    private static func describe(_ error: Error) -> String {
-        if let error = error as? TranslationError {
-            return error.errorDescription ?? "翻译失败"
-        }
-        return error.localizedDescription
     }
 }

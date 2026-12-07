@@ -168,6 +168,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.cancelActiveLookup()
             self?.subtitles.dismissed()
         }
+        panels.onOpenTranslationSettings = { [weak self] in
+            self?.panels.hide()
+            self?.openSettings(openTranslation: true)
+        }
         panels.onBackToSubtitle = { [weak self] in self?.showSubtitle(peek: false) }
     }
 
@@ -625,12 +629,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ))
     }
 
-    private func openSettings() {
+    private func openSettings(openTranslation: Bool = false) {
         if settings == nil {
             settings = SettingsWindowController(preferences: preferences, translator: translator)
             settings?.showOnboarding = { [weak self] in self?.onboarding.show() }
         }
-        settings?.show(installationPermissionMessage: installationPermissionMessage)
+        settings?.show(installationPermissionMessage: installationPermissionMessage, openTranslation: openTranslation)
     }
 
     // MARK: - 提示

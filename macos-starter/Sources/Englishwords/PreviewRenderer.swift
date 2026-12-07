@@ -30,6 +30,7 @@ enum PreviewRenderer {
             lookupShortcut: HotKeySpec.lookup.display,
             notebook: NotebookModel(store: NotebookStore()),
             relatedWords: { id, word in await dictionary.relatedWords(partID: id, excluding: word) },
+            onOpenTranslationSettings: {},
             isStaticPreview: true
         )
         .environment(\.lexiconSnapshot, true)
@@ -94,7 +95,7 @@ enum PreviewRenderer {
         case .failure:
             return .failure(
                 LookupRequest(text: "serendipity", trigger: .hotkey, screen: NSScreen.main),
-                "需要先下载语言包：设置 → 翻译 → 准备语言包。"
+                error: TranslationError.languagePackRequired
             )
         }
     }

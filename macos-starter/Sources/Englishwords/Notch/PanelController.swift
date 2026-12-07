@@ -46,6 +46,7 @@ final class PanelController {
 
     /// 面板被收起（Esc / 超时 / 新入口）时通知外层，用于丢弃在途查询。
     var onHide: (() -> Void)?
+    var onOpenTranslationSettings: (() -> Void)?
     var onBackToSubtitle: (() -> Void)?
     var relatedWords: ((Int32, String) async -> [Entry])?
     var lookupRelated: ((String, LookupRequest) -> Void)?
@@ -326,6 +327,7 @@ final class PanelController {
             lookupRelated: lookupRelated,
             lookupPrevious: lookupPrevious,
             onBackToSubtitle: state.request.trigger == .subtitle ? onBackToSubtitle : nil,
+            onOpenTranslationSettings: onOpenTranslationSettings,
             onHeightChanged: onHeightChanged,
             onExpand: { [weak self] in self?.expand() },
             onDismiss: { [weak self] in self?.hide() },
