@@ -7,7 +7,7 @@ final class PronunciationAudio {
     static let maxBytes = 256 * 1024
     private static let maxFiles = 512
     private static let maxStorage = 32 * 1024 * 1024
-    private static let userAgent = "Englishwords/0.8 (https://github.com/shenziggy0/notchword)"
+    private static let userAgent = "Englishwords/0.9.0 (https://github.com/shenziggy0/notchword)"
     private let directory: URL
     private var nextRequest = ContinuousClock.now
     private let session: URLSession = {

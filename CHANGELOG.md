@@ -15,6 +15,29 @@
 - 打包工作流若未从 tag 运行，或版本号无法解析为严格的 `x.y.z`，直接失败，不再回退到最近的 `v*` tag 继续构建
 - 打包完成后将安装包上传到 Release 草稿。新建草稿时正文留空，由维护者在公开发布前补写。补跑时可更新已有草稿的同名附件，并保留已写的正文
 
+## [0.9.0] - 2026-12-12
+
+### 新增
+
+- macOS 和 Windows 的离线词库扩充到 401,613 个英文词条。输入 `characterised` 可查到英式原形 `characterise`，输入 `finback` 或 `finbacks` 可查到「长须鲸」。
+- 展开查词面板后，可以分别听到输入的词形和原形。点读 `read`、`lead` 等 19 个多读音词时，可以选择读法。
+- 点读优先播放随包真人录音和已缓存的录音。缺少录音时，应用会尝试从 Wikimedia Commons 获取美式发音。断网、超时或找不到录音时，改用系统英语语音朗读。无需 API 密钥或付费订阅。
+
+### 改进
+
+- 保留原有的词形还原和常用词排序，补充 `glasses` 等词的独立释义。换词或关闭面板会停止此前的播放。
+- 在「发音」设置中可以试听、关闭联网获取录音或清除缓存。联网点读默认开启，只在主动点读且本地缺少录音时请求当前单词，不发送上下文或查词历史。
+
+### 安全更新
+
+- Windows 随包的 SQLite 已升级到 3.54.0，修复 [CVE-2025-6965](https://github.com/advisories/GHSA-2m69-gcr7-jv3q)。
+
+### 安装与升级
+
+- macOS 15 及以上可下载 Universal DMG 或 PKG，支持 Apple Silicon 和 Intel。请先退出旧版。应用使用临时签名，未公证。
+- Windows x64 请解压 ZIP 后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64）。Windows 版本未签名。
+- 三个安装包均提供 SHA-256 校验文件。可从应用菜单选择「检查更新…」打开发布页。使用系统朗读需要设备已安装英语声音。
+
 ## [0.8.0] - 2026-12-12
 
 ### 新增
@@ -170,7 +193,8 @@ macOS 应用首次发布。
 - 修复取词、翻译取消与密钥保存缺陷
 - 修正自动化权限状态码类型，消除 `AXPicker.describe` 中 bounds 命名歧义
 
-[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/shenziggy0/notchword/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/shenziggy0/notchword/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/shenziggy0/notchword/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/shenziggy0/notchword/compare/v0.6.2...v0.7.0
