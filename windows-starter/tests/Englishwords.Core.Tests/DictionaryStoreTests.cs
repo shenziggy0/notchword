@@ -22,6 +22,26 @@ public sealed class DictionaryStoreTests
         throw new FileNotFoundException("未能定位 macos-starter/Sources/Englishwords/Resources/*.sqlite");
     }
 
+    [Fact]
+    public async Task RetryOpening_RecoversRestoredFileAndDistinguishesMissingWord()
+    {
+        var (dictionary, parts) = LocateRepoResources();
+        var restored = Path.Combine(Path.GetTempPath(), $"ew-retry-{Guid.NewGuid():N}.sqlite");
+        try
+        {
+            using var store = new DictionaryStore(restored, parts);
+            Assert.NotNull((await store.LookupAsync("believe")).Error);
+            File.Copy(dictionary, restored);
+            var result = await store.LookupAsync("believe", retryOpening: true);
+            Assert.Null(result.Error);
+            Assert.Contains("相信", result.Entry?.Translation);
+            var missing = await store.LookupAsync("zzzznoenglishentryzzzz");
+            Assert.Null(missing.Error);
+            Assert.Null(missing.Entry);
+        }
+        finally { File.Delete(restored); }
+    }
+
     [Theory]
     [InlineData("apple", "apple", true)]
     [InlineData("  APPL  ", "apple", false)]

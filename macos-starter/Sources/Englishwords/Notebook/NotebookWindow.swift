@@ -17,6 +17,11 @@ final class NotebookModel: ObservableObject {
     var dictionary: DictionaryStore?
     var launchVideo: ((VideoBookmark) -> Void)?
     @Published var search = ""
+    @Published var historySearch = ""
+    @Published private(set) var moreHistory = false
+    @Published private(set) var loadingHistory = false
+    private var historyRequest = 0
+    private let pageSize = 200
     @Published fileprivate var page = NotebookPage.favorites
 
     private let store: NotebookStore
@@ -36,12 +41,31 @@ final class NotebookModel: ObservableObject {
     func refresh() async {
         do {
             favorites = try await store.favorites()
-            history = try await store.history()
             stats = try await store.stats()
             error = nil
             didLoad = true
+            await loadHistory()
         } catch {
             self.error = error.localizedDescription
+        }
+    }
+
+    func loadHistory(append: Bool = false) async {
+        if append && (loadingHistory || !moreHistory) { return }
+        historyRequest += 1
+        let request = historyRequest
+        let query = historySearch
+        let cursor = append ? history.last : nil
+        loadingHistory = true
+        defer { if request == historyRequest { loadingHistory = false } }
+        do {
+            let rows = try await store.history(limit: pageSize + 1, search: query, before: cursor)
+            guard request == historyRequest, historySearch == query else { return }
+            moreHistory = rows.count > pageSize
+            if append { history.append(contentsOf: rows.prefix(pageSize)) }
+            else { history = Array(rows.prefix(pageSize)) }
+        } catch {
+            if request == historyRequest { self.error = error.localizedDescription }
         }
     }
 
@@ -68,15 +92,17 @@ final class NotebookModel: ObservableObject {
     }
 
     func startReview() async {
+        reviewStarted = false
         do {
             var cards: [ReviewCard] = []
             for word in try await store.reviewWords() {
                 if let example = try await store.examples(word: word).first {
                     cards.append(ReviewCard(word: word, prompt: example.prompt, meaning: example.meaning))
-                } else if let dictionary, let entry = try? await dictionary.lookupAsync(word).get() {
-                    cards.append(ReviewCard(word: word, prompt: entry.translation, meaning: entry.translation))
-                } else {
-                    cards.append(ReviewCard(word: word, prompt: word, meaning: "回想这个词的意思"))
+                } else if let dictionary, let entry = try await dictionary.lookupAsync(word).get() {
+                    let meaning = entry.translation.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !meaning.isEmpty && meaning.caseInsensitiveCompare(word) != .orderedSame {
+                        cards.append(ReviewCard(word: word, prompt: meaning, meaning: ""))
+                    }
                 }
             }
             review = cards
@@ -204,7 +230,7 @@ struct NotebookView: View {
             HStack(spacing: 12) {
                 navigation
                 Spacer(minLength: 0)
-                if page == .favorites && !reviewing {
+                if page != .statistics && !reviewing {
                     searchField.frame(maxWidth: 260)
                 }
             }
@@ -238,6 +264,12 @@ struct NotebookView: View {
         }
         .onChange(of: model.search) { _, _ in
             if page == .favorites { selection = nil }
+        }
+        .onChange(of: model.historySearch) { _, _ in
+            if page == .history {
+                selection = nil
+                Task { await model.loadHistory() }
+            }
         }
         .onChange(of: model.favorites) { _, favorites in
             if page == .favorites, let selection, !favorites.contains(selection.word) {
@@ -273,7 +305,7 @@ struct NotebookView: View {
     private var reviewList: some View {
         Group {
             if model.review.isEmpty {
-                empty(title: "暂时没有需要复习的词", message: "最近七天在不同日期主动查过的词会出现在这里。", icon: "book")
+                empty(title: "暂时没有需要复习的词", message: "最近七天在不同日期主动查过、且有释义或例句的词会出现在这里。", icon: "book")
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
@@ -284,7 +316,7 @@ struct NotebookView: View {
                                     .fixedSize(horizontal: false, vertical: true)
                                 if revealed.contains(card.word) {
                                     Text(verbatim: card.word).font(.headline).foregroundStyle(Lexicon.link)
-                                    Text(card.meaning).foregroundStyle(Lexicon.secondary)
+                                    if !card.meaning.isEmpty { Text(card.meaning).foregroundStyle(Lexicon.secondary) }
                                 } else {
                                     Button("显示答案") { _ = revealed.insert(card.word) }
                                         .buttonStyle(.bordered)
@@ -342,7 +374,7 @@ struct NotebookView: View {
                     } else {
                         switch page {
                         case .favorites: Text("已收藏 \(model.favorites.count) 个单词")
-                        case .history: Text("最近 \(model.history.count) 条记录")
+                        case .history: Text("已显示 \(model.history.count) 条记录")
                         case .statistics: Text("累计查词 \(model.stats?.total ?? 0) 次")
                         }
                     }
@@ -394,16 +426,18 @@ struct NotebookView: View {
     }
 
     private var searchField: some View {
-        HStack(spacing: 8) {
+        let query = page == .history ? $model.historySearch : $model.search
+        let title = page == .history ? "搜索历史单词或来源" : "搜索收藏单词"
+        return HStack(spacing: 8) {
             LexiconIcon(.search, size: 16).foregroundStyle(Lexicon.secondary)
-            TextField("搜索收藏单词", text: $model.search)
+            TextField(title, text: query)
                 .textFieldStyle(.plain)
-                .accessibilityLabel("搜索收藏单词")
+                .accessibilityLabel(title)
                 .focused($searching)
                 .focusEffectDisabled()
-            if !model.search.isEmpty {
+            if !query.wrappedValue.isEmpty {
                 Button {
-                    model.search = ""
+                    query.wrappedValue = ""
                     searching = true
                 } label: {
                     Image(systemName: "xmark.circle.fill")
@@ -417,7 +451,7 @@ struct NotebookView: View {
         }
         .font(.system(size: 14))
         .padding(.leading, 12)
-        .padding(.trailing, model.search.isEmpty ? 12 : 2)
+        .padding(.trailing, query.wrappedValue.isEmpty ? 12 : 2)
         .frame(height: 40)
         .background(Lexicon.surface, in: Capsule())
         .overlay(Capsule().strokeBorder(searching ? Lexicon.focus : Lexicon.edge,
@@ -484,11 +518,22 @@ struct NotebookView: View {
 
     @ViewBuilder private var historyList: some View {
         if model.history.isEmpty {
-            emptyState(title: "还没有查词记录", message: "查过的单词会按时间出现在这里。", icon: "clock")
+            if model.loadingHistory { ProgressView("正在读取历史") }
+            else if !model.historySearch.isEmpty {
+                emptyState(title: "找不到匹配的历史记录", message: "试试更短的拼写，或清除搜索。", icon: "magnifyingglass")
+            } else {
+                emptyState(title: "还没有查词记录", message: "查过的单词会按时间出现在这里。", icon: "clock")
+            }
         } else {
-            List(model.history) { row in
-                wordRow(Selection(word: row.word, historyID: row.id),
-                        summary: "\(row.source) · \(row.date.formatted(date: .abbreviated, time: .shortened))")
+            List {
+                ForEach(model.history) { row in
+                    wordRow(Selection(word: row.word, historyID: row.id),
+                            summary: "\(row.source) · \(row.date.formatted(date: .abbreviated, time: .shortened))")
+                }
+                if model.moreHistory {
+                    Button("加载更多") { Task { await model.loadHistory(append: true) } }
+                        .disabled(model.loadingHistory)
+                }
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
@@ -667,6 +712,8 @@ private struct NotebookWordDetail<Examples: View>: View {
     @ViewBuilder let examples: ([FavoriteExample]) -> Examples
     @NotebookViewState private var entry: Entry?
     @NotebookViewState private var loading = true
+    @NotebookViewState private var lookupFailed = false
+    @NotebookViewState private var attempt = 0
     @FocusState private var backFocused: Bool
 
     var body: some View {
@@ -701,12 +748,16 @@ private struct NotebookWordDetail<Examples: View>: View {
                     }
                 }
                 Divider()
-                if let entry, !entry.translation.isEmpty {
+                if let entry, !entry.translation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Text(entry.translation).font(.system(size: 15))
                         .lineSpacing(4)
                         .textSelection(.enabled)
                 } else if loading {
                     ProgressView("正在读取释义")
+                } else {
+                    Text(lookupFailed ? "暂时无法读取词库" : "内置词库暂无这个词的释义")
+                        .foregroundStyle(Lexicon.secondary)
+                    Button("重试") { attempt += 1 }
                 }
                 if favorite, let saved = model.examples[word], !saved.isEmpty {
                     Divider()
@@ -725,9 +776,17 @@ private struct NotebookWordDetail<Examples: View>: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Lexicon.surface)
         .onAppear { backFocused = back != nil }
-        .task {
-            if let dictionary = model.dictionary {
-                entry = try? await dictionary.lookupAsync(word).get()
+        .task(id: attempt) {
+            loading = true
+            let result = await model.dictionary?.lookupAsync(word, retryOpening: attempt > 0)
+            guard !Task.isCancelled else { return }
+            switch result {
+            case .success(let value):
+                entry = value
+                lookupFailed = false
+            case .failure, nil:
+                entry = nil
+                lookupFailed = true
             }
             loading = false
             if favorite, !Task.isCancelled { await model.loadExamples(word) }

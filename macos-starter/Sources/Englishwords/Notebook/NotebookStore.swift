@@ -67,10 +67,23 @@ final class NotebookStore: @unchecked Sendable {
         }
     }
 
-    func history(limit: Int = 200) async throws -> [NotebookLookup] {
-        try await perform { db in
-            try Self.rows(db, "SELECT id, word, source, created_at FROM lookups ORDER BY created_at DESC, id DESC LIMIT ?",
-                          bind: { stmt in try Self.check(sqlite3_bind_int(stmt, 1, Int32(clamping: max(0, limit))), db) }) {
+    func history(limit: Int = 200, search: String = "", before: NotebookLookup? = nil) async throws -> [NotebookLookup] {
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        return try await perform { db in
+            // The row ID breaks ties when several lookups occur in one second.
+            let cursor = before == nil ? "" : "AND (created_at, id) < (?3, ?4)"
+            return try Self.rows(db, """
+                SELECT id, word, source, created_at FROM lookups
+                WHERE (?1 = '' OR instr(lower(word), lower(?1)) OR instr(lower(source), lower(?1)))
+                \(cursor) ORDER BY created_at DESC, id DESC LIMIT ?2
+                """, bind: { stmt in
+                    try Self.bind(query, at: 1, to: stmt)
+                    try Self.check(sqlite3_bind_int(stmt, 2, Int32(clamping: max(0, limit))), db)
+                    if let before {
+                        try Self.check(sqlite3_bind_int64(stmt, 3, Int64(before.date.timeIntervalSince1970)), db)
+                        try Self.check(sqlite3_bind_int64(stmt, 4, before.id), db)
+                    }
+                }) {
                 NotebookLookup(id: sqlite3_column_int64($0, 0), word: Self.text($0, 1), source: Self.text($0, 2),
                                date: Date(timeIntervalSince1970: TimeInterval(sqlite3_column_int64($0, 3))))
             }
@@ -158,6 +171,7 @@ final class NotebookStore: @unchecked Sendable {
     func stats(now: Date = .now, calendar: Calendar = .current) async throws -> NotebookStats {
         let today = calendar.startOfDay(for: now)
         let days = (0...7).compactMap { calendar.date(byAdding: .day, value: $0 - 6, to: today) }
+            .map { calendar.startOfDay(for: $0) }
         return try await perform { db in
             let total = try Self.rows(db, "SELECT count(*) FROM lookups") {
                 Int(sqlite3_column_int64($0, 0))
@@ -165,14 +179,21 @@ final class NotebookStore: @unchecked Sendable {
             let frequent = try Self.rows(db, "SELECT word, count(*) FROM lookups GROUP BY word ORDER BY count(*) DESC, word LIMIT 20") {
                 (word: Self.text($0, 0), count: Int(sqlite3_column_int64($0, 1)))
             }
-            let daily = try zip(days, days.dropFirst()).map { day, next in
-                let count = try Self.rows(db, "SELECT count(*) FROM lookups WHERE created_at >= ? AND created_at < ?",
-                                          bind: { stmt in
-                    try Self.check(sqlite3_bind_int64(stmt, 1, Int64(day.timeIntervalSince1970)), db)
-                    try Self.check(sqlite3_bind_int64(stmt, 2, Int64(next.timeIntervalSince1970)), db)
-                }) { Int(sqlite3_column_int64($0, 0)) }.first ?? 0
-                return (date: day, count: count)
-            }
+            // Bind all eight local day boundaries, including 23/25-hour days.
+            let columns = (1...7).map {
+                "count(*) FILTER (WHERE created_at >= ?\($0) AND created_at < ?\($0 + 1))"
+            }.joined(separator: ", ")
+            let daily = try Self.rows(db, """
+                SELECT \(columns) FROM lookups WHERE created_at >= ?1 AND created_at < ?8
+                """, bind: { stmt in
+                    for (index, date) in days.enumerated() {
+                        try Self.check(sqlite3_bind_int64(stmt, Int32(index + 1), Int64(date.timeIntervalSince1970)), db)
+                    }
+                }) { stmt in
+                    days.dropLast().enumerated().map { index, day in
+                        (date: day, count: Int(sqlite3_column_int64(stmt, Int32(index))))
+                    }
+                }.first ?? []
             return NotebookStats(total: total, daily: daily, frequent: frequent)
         }
     }

@@ -10,6 +10,51 @@ public sealed class NotebookStoreTests : IDisposable
     private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"ew-notebook-{Guid.NewGuid():N}.sqlite");
 
     [Fact]
+    public async Task History_AcrossPagesWithIdenticalTimestampsAndNewInsert()
+    {
+        using var store = new NotebookStore(_dbPath);
+        var now = DateTimeOffset.Now;
+        await store.RecordLookupAsync("believe", "100%_词库", LookupTrigger.Hotkey, now);
+        for (var i = 0; i < 201; i++)
+            await store.RecordLookupAsync("run", "内置词库", LookupTrigger.Hotkey, now);
+        var page = await store.GetHistoryAsync();
+        Assert.Equal(200, page.Count);
+        await store.RecordLookupAsync("apple", "内置词库", LookupTrigger.Hotkey, now);
+        var tail = await store.GetHistoryAsync(before: page.Last());
+        Assert.Equal(2, tail.Count);
+        Assert.Equal(202, page.Concat(tail).Select(row => row.Id).Distinct().Count());
+        foreach (var query in new[] { " BeLie ", "%_" })
+            Assert.Equal("believe", Assert.Single(await store.GetHistoryAsync(search: query)).Word);
+    }
+
+    [Theory]
+    [InlineData("2026-03-08T00:00:00-05:00", 23)]
+    [InlineData("2026-11-01T00:00:00-04:00", 25)]
+    public async Task Stats_GroupByLocalCalendarDayThroughDst(string midnight, int hours)
+    {
+        using var store = new NotebookStore(_dbPath);
+        var start = DateTimeOffset.Parse(midnight);
+        var end = start.AddHours(hours);
+        foreach (var date in new[] { start.AddSeconds(-1), start, end.AddSeconds(-1), end })
+            await store.RecordLookupAsync("believe", "内置词库", LookupTrigger.Hotkey, date);
+        var stats = await store.GetStatsAsync(start.AddHours(10), timeZone: TimeZoneInfo.FindSystemTimeZoneById("America/New_York"));
+        Assert.Equal([0, 0, 0, 0, 0, 1, 2], stats.Daily.Select(day => day.Count));
+        Assert.Equal(4, stats.Total);
+    }
+
+    [Fact]
+    public async Task Review_UsesSavedExampleAndSkipsMissingOrDuplicateClues()
+    {
+        using var store = new NotebookStore(_dbPath);
+        await store.SaveExampleAsync("foil", new LookupContext("They foiled it.", 5, 6), "挫败");
+        var example = Assert.Single(await store.GetExamplesAsync("foil"));
+        Assert.Equal("They _____ it.", ReviewCard.Create("foil", example, null)?.Prompt);
+        Assert.Null(ReviewCard.Create("foil", null, null));
+        Assert.Null(ReviewCard.Create("foil", null, " FOIL "));
+        Assert.Equal("foil", ReviewCard.Create("foil", null, "挫败")?.Answer);
+    }
+
+    [Fact]
     public async Task NotebookStore_RecordsHistoryFavoritesAndStats()
     {
         using var store = new NotebookStore(_dbPath);

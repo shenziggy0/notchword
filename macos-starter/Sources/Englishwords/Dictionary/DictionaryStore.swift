@@ -22,6 +22,7 @@ struct Morpheme {
 /// 因此可以安全地跨队列传递。
 final class DictionaryStore: @unchecked Sendable {
 
+    private let dictionaryURL: URL?
     private var db: OpaquePointer?
     private var partsDB: OpaquePointer?
 
@@ -37,6 +38,7 @@ final class DictionaryStore: @unchecked Sendable {
     init(dictionaryURL: URL? = AppResources.dictionaryURL(),
          wordpartsURL: URL? = AppResources.wordpartsURL()) {
 
+        self.dictionaryURL = dictionaryURL
         if let dictionaryURL {
             openError = open(dictionaryURL, into: &db, required: ["words", "forms"])
         } else {
@@ -78,9 +80,17 @@ final class DictionaryStore: @unchecked Sendable {
 
     // MARK: - 异步包装（串行队列）
 
-    func lookupAsync(_ word: String) async -> Result<Entry?, DictionaryError> {
+    func lookupAsync(_ word: String, retryOpening: Bool = false) async -> Result<Entry?, DictionaryError> {
         await withCheckedContinuation { continuation in
-            queue.async { continuation.resume(returning: self.lookupSync(word.lowercased())) }
+            queue.async {
+                // 词库可能在程序启动后才恢复。重试时在原队列内重新验证并打开文件。
+                if retryOpening, self.openError != nil, let url = self.dictionaryURL ?? AppResources.dictionaryURL() {
+                    if let db = self.db { sqlite3_close(db) }
+                    self.db = nil
+                    self.openError = self.open(url, into: &self.db, required: ["words", "forms"])
+                }
+                continuation.resume(returning: self.lookupSync(word.lowercased()))
+            }
         }
     }
 

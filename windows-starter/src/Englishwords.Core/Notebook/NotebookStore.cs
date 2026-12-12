@@ -11,6 +11,17 @@ public sealed record FavoriteExample(string Word, LookupContext Context, string 
         Context.Sentence[..Context.Start] + "_____" + Context.Sentence[(Context.Start + Context.Length)..];
 }
 
+public sealed record ReviewCard(string Prompt, string Answer)
+{
+    public static ReviewCard? Create(string word, FavoriteExample? example, string? translation)
+    {
+        var prompt = (example?.Prompt ?? translation)?.Trim();
+        if (string.IsNullOrWhiteSpace(prompt) || string.Equals(word, prompt, StringComparison.OrdinalIgnoreCase))
+            return null;
+        return new ReviewCard(prompt, example is null ? word : $"{word} · {example.Meaning}");
+    }
+}
+
 public sealed record DailyCount(DateTimeOffset Date, int Count);
 
 public sealed record FrequentWord(string Word, int Count);
@@ -86,12 +97,24 @@ public sealed class NotebookStore : IDisposable
         }, cancellationToken).ConfigureAwait(false);
     }
 
-    public async Task<IReadOnlyList<NotebookLookup>> GetHistoryAsync(int limit = 200, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<NotebookLookup>> GetHistoryAsync(int limit = 200, CancellationToken cancellationToken = default,
+        string search = "", NotebookLookup? before = null)
     {
         return await PerformAsync(conn =>
         {
             using var cmd = conn.CreateCommand();
-            cmd.CommandText = "SELECT id, word, source, created_at FROM lookups ORDER BY created_at DESC, id DESC LIMIT $limit";
+            var cursor = before is null ? "" : "AND (created_at, id) < ($time, $id)";
+            cmd.CommandText = $"""
+                SELECT id, word, source, created_at FROM lookups
+                WHERE ($q = '' OR instr(lower(word), lower($q)) OR instr(lower(source), lower($q)))
+                {cursor} ORDER BY created_at DESC, id DESC LIMIT $limit
+                """;
+            cmd.Parameters.AddWithValue("$q", search.Trim());
+            if (before is not null)
+            {
+                cmd.Parameters.AddWithValue("$time", before.Date.ToUnixTimeSeconds());
+                cmd.Parameters.AddWithValue("$id", before.Id);
+            }
             cmd.Parameters.AddWithValue("$limit", Math.Max(0, limit));
             using var reader = cmd.ExecuteReader();
             var list = new List<NotebookLookup>();
@@ -179,13 +202,20 @@ public sealed class NotebookStore : IDisposable
                 .Take(3).Select(row => row.Word).ToArray();
         }, cancellationToken);
 
-    public async Task<NotebookStats> GetStatsAsync(DateTimeOffset? now = null, CancellationToken cancellationToken = default)
+    public async Task<NotebookStats> GetStatsAsync(DateTimeOffset? now = null, CancellationToken cancellationToken = default,
+        TimeZoneInfo? timeZone = null)
     {
-        var anchor = (now ?? DateTimeOffset.Now).LocalDateTime.Date;
+        var zone = timeZone ?? TimeZoneInfo.Local;
+        var anchor = TimeZoneInfo.ConvertTime(now ?? DateTimeOffset.Now, zone).Date;
         // 逐日分别取本地零点偏移，避免跳夏令时的那一周出现 1 小时偏差。
         var days = Enumerable.Range(0, 8)
             .Select(i => anchor.AddDays(i - 6))
-            .Select(day => new DateTimeOffset(day, TimeZoneInfo.Local.GetUtcOffset(day)))
+            .Select(day =>
+            {
+                while (zone.IsInvalidTime(day)) day = day.AddMinutes(1);
+                var offset = zone.IsAmbiguousTime(day) ? zone.GetAmbiguousTimeOffsets(day).Max() : zone.GetUtcOffset(day);
+                return new DateTimeOffset(day, offset);
+            })
             .ToArray();
 
         return await PerformAsync(conn =>
@@ -209,15 +239,16 @@ public sealed class NotebookStore : IDisposable
             }
 
             var daily = new List<DailyCount>(7);
-            for (var i = 0; i < days.Length - 1; i++)
-            {
-                using var dayCmd = conn.CreateCommand();
-                dayCmd.CommandText = "SELECT count(*) FROM lookups WHERE created_at >= $start AND created_at < $end";
-                dayCmd.Parameters.AddWithValue("$start", days[i].ToUnixTimeSeconds());
-                dayCmd.Parameters.AddWithValue("$end", days[i + 1].ToUnixTimeSeconds());
-                var count = Convert.ToInt32(dayCmd.ExecuteScalar() ?? 0);
-                daily.Add(new DailyCount(days[i], count));
-            }
+            using var dayCmd = conn.CreateCommand();
+            var columns = Enumerable.Range(0, 7).Select(i =>
+                $"count(*) FILTER (WHERE created_at >= $d{i} AND created_at < $d{i + 1})");
+            dayCmd.CommandText = $"SELECT {string.Join(", ", columns)} FROM lookups WHERE created_at >= $d0 AND created_at < $d7";
+            for (var i = 0; i < days.Length; i++)
+                dayCmd.Parameters.AddWithValue($"$d{i}", days[i].ToUnixTimeSeconds());
+            using var counts = dayCmd.ExecuteReader();
+            counts.Read();
+            for (var i = 0; i < 7; i++)
+                daily.Add(new DailyCount(days[i], counts.GetInt32(i)));
 
             return new NotebookStats(total, daily, frequent);
         }, cancellationToken).ConfigureAwait(false);

@@ -65,7 +65,12 @@
                     </TabItem>
                     <TabItem Header="历史">
                         <DockPanel>
-                            <TextBlock DockPanel.Dock="Top" Style="{StaticResource GroupTitle}" Text="{Binding Items.Count, ElementName=HistoryList, StringFormat='最近 {0} 条查词记录'}"/>
+                            <TextBlock DockPanel.Dock="Top" Style="{StaticResource GroupTitle}" Text="{Binding Items.Count, ElementName=HistoryList, StringFormat='已显示 {0} 条查词记录'}"/>
+                            <TextBox x:Name="HistorySearch" DockPanel.Dock="Top" Margin="0,0,0,8"
+                                     AutomationProperties.Name="搜索历史单词或来源" ToolTip="搜索历史单词或来源"
+                                     TextChanged="HistorySearch_Changed"/>
+                            <Button x:Name="MoreHistory" DockPanel.Dock="Bottom" Content="加载更多"
+                                    Visibility="Collapsed" Click="MoreHistory_Click"/>
                             <Border Style="{StaticResource ContentCard}" Padding="6">
                                 <Grid>
                                     <ListBox x:Name="HistoryList" AutomationProperties.Name="查词历史" PreviewKeyDown="LookupList_KeyDown" MouseLeftButtonUp="LookupList_MouseUp"
@@ -83,8 +88,8 @@
                                     </ListBox>
                                     <StackPanel Style="{StaticResource EmptyMessage}" DataContext="{Binding ElementName=HistoryList}">
                                         <Path Style="{StaticResource EmptyIcon}" Data="M 2,4 L 2,9 7,9 M 2,9 A 9,9 0 1 1 3,17 M 12,6 L 12,12 16,14"/>
-                                        <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="15" Text="还没有查词记录"/>
-                                        <TextBlock Margin="0,6,0,0" TextAlignment="Center" Foreground="{DynamicResource SecondaryBrush}" TextWrapping="Wrap" Text="查过的单词会按时间出现在这里。"/>
+                                        <TextBlock x:Name="HistoryEmpty" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="15" Text="还没有查词记录"/>
+                                        <TextBlock Margin="0,6,0,0" TextAlignment="Center" Foreground="{DynamicResource SecondaryBrush}" TextWrapping="Wrap" Text="可按单词或来源搜索全部查词记录。"/>
                                     </StackPanel>
                                 </Grid>
                             </Border>

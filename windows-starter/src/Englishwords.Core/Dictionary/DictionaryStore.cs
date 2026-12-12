@@ -12,9 +12,11 @@ namespace Englishwords.Core.Dictionary;
 /// </summary>
 public sealed class DictionaryStore : IDisposable
 {
-    private readonly SqliteConnection? _db;
+    private readonly string? _dictionaryPath;
+    private SqliteConnection? _db;
+    private bool _disposed;
     private readonly SqliteConnection? _partsDb;
-    private readonly DictionaryException? _openError;
+    private DictionaryException? _openError;
     private readonly DictionaryException? _partsError;
 
     private readonly object _sync = new();
@@ -24,6 +26,7 @@ public sealed class DictionaryStore : IDisposable
 
     public DictionaryStore(string? dictionaryPath, string? wordpartsPath)
     {
+        _dictionaryPath = dictionaryPath;
         if (string.IsNullOrWhiteSpace(dictionaryPath) || !File.Exists(dictionaryPath))
         {
             _openError = new DictionaryException(DictionaryErrorKind.Unavailable, "未找到 dictionary.sqlite");
@@ -68,10 +71,19 @@ public sealed class DictionaryStore : IDisposable
     /// <summary>
     /// 异步查询单词释义。
     /// </summary>
-    public Task<DictionaryLookupOutcome> LookupAsync(string word, CancellationToken cancellationToken = default)
+    public Task<DictionaryLookupOutcome> LookupAsync(string word, CancellationToken cancellationToken = default,
+        bool retryOpening = false)
         => Task.Run(() =>
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (retryOpening)
+            {
+                lock (_sync)
+                {
+                    if (!_disposed && _openError is not null && !string.IsNullOrWhiteSpace(_dictionaryPath))
+                        (_db, _openError) = OpenReadOnly(_dictionaryPath, ["words", "forms"]);
+                }
+            }
             return Lookup(word);
         }, cancellationToken);
 
@@ -510,6 +522,7 @@ public sealed class DictionaryStore : IDisposable
         // 与后台查询/词素加载共用同一把锁，避免释放期间仍在使用连接。
         lock (_sync)
         {
+            _disposed = true;
             _db?.Dispose();
             _partsDb?.Dispose();
         }

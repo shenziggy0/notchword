@@ -23,6 +23,10 @@ public partial class NotebookWindow : Window
     private bool _narrowDetailsOpen;
     private string? _detailWord;
     private long _detailRequest;
+    private const int HistoryPageSize = 200;
+    private long _historyRequest;
+    private NotebookLookup? _historyCursor;
+    private readonly System.Collections.ObjectModel.ObservableCollection<HistoryRowVm> _history = new();
     private bool IsWide => ActualWidth >= 660;
 
     public event Action<string>? WordSelected;
@@ -32,6 +36,7 @@ public partial class NotebookWindow : Window
         _store = store;
         _dictionary = dictionary;
         InitializeComponent();
+        HistoryList.ItemsSource = _history;
         Pages.SelectionChanged += DesktopAppearance.PageChanged;
         Pages.SelectionChanged += (_, e) =>
         {
@@ -51,10 +56,7 @@ public partial class NotebookWindow : Window
             var favs = await _store.GetFavoritesAsync();
             FavoritesList.ItemsSource = favs.Select(word => new FavoriteRowVm(word)).ToArray();
 
-            var history = await _store.GetHistoryAsync(200);
-            HistoryList.ItemsSource = history
-                .Select(h => new HistoryRowVm(h.Word, h.Source, h.Date.ToLocalTime().ToString("MM-dd HH:mm")))
-                .ToArray();
+            await LoadHistoryAsync(append: false);
 
             var stats = await _store.GetStatsAsync();
             TotalCountText.Text = $"{stats.Total:N0} 次";
@@ -73,6 +75,52 @@ public partial class NotebookWindow : Window
         {
             System.Windows.MessageBox.Show(this, $"读取笔记本失败：{ex.Message}", "Englishwords",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private async void HistorySearch_Changed(object sender, System.Windows.Controls.TextChangedEventArgs e)
+    {
+        if (IsLoaded) await LoadHistoryAsync(append: false);
+    }
+
+    private async void MoreHistory_Click(object sender, RoutedEventArgs e)
+    {
+        await LoadHistoryAsync(append: true);
+    }
+
+    private async Task LoadHistoryAsync(bool append)
+    {
+        var request = ++_historyRequest;
+        MoreHistory.IsEnabled = false;
+        var query = HistorySearch.Text.Trim();
+        if (!append)
+        {
+            _historyCursor = null;
+            _history.Clear();
+            HistoryEmpty.Text = "正在读取历史";
+        }
+        try
+        {
+            var rows = await _store.GetHistoryAsync(HistoryPageSize + 1, search: query, before: _historyCursor);
+            if (request != _historyRequest) return;
+            foreach (var row in rows.Take(HistoryPageSize))
+            {
+                _history.Add(new HistoryRowVm(row.Word, row.Source, row.Date.ToLocalTime().ToString("MM-dd HH:mm")));
+                _historyCursor = row;
+            }
+            MoreHistory.Visibility = rows.Count > HistoryPageSize ? Visibility.Visible : Visibility.Collapsed;
+            HistoryEmpty.Text = query.Length == 0 ? "还没有查词记录" : "找不到匹配的历史记录";
+        }
+        catch (Exception ex)
+        {
+            if (request != _historyRequest) return;
+            HistoryEmpty.Text = "读取历史失败";
+            MoreHistory.Visibility = Visibility.Visible;
+            System.Windows.MessageBox.Show(this, ex.Message, "读取查词历史失败");
+        }
+        finally
+        {
+            if (request == _historyRequest) MoreHistory.IsEnabled = true;
         }
     }
 
@@ -111,10 +159,10 @@ public partial class NotebookWindow : Window
         if (_narrowDetailsOpen) BackToListButton.Focus();
     }
 
-    private async Task ShowSelectionAsync()
+    private async Task ShowSelectionAsync(bool retry = false)
     {
         var word = SelectedWord();
-        if (_detailWord == word)
+        if (!retry && _detailWord == word)
         {
             ApplyNotebookLayout();
             return;
@@ -131,7 +179,8 @@ public partial class NotebookWindow : Window
         NotebookDetailBody.Children.Clear();
         try
         {
-            var entry = _dictionary is null ? null : (await _dictionary.LookupAsync(word)).Entry;
+            var result = _dictionary is null ? null : await _dictionary.LookupAsync(word, retryOpening: retry);
+            var entry = result?.Entry;
             var examples = await _store.GetExamplesAsync(word);
             if (request != _detailRequest) return;
 
@@ -145,6 +194,8 @@ public partial class NotebookWindow : Window
                 {
                     Text = entry.Translation, TextWrapping = TextWrapping.Wrap, FontSize = 15
                 });
+            else
+                AddDetailRetry(result is null || result.Error is not null ? "暂时无法读取词库" : "内置词库暂无这个词的释义");
             foreach (var example in examples)
                 NotebookDetailBody.Children.Add(ExampleText(example));
         }
@@ -152,8 +203,16 @@ public partial class NotebookWindow : Window
         {
             if (request != _detailRequest) return;
             Interop.FileLog.Write($"读取单词详情失败：{ex.Message}");
-            NotebookDetailBody.Children.Add(new TextBlock { Text = "暂时无法读取详情", FontSize = 13 });
+            AddDetailRetry("暂时无法读取详情");
         }
+    }
+
+    private void AddDetailRetry(string message)
+    {
+        NotebookDetailBody.Children.Add(new TextBlock { Text = message, FontSize = 13, TextWrapping = TextWrapping.Wrap });
+        var retry = new Button { Content = "重试", HorizontalAlignment = System.Windows.HorizontalAlignment.Left };
+        retry.Click += async (_, _) => await ShowSelectionAsync(retry: true);
+        NotebookDetailBody.Children.Add(retry);
     }
 
     private void ApplyNotebookLayout()
@@ -210,20 +269,18 @@ public partial class NotebookWindow : Window
             var words = await _store.GetReviewWordsAsync();
             if (!IsLoaded) return;
             ReviewContent.Children.Clear();
-            if (words.Count == 0)
-                ReviewContent.Children.Add(new TextBlock
-                {
-                    Text = "最近七天在不同日期主动查过的词会出现在这里。", TextWrapping = TextWrapping.Wrap
-                });
             foreach (var word in words)
             {
                 var examples = await _store.GetExamplesAsync(word);
                 var example = examples.FirstOrDefault();
-                var meaning = example?.Meaning ?? _dictionary?.Lookup(word).Entry?.Translation;
+                var lookup = example is null && _dictionary is not null ? await _dictionary.LookupAsync(word) : null;
+                if (lookup?.Error is { } error) throw error;
+                var card = ReviewCard.Create(word, example, lookup?.Entry?.Translation);
+                if (card is null) continue;
                 if (!IsLoaded) return;
                 ReviewContent.Children.Add(new TextBlock
                 {
-                    Text = example?.Prompt ?? meaning ?? word, TextWrapping = TextWrapping.Wrap,
+                    Text = card.Prompt, TextWrapping = TextWrapping.Wrap,
                     Margin = new Thickness(0, 8, 0, 0)
                 });
                 var answer = new Button
@@ -235,13 +292,18 @@ public partial class NotebookWindow : Window
                 var revealed = new TextBlock { TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed, FontSize = 15 };
                 answer.Click += (_, _) =>
                 {
-                    revealed.Text = example is null ? word : $"{word} · {meaning}";
+                    revealed.Text = card.Answer;
                     revealed.Visibility = Visibility.Visible;
                     answer.IsEnabled = false;
                 };
                 ReviewContent.Children.Add(answer);
                 ReviewContent.Children.Add(revealed);
             }
+            if (ReviewContent.Children.Count == 0)
+                ReviewContent.Children.Add(new TextBlock
+                {
+                    Text = "最近七天在不同日期主动查过、且有释义或例句的词会出现在这里。", TextWrapping = TextWrapping.Wrap
+                });
             NotebookWorkspace.Visibility = Visibility.Collapsed;
             ReviewSurface.Visibility = Visibility.Visible;
             ReviewButton.Visibility = Visibility.Collapsed;

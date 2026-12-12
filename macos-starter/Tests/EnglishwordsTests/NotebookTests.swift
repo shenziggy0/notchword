@@ -111,3 +111,80 @@ func manualSearchReview() async throws {
     }
     #expect(try await store.reviewWords(now: today, calendar: calendar) == ["abandon"])
 }
+
+@Test("历史搜索覆盖首屏以外的记录，同秒翻页不重复")
+@MainActor
+func notebookHistoryPaging() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let store = NotebookStore(url: folder.appendingPathComponent("user.sqlite"))
+    let now = Date.now
+    try await store.recordLookup(word: "believe", source: "100%_词库", trigger: .hotkey, date: now)
+    for _ in 0..<201 {
+        try await store.recordLookup(word: "run", source: "内置词库", trigger: .hotkey, date: now)
+    }
+    let model = NotebookModel(store: store)
+    await model.loadHistory()
+    #expect(model.history.count == 200 && model.moreHistory)
+    try await store.recordLookup(word: "apple", source: "内置词库", trigger: .hotkey, date: now)
+    await model.loadHistory(append: true)
+    #expect(Set(model.history.map(\.id)).count == 202)
+    #expect(model.history.last?.word == "believe")
+    #expect(!model.moreHistory)
+    for query in [" BeLie ", "%_"] {
+        model.historySearch = query
+        await model.loadHistory()
+        #expect(model.history.map(\.word) == ["believe"])
+    }
+}
+
+@Test("按本地午夜统计夏令时切换日，不把相邻日期算进去", arguments: ["2026-03-08", "2026-11-01"])
+func notebookDST(day: String) async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let store = NotebookStore(url: folder.appendingPathComponent("user.sqlite"))
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = try #require(TimeZone(identifier: "America/New_York"))
+    let noon = try #require(ISO8601DateFormatter().date(from: day + "T16:00:00Z"))
+    let start = calendar.startOfDay(for: noon)
+    let end = try #require(calendar.date(byAdding: .day, value: 1, to: start))
+    #expect(end.timeIntervalSince(start) != 86400)
+    for date in [start.addingTimeInterval(-1), start, end.addingTimeInterval(-1), end] {
+        try await store.recordLookup(word: "believe", source: "内置词库", trigger: .hotkey, date: date)
+    }
+    let stats = try await store.stats(now: noon, calendar: calendar)
+    #expect(stats.daily.map(\.count) == [0, 0, 0, 0, 0, 1, 2])
+    #expect(stats.total == 4)
+}
+
+@Test("复习跳过缺少释义和例句的词，词库读取错误可重新加载")
+@MainActor
+func notebookReviewWithoutClues() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let store = NotebookStore(url: folder.appendingPathComponent("user.sqlite"))
+    let model = NotebookModel(store: store)
+    let now = Date.now
+    let yesterday = try #require(Calendar.current.date(byAdding: .day, value: -1, to: now))
+    for word in ["believe", "zzzznoenglishentryzzzz"] {
+        for date in [now, yesterday] {
+            try await store.recordLookup(word: word, source: "内置词库", trigger: .hotkey, date: date)
+        }
+    }
+    let restored = folder.appendingPathComponent("missing.sqlite")
+    let dictionary = DictionaryStore(dictionaryURL: restored)
+    model.dictionary = dictionary
+    await model.startReview()
+    #expect(model.error != nil && !model.reviewStarted)
+    let resources = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent("Sources/Englishwords/Resources")
+    try FileManager.default.copyItem(at: resources.appendingPathComponent("dictionary.sqlite"), to: restored)
+    let entry = try await dictionary.lookupAsync("believe", retryOpening: true).get()
+    #expect(entry?.translation.contains("相信") == true)
+    #expect(try await dictionary.lookupAsync("zzzznoenglishentryzzzz").get() == nil)
+    await model.startReview()
+    #expect(model.error == nil && model.reviewStarted)
+    #expect(model.review.map(\.word) == ["believe"])
+    #expect(model.review.first?.prompt != "believe")
+}
