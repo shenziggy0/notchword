@@ -49,7 +49,7 @@
 | 平台 | 安装包 | 备注 |
 | --- | --- | --- |
 | macOS（Apple Silicon / Intel） | Universal DMG 或 PKG | 安装前退出旧版；安装后首次启动可能需要重新授权 |
-| Windows x64 | [v0.7.0 ZIP](https://github.com/shenziggy0/notchword/releases/download/v0.7.0/Englishwords-0.7.0-win-x64.zip) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
+| Windows x64 | [v0.8.0 ZIP](https://github.com/shenziggy0/notchword/releases/download/v0.8.0/Englishwords-0.8.0-win-x64.zip) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
 
 安装包附带 SHA-256 校验文件。macOS 需要 **macOS 15+** 和 Xcode Command Line Tools 才能从源码构建；Windows 构建使用 .NET 8。
 
