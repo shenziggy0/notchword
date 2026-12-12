@@ -13,7 +13,7 @@
 | 获取日期 | 2026-11-03 |
 | 许可 | MIT（仓库声明） |
 | 用途 | 词头、音标、中文释义、词性、考试标签、词频、屈折形式 |
-| 转换 | `scripts/build_dictionary.py`，仅保留单词语条，约 4.3 万条 |
+| 转换 | `scripts/build_dictionary.py`，完整保留有中文释义且拼写合规的单词，共 401,613 条 |
 
 ```
 MIT License
@@ -88,3 +88,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 macOS 与 Windows 应用共用 `Pronunciations/` 的美式英语真人录音。清单全局署名适用于首批素材，Copyright © 2004–2007 Dvortygirl，按 CC BY-SA 3.0 Unported 授权。[录音作者](https://commons.wikimedia.org/wiki/User:Dvortygirl) · [音频许可](https://creativecommons.org/licenses/by-sa/3.0/)
 
 同目录的 `manifest.json` 列出每个单词、文件和 Wikimedia Commons 原始页面。新增录音按照该条目的作者、来源与许可署名，包含 CC BY-SA 3.0、CC BY-SA 4.0、CC0 与公有领域授权。随包录音转为单声道 AAC（M4A），保留原始语音与时长。相同方式共享条款按各录音所列许可适用于对应的转码文件。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## 按需真人录音 — Wikimedia Commons
+
+用户主动点读时，应用可能播放并缓存 Wikimedia Commons 发布的美式英语录音 MP3 转码。作者、原始 Ogg 和适用许可均可通过播放状态中的「署名与许可」链接，在对应 `File:En-us-<word>.ogg` 页查看。缓存保存 Commons 提供的转码字节。例：[hello](https://commons.wikimedia.org/wiki/File:En-us-hello.ogg) · [walked](https://commons.wikimedia.org/wiki/File:En-us-walked.ogg) · [Commons 复用说明](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)

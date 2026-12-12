@@ -56,6 +56,7 @@ struct ResultView: View {
     @ResultViewState private var savingExample = false
     @ResultViewState private var exampleStatus = ""
     @ResultViewState private var savingInProgress = false
+    var pronunciationOwner: UUID? = nil
     var onBackToSubtitle: (() -> Void)? = nil
     var onOpenTranslationSettings: (() -> Void)? = nil
     var onHeightChanged: ((CGFloat) -> Void)? = nil
@@ -148,11 +149,8 @@ struct ResultView: View {
                     .help("返回字幕")
                 }
             }
-            if let word = pronunciationWord, let failure = speaker.failure(for: word) {
-                Text(failure)
-                    .font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
-                    .padding(.bottom, 8)
-            }
+            pronunciationStatus
+                .padding(.bottom, 4)
         }
         .padding(.leading, 15)
         .padding(.trailing, 8)
@@ -181,11 +179,46 @@ struct ResultView: View {
     }
 
     private var pronunciationWord: String? {
-        guard case .result(_, let result) = state, result.kind != .sentence else { return nil }
-        return result.title.isEmpty ? result.input : result.title
+        let request = state.request
+        switch state {
+        case .loading: return nil
+        case .result(_, let result):
+            guard result.kind == .word else { return nil }
+        default:
+            guard request.mode == .lookup else { return nil }
+        }
+        guard case .word(let normalized) = TextFilter.classify(request.text) else { return nil }
+        let edge = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: #""'“”‘’()[]{}.,!?;:「」『』【】《》"#))
+        return PronunciationAudio.playbackKey(request.text.trimmingCharacters(in: edge))
+            ?? PronunciationAudio.playbackKey(normalized)
+    }
+
+    private var pronunciationHeadword: String? {
+        guard let word = pronunciationWord, case .result(_, let result) = state,
+              let headword = PronunciationAudio.playbackKey(result.title), headword != word else { return nil }
+        return headword
+    }
+
+    private var pronunciationWords: [String] {
+        [pronunciationWord, pronunciationHeadword].compactMap { $0 }
+    }
+
+    @ViewBuilder
+    private var pronunciationStatus: some View {
+        if let status = pronunciationWords.compactMap({ speaker.status(for: $0) }).first {
+            Group {
+                if let credit = status.credit {
+                    Link(status.text + " · 署名与许可", destination: credit)
+                } else {
+                    Text(status.text).foregroundStyle(Lexicon.secondary)
+                }
+            }
+            .font(.system(size: 13))
+        }
     }
 
     private var compactTitle: String {
+        if let word = pronunciationWord { return word }
         switch state {
         case .loading: return "查询中…"
         case .result(_, let result):
@@ -198,7 +231,8 @@ struct ResultView: View {
 
     private var compactSubtitle: String {
         switch state {
-        case .loading(let request), .miss(let request): return request.text
+        case .loading(let request): return request.text
+        case .miss(let request): return pronunciationWord == nil ? request.text : "未收录"
         case .result(_, let result): return firstLine(result.body)
         case .failure(_, let message), .languagePackRequired(_, let message): return firstLine(message)
         }
@@ -298,50 +332,72 @@ struct ResultView: View {
         .padding(.top, 14)
     }
 
-    private func pronunciationButton(_ word: String) -> some View {
-        let speaking = speaker.playingWord == word
-        let label = speaking ? "停止播放" : "播放真人发音"
-        return Button {
-            speaker.speak(word)
-        } label: {
-            LexiconIcon(speaking ? .stop : .volume, size: 17)
+    private func pronunciationButton(_ word: String, isHeadword: Bool = false) -> some View {
+        let speaking = speaker.isPlaying(word, owner: pronunciationOwner)
+        let label = (speaking ? "停止播放" : "播放") + (isHeadword ? "词头 " : "发音 ") + word
+        let readings = speaker.readings(for: word)
+        return HStack(spacing: 2) {
+            Button {
+                if speaking { speaker.stop(owner: pronunciationOwner) }
+                else { speaker.speak(word, owner: pronunciationOwner) }
+            } label: {
+                LexiconIcon(speaking ? .stop : .volume, size: 17)
+            }
+            .buttonStyle(LexiconIconButtonStyle(active: speaking))
+            .help(label)
+            .accessibilityLabel(label)
+            .accessibilityValue(speaker.status(for: word)?.text ?? "")
+            .accessibilityFocused($accessibilityFocus, equals: isHeadword ? .input : .speech)
+
+            if !readings.isEmpty {
+                Menu {
+                    ForEach(readings) { reading in
+                        Button("/\(reading.ipa)/ \(reading.label)") {
+                            speaker.speak(word, reading: reading, owner: pronunciationOwner)
+                        }
+                    }
+                } label: {
+                    Image(systemName: "chevron.down").font(.system(size: 10))
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .accessibilityLabel("选择 \(word) 的读音")
+                .help("选择 \(word) 的读音")
+            }
         }
-        .buttonStyle(LexiconIconButtonStyle(active: speaking))
-        .help(label)
-        .accessibilityLabel(label)
-        .accessibilityFocused($accessibilityFocus, equals: .speech)
     }
 
     private func header(_ result: LookupResult) -> some View {
-        let title = result.title.isEmpty ? result.input : result.title
+        let title = pronunciationWord ?? (result.title.isEmpty ? result.input : result.title)
+        let phonetic = [Self.displayPhonetic(result.phonetic), result.pos].filter { !$0.isEmpty }.joined(separator: "  ·  ")
         return VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .top, spacing: 6) {
+            HStack(alignment: .center, spacing: 6) {
                 Text(title)
                     .font(.system(size: headwordSize, weight: .semibold))
                     .foregroundStyle(Lexicon.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityFocused($accessibilityFocus, equals: .heading)
-                pronunciationButton(title)
+                if let word = pronunciationWord { pronunciationButton(word) }
+                Spacer(minLength: 0)
                 if state.request.trigger != .example, let notebook, let word = result.notebookWord {
                     NotebookStar(model: notebook, word: word)
                         .accessibilityFocused($accessibilityFocus, equals: .favorite)
                 }
             }
-            if let failure = speaker.failure(for: title) {
-                Text(failure).font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 5) {
+                if let headword = pronunciationHeadword {
+                    Text("原形 \(headword)").fontWeight(.semibold)
+                    pronunciationButton(headword, isHeadword: true)
+                }
+                if !phonetic.isEmpty {
+                    Text(phonetic)
+                        .accessibilityFocused($accessibilityFocus, equals: .phonetic)
+                }
             }
-            if !result.phonetic.isEmpty || !result.pos.isEmpty {
-                Text([Self.displayPhonetic(result.phonetic), result.pos].filter { !$0.isEmpty }.joined(separator: "  ·  "))
-                    .font(.system(size: 15)).foregroundStyle(Lexicon.secondary)
-                    .accessibilityFocused($accessibilityFocus, equals: .phonetic)
-            }
-            if !result.input.isEmpty, result.input != title.lowercased() {
-                Text("查询 \(result.input)").font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
-                    .accessibilityFocused($accessibilityFocus, equals: .input)
-            }
+            .font(.system(size: 15)).foregroundStyle(Lexicon.secondary)
+            pronunciationStatus
             if !result.tags.isEmpty {
                 Text(result.tags.joined(separator: " · "))
                     .font(.system(size: 13)).foregroundStyle(Lexicon.secondary)
@@ -487,6 +543,14 @@ struct ResultView: View {
             Text(message).font(.body).foregroundStyle(Lexicon.secondary)
                 .lineSpacing(3).fixedSize(horizontal: false, vertical: true).padding(.top, 9)
                 .accessibilityFocused($accessibilityFocus, equals: .definition)
+            if let word = pronunciationWord {
+                HStack(spacing: 6) {
+                    Text(word).font(.callout.weight(.semibold))
+                    pronunciationButton(word)
+                    pronunciationStatus
+                }
+                .padding(.top, 4)
+            }
             if let settingsAction {
                 Button(action: settingsAction) {
                     Label("打开翻译设置", systemImage: "gearshape")

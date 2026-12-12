@@ -45,14 +45,22 @@
                                 <CheckBox Style="{StaticResource SwitchRow}" x:Name="AutoHideToggle" Content="自动收起查词面板" Checked="GeneralOption_Changed" Unchecked="GeneralOption_Changed"/>
                             </StackPanel>
                         </Border>
-                        <TextBlock Style="{StaticResource GroupTitle}" Text="真人发音" Margin="6,16,0,7"/>
+                        <TextBlock Style="{StaticResource GroupTitle}" Text="发音" Margin="6,16,0,7"/>
                         <Border Style="{StaticResource ContentCard}">
                             <StackPanel>
-                                <DockPanel>
-                                    <Button x:Name="PronunciationPreview" DockPanel.Dock="Right" Content="试听 apple"
-                                            Margin="12,0,0,0" Click="PronunciationPreview_Click"/>
-                                    <TextBlock Text="美式英语录音" VerticalAlignment="Center"/>
-                                </DockPanel>
+                                <CheckBox x:Name="PronunciationOnlineToggle" Style="{StaticResource SwitchRow}"
+                                          Content="联网获取真人录音" Checked="PronunciationOnline_Changed" Unchecked="PronunciationOnline_Changed"/>
+                                <TextBlock Text="仅点读时向 Wikimedia Commons 请求当前英语单词。录音缺失时使用系统英语语音。"
+                                           TextWrapping="Wrap" Margin="0,8,0,8" Foreground="{DynamicResource SecondaryBrush}"/>
+                                <WrapPanel>
+                                    <Button x:Name="PronunciationPreview" Content="试听 apple" Tag="apple"
+                                            Margin="0,0,8,0" Click="PronunciationPreview_Click"/>
+                                    <Button x:Name="PronunciationFormPreview" Content="试听 walked" Tag="walked"
+                                            Margin="0,0,8,0" Click="PronunciationPreview_Click"/>
+                                    <Button Content="清除发音缓存" Click="PronunciationClear_Click"/>
+                                </WrapPanel>
+                                <Button x:Name="PronunciationCredit" Content="署名与许可" HorizontalAlignment="Left"
+                                        Visibility="Collapsed" Click="PronunciationCredit_Click"/>
                                 <TextBlock x:Name="PronunciationStatus" Visibility="Collapsed" Margin="0,8,0,0"
                                            Foreground="{DynamicResource SecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
                             </StackPanel>

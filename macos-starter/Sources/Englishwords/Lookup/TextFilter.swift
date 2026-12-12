@@ -154,7 +154,7 @@ enum TextFilter {
         }
         while word.hasPrefix("'") || word.hasPrefix("’") || word.hasPrefix("-") { word.removeFirst() }
         while word.hasSuffix("'") || word.hasSuffix("’") || word.hasSuffix("-") { word.removeLast() }
-        return word
+        return word.replacingOccurrences(of: "’", with: "'")
     }
 
     // MARK: - 私有

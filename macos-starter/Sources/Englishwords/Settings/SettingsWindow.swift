@@ -310,7 +310,7 @@ final class SettingsModel: ObservableObject {
 
 fileprivate enum SettingsPane: String, CaseIterable, Identifiable {
     case general = "通用", lookup = "取词", dictionaries = "词典", translation = "翻译"
-    case subtitles = "字幕", speech = "真人发音", rules = "应用规则", about = "关于"
+    case subtitles = "字幕", speech = "发音", rules = "应用规则", about = "关于"
 
     var id: Self { self }
     var symbol: String {
@@ -329,6 +329,7 @@ fileprivate enum SettingsPane: String, CaseIterable, Identifiable {
 
 struct SettingsView: View {
     @ObservedObject private var speaker = Speaker.shared
+    @State private var pronunciationCacheStatus = ""
 
     @ObservedObject var preferences: Preferences
     @ObservedObject var model: SettingsModel
@@ -569,23 +570,31 @@ struct SettingsView: View {
     }
 
     private var speechSection: some View {
-        let previewWord = "apple"
-        let playingPreview = speaker.playingWord == previewWord
-        return Section {
-            LabeledContent("美式英语录音") {
-                Button {
-                    speaker.speak(previewWord)
-                } label: {
-                    Label(playingPreview ? "停止试听" : "试听 apple",
-                          systemImage: playingPreview ? "stop.fill" : "speaker.wave.2")
+        Section {
+            Toggle("联网获取真人录音", isOn: Binding(get: { speaker.onlineEnabled }, set: speaker.setOnline))
+            ForEach(["apple", "walked"], id: \.self) { word in
+                let playing = speaker.isPlaying(word)
+                LabeledContent(speaker.status(for: word)?.text ?? word) {
+                    Button {
+                        speaker.speak(word)
+                    } label: {
+                        Label(playing ? "停止试听 \(word)" : "试听 \(word)",
+                              systemImage: playing ? "stop.fill" : "speaker.wave.2")
+                    }
+                    .controlSize(.large)
                 }
-                .controlSize(.large)
+                if let credit = speaker.status(for: word)?.credit {
+                    Link("查看 \(word) 的署名与许可", destination: credit)
+                }
             }
-            if let failure = speaker.failure(for: previewWord) {
-                Text(failure).foregroundStyle(Lexicon.secondary)
+            Button("清除发音缓存") {
+                pronunciationCacheStatus = speaker.clearCache() ? "已清除发音缓存" : "无法清除发音缓存"
+            }
+            if !pronunciationCacheStatus.isEmpty {
+                Text(pronunciationCacheStatus).foregroundStyle(Lexicon.secondary)
             }
         } footer: {
-            Text("单词发音可离线播放。查到未收录录音的单词时，查词面板会提示。")
+            Text("仅点读时向 Wikimedia Commons 请求当前英语单词。录音缺失时使用系统英语语音。")
         }
     }
 

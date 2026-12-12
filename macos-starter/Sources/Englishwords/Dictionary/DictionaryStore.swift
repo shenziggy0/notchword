@@ -184,7 +184,8 @@ final class DictionaryStore: @unchecked Sendable {
             SELECT m.word, m.gloss, m.line_no, w.translation
             FROM matches m JOIN words w ON w.word = m.word
             WHERE m.rank = 1
-            ORDER BY m.prefix_match, m.sense_order,
+            ORDER BY CASE WHEN (w.frq BETWEEN 1 AND 60000 OR w.tag <> '') THEN 0 ELSE 1 END,
+                     m.prefix_match, m.sense_order,
                      CASE WHEN w.frq > 0 THEN w.frq ELSE 2147483647 END, m.word
             LIMIT 8
             """)
@@ -219,36 +220,51 @@ final class DictionaryStore: @unchecked Sendable {
         let bytes = Array(word.utf8)
         // 最后一个 ASCII 字节加一，得到所有以该输入开头的词头的查询上界。
         let upperBound = String(decoding: bytes.dropLast() + [bytes[bytes.count - 1] + 1], as: UTF8.self)
-        let ranking = "CASE WHEN frq > 0 THEN frq ELSE 2147483647 END"
+        let rank = """
+            (CASE WHEN (frq BETWEEN 1 AND 60000 OR tag <> '') THEN 0 ELSE 2147483648 END)
+            + (CASE WHEN frq > 0 THEN frq ELSE 2147483647 END)
+            """
+        var suggestions: [EnglishSuggestion] = []
+        let resolved = try findEntry(word)
+        if let resolved {
+            suggestions.append(Self.suggestion(resolved.word, resolved))
+            if resolved.word != word { suggestions.append(Self.suggestion(word, resolved)) }
+        }
         let prefixes = try readSuggestionWords(db, """
-            SELECT word, \(ranking) FROM words
-            WHERE word >= ?1 AND word < ?2 OR word = (SELECT lemma FROM forms WHERE form = ?1)
-            ORDER BY CASE WHEN word = ?1 THEN 0
-                          WHEN word = (SELECT lemma FROM forms WHERE form = ?1) THEN 1
-                          ELSE 2 END, \(ranking), word
-            LIMIT 8
+            SELECT word, \(rank) FROM words
+            WHERE word >= ?1 AND word < ?2 AND word <> ?1
+              AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
+            ORDER BY 2, word LIMIT 8
             """, arguments: [word, upperBound])
-        var words = prefixes.map(\.word)
-        if word.count >= 3, words.count < limit {
-            let variants = Self.singleEditVariants(of: word).subtracting(words).sorted()
-            var matches: [(word: String, rank: Int)] = []
+        var matches = prefixes.map { ($0.word, $0.rank, false) }
+        if word.count >= 3, suggestions.count + prefixes.filter({ $0.rank < 2147483648 }).count < limit {
+            let excluded = suggestions.map(\.word) + prefixes.map(\.word) + [word]
+            let variants = Self.singleEditVariants(of: word).subtracting(excluded).sorted()
             for start in stride(from: 0, to: variants.count, by: 200) {
                 if cancelled.withLock({ $0 }) { throw CancellationError() }
                 let batch = Array(variants[start..<min(start + 200, variants.count)])
                 let bindings = Array(repeating: "?", count: batch.count).joined(separator: ",")
                 matches += try readSuggestionWords(db, """
-                    SELECT word, \(ranking) FROM words WHERE word IN (\(bindings))
+                    SELECT word, \(rank) FROM words WHERE word IN (\(bindings))
+                    AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
                     ORDER BY 2, word LIMIT 8
-                    """, arguments: batch)
-            }
-            let closest = matches.sorted { ($0.rank, $0.word) < ($1.rank, $1.word) }
-            words += closest.prefix(limit - words.count).map(\.word)
-        }
-        return try words.compactMap { headword in
-            try queryWord(db, headword).map { entry in
-                EnglishSuggestion(word: headword, summary: entry.translation.split(separator: "\n").first.map(String.init) ?? "")
+                    """, arguments: batch).map { ($0.word, $0.rank, true) }
             }
         }
+        let excluded = Set(suggestions.map(\.word))
+        let sorted = matches.filter { !excluded.contains($0.0) }.sorted { left, right in
+            let leftTier = (left.1 >= 2147483648 ? 2 : 0) + (left.2 ? 1 : 0)
+            let rightTier = (right.1 >= 2147483648 ? 2 : 0) + (right.2 ? 1 : 0)
+            return (leftTier, left.1, left.0) < (rightTier, right.1, right.0)
+        }
+        for (candidate, _, _) in sorted.prefix(limit - suggestions.count) {
+            if let entry = try queryWord(db, candidate) { suggestions.append(Self.suggestion(candidate, entry)) }
+        }
+        return suggestions
+    }
+
+    private static func suggestion(_ word: String, _ entry: Entry) -> EnglishSuggestion {
+        EnglishSuggestion(word: word, summary: entry.translation.split(separator: "\n").first.map(String.init) ?? "")
     }
 
     private func readSuggestionWords(_ db: OpaquePointer, _ sql: String, arguments: [String]) throws
@@ -427,9 +443,13 @@ final class DictionaryStore: @unchecked Sendable {
             while sqlite3_step(stmt) == SQLITE_ROW {
                 let lemma = String(cString: sqlite3_column_text(stmt, 0))
                 let kinds = Set(String(cString: sqlite3_column_text(stmt, 1)).split(separator: ","))
+                let gloss = String(cString: sqlite3_column_text(stmt, 2))
+                if kinds.contains("x") {
+                    hints.append("\(lemma) 的独立义项 · \(gloss)")
+                    continue
+                }
                 let type = kinds.contains("d") && kinds.contains("p") ? "过去式／过去分词" :
                     kinds == ["d"] ? "过去式" : kinds == ["p"] ? "过去分词" : "词形"
-                let gloss = String(cString: sqlite3_column_text(stmt, 2))
                 hints.append("\(lemma) 的\(type) · \(gloss)")
             }
             return hints

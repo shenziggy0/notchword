@@ -47,10 +47,18 @@ enum AppResources {
 
         private let directory: URL
         private let manifest: Manifest
+        let readings: [String: [PronunciationReading]]
 
         init(manifestURL: URL) throws {
             directory = manifestURL.deletingLastPathComponent()
-            manifest = try JSONDecoder().decode(Manifest.self, from: Data(contentsOf: manifestURL))
+            let decoder = JSONDecoder()
+            manifest = try decoder.decode(Manifest.self, from: Data(contentsOf: manifestURL))
+            if let data = try? Data(contentsOf: directory.appendingPathComponent("readings.json")),
+               let decoded = try? decoder.decode([String: [PronunciationReading]].self, from: data) {
+                readings = decoded
+            } else {
+                readings = [:]
+            }
         }
 
         func unavailableReason(for word: String) -> UnavailableReason? {
@@ -68,6 +76,12 @@ enum AppResources {
             let url = directory.appendingPathComponent(recording.file)
             return FileManager.default.fileExists(atPath: url.path) ? url : nil
         }
+    }
+
+    struct PronunciationReading: Decodable, Identifiable {
+        let label: String
+        let ipa: String
+        var id: String { ipa }
     }
 
     static let pronunciationCatalog: PronunciationCatalog? = {

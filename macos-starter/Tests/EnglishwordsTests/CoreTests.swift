@@ -231,7 +231,9 @@ struct DictionaryLookupTests {
         let store = DictionaryStore(dictionaryURL: repositoryResources.appendingPathComponent("dictionary.sqlite"),
                                     wordpartsURL: nil)
         #expect(try await store.suggestEnglish("APPLE").first?.word == "apple")
-        #expect(try await store.suggestEnglish("abandoning").first?.word == "abandon")
+        #expect(try await store.suggestEnglish("abandoning").prefix(2).map(\.word) == ["abandon", "abandoning"])
+        #expect(try await store.suggestEnglish("aplpe").first?.word == "apple")
+        #expect(try await store.suggestEnglish("finbacks").prefix(2).map(\.word) == ["finback", "finbacks"])
         for input in ["appl", "aplpe", "aple", "appple", "applr"] {
             let matches = try await store.suggestEnglish(input)
             #expect(matches.contains { $0.word == "apple" && !$0.summary.isEmpty }, Comment(rawValue: input))
@@ -240,6 +242,24 @@ struct DictionaryLookupTests {
         }
         #expect(try await store.suggestEnglish("xp").allSatisfy { $0.word.hasPrefix("xp") })
         #expect(try await store.suggestEnglish("apple pie").isEmpty)
+    }
+
+    @Test("完整词库保留英美拼写、专业词和单步屈折")
+    func fullDictionary() async throws {
+        let store = DictionaryStore(dictionaryURL: repositoryResources.appendingPathComponent("dictionary.sqlite"),
+                                    wordpartsURL: repositoryResources.appendingPathComponent("wordparts.sqlite"))
+        for (input, headword) in [("characterised", "characterise"), ("characterized", "characterize"),
+                                  ("finbacks", "finback"), ("founded", "found"), ("roses", "rose"),
+                                  ("foiled", "foiled"), ("walked", "walk"), ("finback", "finback"),
+                                  ("characterises", "characterise"), ("characterising", "characterise"), ("cas", "cas")] {
+            #expect(try store.lookup(input).get()?.word == headword, Comment(rawValue: input))
+        }
+        #expect(try store.lookup("finback").get()?.translation.contains("长须鲸") == true)
+        #expect(try await store.searchChineseAsync("长须鲸").contains { $0.word == "finback" })
+        #expect(store.readingHints(for: "foiled", excluding: "foiled").contains { $0.contains("挫败、阻止") })
+        #expect(store.readingHints(for: "glasses", excluding: "glass").contains { $0.contains("眼镜") })
+        #expect(store.readingHints(for: "flies", excluding: "fly").contains { $0.contains("裤子前面的开口") })
+        #expect(store.morphology("walked")?.segments.map(\.label) == store.morphology("walk")?.segments.map(\.label))
     }
 
     @Test("随包词库按完整释义和义项顺序反查")
@@ -315,45 +335,108 @@ struct DictionaryLookupTests {
     }
 }
 
-@Test("真人录音可由系统播放器打开，多音词提示需区分读音")
+@Test("随包真人录音全部可解码，多音词有成对的读法")
 @MainActor
 func bundledPronunciationDecodes() throws {
     let manifest = repositoryResources.appendingPathComponent("Pronunciations/manifest.json")
     let catalog = try AppResources.PronunciationCatalog(manifestURL: manifest)
-    for word in ["apple", "abandon", "photograph", "photography", "the"] {
+    let index = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: manifest)) as? [String: Any])
+    let recordings = try #require(index["recordings"] as? [String: Any])
+    #expect(recordings.count == 1101)
+    for word in recordings.keys {
         let url = try #require(catalog.url(for: word))
-        let recording = try AVAudioPlayer(contentsOf: url)
-        #expect(recording.duration > 0.2)
-    }
-    #expect(catalog.url(for: "record") == nil)
-    #expect(catalog.unavailableReason(for: "record") == .ambiguous)
-    #expect(catalog.unavailableReason(for: "zzzzword") == .missing)
-    let speaker = Speaker(catalog: catalog)
-    speaker.speak("record")
-    #expect(speaker.playingWord == nil)
-    #expect(speaker.failure(for: "record") == "需区分读音")
-    speaker.speak("zzzzword")
-    #expect(speaker.failure(for: "zzzzword") == "暂无真人发音")
-    // CI 环境未必有输出设备，在有设备的实机上显式执行播放分支。
-    if ProcessInfo.processInfo.environment["EW_TEST_AUDIO_OUTPUT"] == "1" {
-        speaker.speak("apple")
-        #expect(speaker.playingWord == "apple")
-        speaker.speak("the")
-        #expect(speaker.playingWord == "the")
-        speaker.speak("the")
-        #expect(speaker.playingWord == nil)
+        do {
+            let file = try AVAudioFile(forReading: url, commonFormat: .pcmFormatInt16, interleaved: true)
+            let buffer = try #require(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: 256))
+            try file.read(into: buffer)
+            #expect(buffer.frameLength > 0, Comment(rawValue: word))
+        } catch {
+            Issue.record("无法解码 \(word): \(error)")
+        }
     }
 
-    let brokenDirectory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-    try FileManager.default.createDirectory(at: brokenDirectory, withIntermediateDirectories: true)
-    defer { try? FileManager.default.removeItem(at: brokenDirectory) }
-    let brokenManifest = brokenDirectory.appendingPathComponent("manifest.json")
-    try FileManager.default.copyItem(at: manifest, to: brokenManifest)
-    try Data("invalid recording".utf8).write(to: brokenDirectory.appendingPathComponent("apple.m4a"))
-    let brokenSpeaker = Speaker(catalog: try AppResources.PronunciationCatalog(manifestURL: brokenManifest))
+    let ambiguous = try #require(index["ambiguousWords"] as? [String])
+    #expect(Set(ambiguous) == Set(catalog.readings.keys))
+    for word in ambiguous {
+        #expect(catalog.url(for: word) == nil)
+        #expect(Set(catalog.readings[word, default: []].map(\.ipa)).count == 2)
+    }
+}
+
+@Test("Wikimedia 只请求合法英语单词并保留署名地址")
+func commonsPronunciationURLs() {
+    let urls = PronunciationAudio.urls(for: "HELLO")
+    #expect(urls?.audio.absoluteString == "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/52/En-us-hello.ogg/En-us-hello.ogg.mp3")
+    #expect(urls?.credit.absoluteString == "https://commons.wikimedia.org/wiki/File:En-us-hello.ogg")
+    #expect(PronunciationAudio.urls(for: "don’t")?.audio == PronunciationAudio.urls(for: "don't")?.audio)
+    #expect(PronunciationAudio.urls(for: "naïve") == nil)
+    #expect(PronunciationAudio.playbackKey("naïve") == "naïve")
+    for input in ["walk here", "apple/../../private", "foo@example.com", "a?key=secret", "长须鲸"] {
+        #expect(PronunciationAudio.urls(for: input) == nil)
+    }
+}
+
+@Test("损坏录音和缺音均可回退系统英语，切换或同词再点可停止")
+@MainActor
+func pronunciationFallback() throws {
+    guard ProcessInfo.processInfo.environment["EW_TEST_AUDIO_OUTPUT"] == "1" else { return }
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    let defaultsName = "Englishwords.Tests.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: defaultsName))
+    defaults.set(false, forKey: "pronunciation.online")
+    defer {
+        defaults.removePersistentDomain(forName: defaultsName)
+        try? FileManager.default.removeItem(at: folder)
+    }
+    let catalogURL = repositoryResources.appendingPathComponent("Pronunciations/manifest.json")
+    let speaker = Speaker(catalog: try AppResources.PronunciationCatalog(manifestURL: catalogURL), defaults: defaults,
+                          audio: PronunciationAudio(directory: folder.appendingPathComponent("cache")))
+    defer { speaker.stop() }
+    speaker.speak("apple")
+    #expect(speaker.source == .bundled)
+    speaker.speak("walked")
+    #expect(speaker.source == .system)
+    #expect(speaker.playingWord == "walked")
+    speaker.speak("walked")
+    #expect(speaker.playingWord == nil)
+    speaker.speak("finback")
+    #expect(speaker.source == .system)
+    let panelOwner = UUID()
+    speaker.stop(owner: panelOwner)
+    #expect(speaker.isPlaying("finback"))
+    speaker.speak("finback", owner: panelOwner)
+    #expect(speaker.isPlaying("finback", owner: panelOwner))
+    speaker.stop(owner: panelOwner)
+    #expect(speaker.playingWord == nil)
+    let read = speaker.readings(for: "read")
+    try #require(read.count == 2)
+    speaker.speak("read", reading: read[0])
+    #expect(speaker.activeIPA == "ɹiːd")
+    speaker.speak("read", reading: read[1])
+    #expect(speaker.activeIPA == "ɹɛd")
+    speaker.speak("read", reading: read[1])
+    #expect(speaker.playingWord == nil)
+
+    if let remoteFile = ProcessInfo.processInfo.environment["EW_TEST_COMMONS_MP3"] {
+        let remote = try Data(contentsOf: URL(fileURLWithPath: remoteFile))
+        let audio = PronunciationAudio(directory: folder.appendingPathComponent("cache"))
+        audio.save(remote, for: "walked")
+        speaker.speak("walked")
+        #expect(speaker.source == .commons)
+        #expect(speaker.status(for: "walked")?.credit?.host == "commons.wikimedia.org")
+        #expect(speaker.clearCache())
+        #expect(audio.cached("walked") == nil)
+    }
+
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    let brokenManifest = folder.appendingPathComponent("manifest.json")
+    try FileManager.default.copyItem(at: catalogURL, to: brokenManifest)
+    try Data("invalid recording".utf8).write(to: folder.appendingPathComponent("apple.m4a"))
+    let brokenSpeaker = Speaker(catalog: try AppResources.PronunciationCatalog(manifestURL: brokenManifest),
+                               defaults: defaults, audio: PronunciationAudio(directory: folder))
     brokenSpeaker.speak("apple")
-    #expect(brokenSpeaker.failure(for: "apple") == "录音播放失败")
-    #expect(brokenSpeaker.playingWord == nil)
+    #expect(brokenSpeaker.source == .system)
+    brokenSpeaker.stop()
 }
 
 @Test("手动搜索保留原文，方向键确认候选")

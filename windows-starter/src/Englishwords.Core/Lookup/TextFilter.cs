@@ -184,7 +184,7 @@ public static partial class TextFilter
             word = word[..^2];
         }
 
-        return word.Trim('\'', '’', '-');
+        return word.Trim('\'', '’', '-').Replace('’', '\'');
     }
 
     /// <summary>

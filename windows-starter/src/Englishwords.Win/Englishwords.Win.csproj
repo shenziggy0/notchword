@@ -11,6 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="System.Speech" Version="8.0.0" />
     <PackageReference Include="System.Drawing.Common" Version="8.0.10" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
   </ItemGroup>
@@ -27,7 +28,7 @@
     <Content Include="..\..\..\macos-starter\Sources\Englishwords\Resources\wordparts.sqlite"
              Link="Resources\wordparts.sqlite"
              CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="..\..\..\macos-starter\Sources\Englishwords\Resources\Pronunciations\*.m4a;..\..\..\macos-starter\Sources\Englishwords\Resources\Pronunciations\manifest.json"
+    <Content Include="..\..\..\macos-starter\Sources\Englishwords\Resources\Pronunciations\*.m4a;..\..\..\macos-starter\Sources\Englishwords\Resources\Pronunciations\*.json"
              Link="Resources\Pronunciations\%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Resource Include="..\..\..\macos-starter\Sources\Englishwords\Resources\lucide.ttf" Link="Assets\lucide.ttf" />

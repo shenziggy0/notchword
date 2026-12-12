@@ -1,0 +1,21 @@
+{
+  "address": [{"label":"名词（地址）","ipa":"ˈædɹɛs"},{"label":"动词（致辞）","ipa":"əˈdɹɛs"}],
+  "affect": [{"label":"动词（影响）","ipa":"əˈfɛkt"},{"label":"名词（情感表现）","ipa":"ˈæfɛkt"}],
+  "close": [{"label":"动词（关上）","ipa":"kloʊz"},{"label":"形容词（接近的）","ipa":"kloʊs"}],
+  "house": [{"label":"名词（房子）","ipa":"haʊs"},{"label":"动词（安置）","ipa":"haʊz"}],
+  "impact": [{"label":"名词（影响）","ipa":"ˈɪmpækt"},{"label":"动词（撞击）","ipa":"ɪmˈpækt"}],
+  "increase": [{"label":"动词（增加）","ipa":"ɪnˈkɹiːs"},{"label":"名词（增幅）","ipa":"ˈɪnkɹiːs"}],
+  "lead": [{"label":"动词（带领）","ipa":"liːd"},{"label":"名词（金属铅）","ipa":"lɛd"}],
+  "live": [{"label":"动词（居住）","ipa":"lɪv"},{"label":"形容词（现场直播的）","ipa":"laɪv"}],
+  "minute": [{"label":"名词（分钟）","ipa":"ˈmɪnɪt"},{"label":"形容词（微小的）","ipa":"maɪˈnuːt"}],
+  "mouth": [{"label":"名词（嘴）","ipa":"maʊθ"},{"label":"动词（做口型）","ipa":"maʊð"}],
+  "present": [{"label":"名词（礼物）","ipa":"ˈpɹɛzənt"},{"label":"动词（呈现）","ipa":"pɹɪˈzɛnt"}],
+  "produce": [{"label":"动词（生产）","ipa":"pɹəˈduːs"},{"label":"名词（农产品）","ipa":"ˈpɹoʊduːs"}],
+  "project": [{"label":"名词（项目）","ipa":"ˈpɹɑdʒɛkt"},{"label":"动词（投射）","ipa":"pɹəˈdʒɛkt"}],
+  "read": [{"label":"原形／现在时","ipa":"ɹiːd"},{"label":"过去式／过去分词","ipa":"ɹɛd"}],
+  "record": [{"label":"名词（记录）","ipa":"ˈɹɛkɚd"},{"label":"动词（录制）","ipa":"ɹɪˈkɔɹd"}],
+  "research": [{"label":"美式首音节重读","ipa":"ˈɹiːsɝtʃ"},{"label":"美式末音节重读","ipa":"ɹɪˈsɝtʃ"}],
+  "subject": [{"label":"名词（主题）","ipa":"ˈsʌbdʒɛkt"},{"label":"动词（使遭受）","ipa":"səbˈdʒɛkt"}],
+  "use": [{"label":"动词（使用）","ipa":"juːz"},{"label":"名词（用途）","ipa":"juːs"}],
+  "wind": [{"label":"名词（风）","ipa":"wɪnd"},{"label":"动词（缠绕）","ipa":"waɪnd"}]
+}

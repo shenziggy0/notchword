@@ -111,65 +111,64 @@ public sealed class DictionaryStore : IDisposable
         if (_openError is not null) throw _openError;
         if (_db is null) throw new DictionaryException(DictionaryErrorKind.Unavailable, "词库未打开");
 
-        // BINARY 排序下，将最后一个 ASCII 字母加一就是前缀区间的上界。
+        const long rareOffset = 2147483648;
+        const string rank = """
+            (CASE WHEN (frq BETWEEN 1 AND 60000 OR tag <> '') THEN 0 ELSE 2147483648 END)
+            + (CASE WHEN frq > 0 THEN frq ELSE 2147483647 END)
+            """;
+        var suggestions = new List<EnglishWordMatch>();
+        if (FindEntry(word) is { } resolved)
+        {
+            suggestions.Add(Suggestion(resolved.Word, resolved));
+            if (resolved.Word != word) suggestions.Add(Suggestion(word, resolved));
+        }
+
+        // 对 BINARY 排序的 ASCII 查询，末字节加一就是前缀区间上界。
         using var prefix = _db.CreateCommand();
-        prefix.CommandText = """
-            WITH ranks AS (
-                SELECT word, CASE WHEN word = $word THEN 0 ELSE 2 END AS tier
-                FROM words WHERE word >= $word AND word < $upper
-                UNION ALL
-                SELECT lemma, 1 FROM forms WHERE form = $word
-            ), matches AS (
-                SELECT word, MIN(tier) AS tier FROM ranks GROUP BY word
-            )
-            SELECT w.word, w.translation FROM matches m JOIN words w ON w.word = m.word
-            ORDER BY m.tier, CASE WHEN w.frq > 0 THEN w.frq ELSE 2147483647 END, w.word LIMIT 8
+        prefix.CommandText = $"""
+            SELECT word, {rank} FROM words
+            WHERE word >= $word AND word < $upper AND word <> $word
+              AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
+            ORDER BY 2, word LIMIT 8
             """;
         prefix.Parameters.AddWithValue("$word", word);
         prefix.Parameters.AddWithValue("$upper", word[..^1] + (char)(word[^1] + 1));
-        var matches = new List<EnglishWordMatch>();
+        var matches = new List<(string Word, long Rank, bool Correction)>();
         using (var reader = prefix.ExecuteReader())
-        {
-            while (reader.Read()) matches.Add(ReadMatch(reader));
-        }
-        if (matches.Count == 8 || word.Length < 3) return matches;
+            while (reader.Read()) matches.Add((reader.GetString(0), reader.GetInt64(1), false));
 
-        var excluded = matches.Select(match => match.Word).Append(word).ToHashSet(StringComparer.Ordinal);
-        var corrections = new List<(string Word, int Frequency)>();
-        foreach (var batch in SingleEdits(word).Where(variant => !excluded.Contains(variant)).Chunk(200))
+        var excluded = suggestions.Select(match => match.Word).ToHashSet(StringComparer.Ordinal);
+        if (word.Length >= 3 && suggestions.Count + matches.Count(match => match.Rank < rareOffset) < 8)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            using var command = _db.CreateCommand();
-            var parameters = batch.Select((_, index) => "$p" + index).ToArray();
-            command.CommandText = $"SELECT word, frq FROM words WHERE word IN ({string.Join(",", parameters)})";
-            for (var index = 0; index < batch.Length; index++)
-                command.Parameters.AddWithValue(parameters[index], batch[index]);
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
+            var produced = matches.Select(match => match.Word).Concat(excluded).Append(word).ToHashSet(StringComparer.Ordinal);
+            foreach (var batch in SingleEdits(word).Where(variant => !produced.Contains(variant)).Chunk(200))
             {
-                var frequency = reader.IsDBNull(1) ? 0 : reader.GetInt32(1);
-                corrections.Add((reader.GetString(0), frequency > 0 ? frequency : int.MaxValue));
+                cancellationToken.ThrowIfCancellationRequested();
+                using var command = _db.CreateCommand();
+                var parameters = batch.Select((_, index) => "$p" + index).ToArray();
+                command.CommandText = $"""
+                    SELECT word, {rank} FROM words WHERE word IN ({string.Join(",", parameters)})
+                    AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
+                    ORDER BY 2, word LIMIT 8
+                    """;
+                for (var index = 0; index < batch.Length; index++)
+                    command.Parameters.AddWithValue(parameters[index], batch[index]);
+                using var reader = command.ExecuteReader();
+                while (reader.Read()) matches.Add((reader.GetString(0), reader.GetInt64(1), true));
             }
         }
-
-        using var detail = _db.CreateCommand();
-        detail.CommandText = "SELECT word, translation FROM words WHERE word = $word";
-        var key = detail.Parameters.Add("$word", SqliteType.Text);
-        foreach (var correction in corrections.OrderBy(match => match.Frequency)
-                     .ThenBy(match => match.Word, StringComparer.Ordinal).Take(8 - matches.Count))
+        foreach (var (candidate, _, _) in matches.Where(match => !excluded.Contains(match.Word))
+                     .OrderBy(match => match.Rank >= rareOffset).ThenBy(match => match.Correction)
+                     .ThenBy(match => match.Rank).ThenBy(match => match.Word, StringComparer.Ordinal).Take(8 - suggestions.Count))
         {
             cancellationToken.ThrowIfCancellationRequested();
-            key.Value = correction.Word;
-            using var reader = detail.ExecuteReader();
-            if (reader.Read()) matches.Add(ReadMatch(reader));
+            if (QueryWord(_db, candidate) is { } entry) suggestions.Add(Suggestion(candidate, entry));
         }
-        return matches;
+        return suggestions;
     }
 
-    private static EnglishWordMatch ReadMatch(SqliteDataReader reader)
-        => new(reader.GetString(0), reader.GetString(1)
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .FirstOrDefault() ?? string.Empty);
+    private static EnglishWordMatch Suggestion(string word, Entry entry)
+        => new(word, entry.Translation.Split('\n', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? string.Empty);
 
     private static HashSet<string> SingleEdits(string word)
     {
@@ -281,6 +280,11 @@ public sealed class DictionaryStore : IDisposable
             while (reader.Read())
             {
                 var kinds = reader.GetString(1).Split(',');
+                if (kinds.Contains("x"))
+                {
+                    hints.Add($"{reader.GetString(0)} 的独立义项 · {reader.GetString(2)}");
+                    continue;
+                }
                 var type = kinds.Contains("d") && kinds.Contains("p") ? "过去式／过去分词" :
                     kinds.SequenceEqual(["d"]) ? "过去式" : kinds.SequenceEqual(["p"]) ? "过去分词" : "词形";
                 hints.Add($"{reader.GetString(0)} 的{type} · {reader.GetString(2)}");

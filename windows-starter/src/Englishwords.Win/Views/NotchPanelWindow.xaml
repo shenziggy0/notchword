@@ -34,14 +34,25 @@
             <StackPanel x:Name="PanelBody" TextBlock.Foreground="{DynamicResource TextBrush}">
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                        <TextBlock x:Name="TitleText" Text="Englishwords" FontWeight="SemiBold" FontSize="34"
-                                   TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1"/>
-                        <TextBlock x:Name="PhoneticText" Foreground="{DynamicResource SecondaryBrush}" FontSize="13" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                        <DockPanel LastChildFill="False">
+                            <TextBlock x:Name="TitleText" Text="Englishwords" FontWeight="SemiBold" FontSize="34"
+                                       MaxWidth="270" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1"/>
+                            <Button x:Name="SpeakButton" Style="{StaticResource PanelAction}" Content="&#xe1aa;" Margin="4,0,0,0"
+                                    AutomationProperties.Name="播放发音" Click="SpeakButton_Click"/>
+                        </DockPanel>
+                        <WrapPanel>
+                            <TextBlock x:Name="HeadwordText" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource SecondaryBrush}" Visibility="Collapsed"/>
+                            <Button x:Name="HeadwordSpeakButton" Style="{StaticResource PanelAction}" Content="&#xe1aa;" Visibility="Collapsed"
+                                    AutomationProperties.Name="播放词头" Click="HeadwordSpeakButton_Click"/>
+                            <TextBlock x:Name="PhoneticText" Foreground="{DynamicResource SecondaryBrush}" FontSize="13"
+                                       Margin="0,2,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </WrapPanel>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="SpeakButton" Style="{StaticResource PanelAction}" Content="&#xe1aa;" ToolTip="播放真人发音"
-                                AutomationProperties.Name="播放真人发音" Click="SpeakButton_Click"/>
+                        <Button x:Name="ReadingButton" Content="读音" Margin="4,0" Padding="5,0" Visibility="Collapsed"
+                                AutomationProperties.Name="选择读音" Click="ReadingButton_Click"/>
                         <Button x:Name="FavoriteButton" Style="{StaticResource PanelAction}" Content="&#xe064;" ToolTip="收藏单词"
                                 AutomationProperties.Name="收藏单词" Click="FavoriteButton_Click"/>
                         <Button x:Name="CloseButton" Style="{StaticResource PanelAction}" Content="&#xe1b1;" ToolTip="关闭 (Esc)"
@@ -53,6 +64,8 @@
                            Foreground="{DynamicResource SecondaryBrush}" FontSize="13" Margin="2,3,0,0" Visibility="Collapsed"/>
                 <TextBlock x:Name="PronunciationText" Foreground="{DynamicResource SecondaryBrush}" FontSize="13"
                            Margin="0,6,0,0" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+                <Button x:Name="PronunciationCredit" Content="署名与许可" HorizontalAlignment="Left" Visibility="Collapsed"
+                        Click="PronunciationCredit_Click"/>
                 <StackPanel x:Name="ExpandedContent">
                     <TextBlock x:Name="OriginalSentenceText" Foreground="{DynamicResource SecondaryBrush}" FontSize="14" TextWrapping="Wrap" Margin="1,9,0,0" Visibility="Collapsed"/>
                     <Button x:Name="SaveExampleButton" Content="连同原句收藏" Visibility="Collapsed" HorizontalAlignment="Left"

@@ -45,11 +45,14 @@ public sealed class DictionaryStoreTests
     [Theory]
     [InlineData("apple", "apple", true)]
     [InlineData("  APPL  ", "apple", false)]
-    [InlineData("aplpe", "apple", false)]
+    [InlineData("aplpe", "apple", true)]
     [InlineData("aple", "apple", false)]
     [InlineData("appple", "apple", false)]
     [InlineData("apqle", "apple", false)]
     [InlineData("abandoning", "abandon", true)]
+    [InlineData("abandoning", "abandoning", false)]
+    [InlineData("finbacks", "finbacks", false)]
+    [InlineData("finbacks", "finback", true)]
     public async Task SearchEnglish_UsesProductionDictionary(string input, string expected, bool first)
     {
         var (dictionary, parts) = LocateRepoResources();
@@ -141,6 +144,20 @@ public sealed class DictionaryStoreTests
         Assert.Null(store.FindPhrase(new LookupContext("I walk to school.", 2, 4)));
         var root = store.GetMorphology("abduct")!.Segments.Last().PartId!.Value;
         Assert.Equal(3, store.RelatedWords(root, "abduct").Count);
+    }
+
+    [Fact]
+    public void FullDictionaryKeepsSpellingInflectionsAndIndependentSenses()
+    {
+        var (dictionary, parts) = LocateRepoResources();
+        using var store = new DictionaryStore(dictionary, parts);
+        foreach (var (input, expected) in new[] { ("characterised", "characterise"), ("characterized", "characterize"),
+                     ("finbacks", "finback"), ("founded", "found"), ("roses", "rose"), ("walked", "walk"),
+                     ("characterising", "characterise"), ("characterises", "characterise"), ("cas", "cas") })
+            Assert.Equal(expected, store.Lookup(input).Entry?.Word);
+        Assert.Contains("长须鲸", store.Lookup("finback").Entry?.Translation);
+        Assert.Contains(store.ReadingHints("glasses", "glass"), hint => hint.Contains("眼镜"));
+        Assert.Contains(store.ReadingHints("flies", "fly"), hint => hint.Contains("裤子前面的开口"));
     }
 
     [Fact]

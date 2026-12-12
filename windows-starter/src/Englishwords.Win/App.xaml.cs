@@ -172,7 +172,7 @@ public partial class App : System.Windows.Application
         _translator = new TranslationCoordinator(_preferences, _secretStore);
         _coordinator = new LookupCoordinator(_dictionaryStore, _translator, _preferences, _starDictionaries);
         _notebookStore = new NotebookStore(Path.Combine(_appDataDir, "user.sqlite"));
-        _pronunciation = new PronunciationPlayer();
+        _pronunciation = new PronunciationPlayer(Path.Combine(_appDataDir, "Pronunciation-v1"), _preferences.PronunciationOnlineEnabled);
         _ocrEngine = new WindowsOcrEngine();
     }
 
@@ -181,7 +181,6 @@ public partial class App : System.Windows.Application
         _panel = new NotchPanelWindow(_preferences);
         if (_pronunciation is { } pronunciation)
         {
-            _panel.SpeakRequested += pronunciation.Play;
             _panel.UpdatePronunciation(pronunciation);
             pronunciation.Changed += () => _panel.UpdatePronunciation(pronunciation);
         }

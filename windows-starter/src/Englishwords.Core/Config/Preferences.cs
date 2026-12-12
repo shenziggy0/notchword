@@ -63,6 +63,7 @@ public sealed class Preferences
 
     public List<DictionarySource> DictionarySources { get; set; } = DictionarySource.CreateDefaults();
 
+    public bool PronunciationOnlineEnabled { get; set; } = true;
     public bool OnlineEnabled { get; set; } = false;
     public ProviderPreset TranslationPreset { get; set; } = ProviderPreset.OpenAI;
     public string OnlineAddress { get; set; } = ProviderPreset.OpenAI.GetDefaultAddress();

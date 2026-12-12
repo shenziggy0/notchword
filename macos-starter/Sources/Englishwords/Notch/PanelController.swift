@@ -55,6 +55,7 @@ final class PanelController {
 
     private let preferences: Preferences
     private let notebook: NotebookModel?
+    private let pronunciationOwner = UUID()
     private var panel: NotchPanel?
     private var hosting: PanelHostingView?
     private var hideWorkItem: DispatchWorkItem?
@@ -103,8 +104,10 @@ final class PanelController {
             && (self.mode == .expanded || pointerInside) && mode == .compact
         let previousMode = self.mode
         let previousRequest = self.state?.request
+        if case .loading = state { Speaker.shared.stop(owner: pronunciationOwner) }
         if !isVisible || previousRequest?.text != state.request.text ||
             previousRequest?.trigger != state.request.trigger || previousRequest?.mode != state.request.mode {
+            Speaker.shared.stop(owner: pronunciationOwner)
             resetResultFocus()
         }
         subtitle = nil
@@ -125,6 +128,7 @@ final class PanelController {
     }
 
     func showSubtitle(_ view: SubtitleView, on screen: NSScreen?) {
+        Speaker.shared.stop(owner: pronunciationOwner)
         guard let screen = screen ?? NSScreen.main else { return }
         resetResultFocus()
         subtitle = view
@@ -146,6 +150,7 @@ final class PanelController {
     }
 
     func hide() {
+        Speaker.shared.stop(owner: pronunciationOwner)
         hideWorkItem?.cancel()
         hideWorkItem = nil
         stopPointerTracking()
@@ -326,6 +331,7 @@ final class PanelController {
             relatedWords: relatedWords,
             lookupRelated: lookupRelated,
             lookupPrevious: lookupPrevious,
+            pronunciationOwner: pronunciationOwner,
             onBackToSubtitle: state.request.trigger == .subtitle ? onBackToSubtitle : nil,
             onOpenTranslationSettings: onOpenTranslationSettings,
             onHeightChanged: onHeightChanged,

@@ -1,3 +1,7 @@
+using System.Diagnostics;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
+using Englishwords.Core.Audio;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -39,7 +43,6 @@ public partial class NotchPanelWindow : Window
     }
 
     public Func<string, bool, Task>? SaveFavoriteAsync { get; set; }
-    public event Action<string>? SpeakRequested;
     public event Action? Dismissed;
 
     public NotchPanelWindow(Preferences preferences)
@@ -98,6 +101,10 @@ public partial class NotchPanelWindow : Window
     {
         var previous = _currentState;
         _currentState = state;
+        if (state is LookupState.Loading || (previous is not null &&
+            (state.Request.Text != previous.Request.Text || state.Request.Mode != previous.Request.Mode ||
+             state.Request.Trigger != previous.Request.Trigger)))
+            _pronunciation?.Stop(this);
         SaveExampleButton.Visibility = Visibility.Collapsed;
         RootActions.Children.Clear();
         FamilyList.Children.Clear();
@@ -140,7 +147,7 @@ public partial class NotchPanelWindow : Window
                 PhoneticText.Visibility = Visibility.Collapsed;
                 TagsList.Visibility = Visibility.Collapsed;
                 TitleText.FontSize = 24;
-                TitleText.Text = "查词提示";
+                TitleText.Text = PronunciationWord(failure) ?? "查词提示";
                 PhoneticText.Text = string.Empty;
                 SpeakButton.Visibility = Visibility.Collapsed;
                 FavoriteButton.Visibility = Visibility.Collapsed;
@@ -180,6 +187,7 @@ public partial class NotchPanelWindow : Window
 
     public void HidePanel(bool cancelActive)
     {
+        _pronunciation?.Stop(this);
         _autoHideTimer.Stop();
         _avoidanceTimer.Stop();
         _isPointerInside = false;
@@ -212,7 +220,7 @@ public partial class NotchPanelWindow : Window
                       || res.Kind == TextKind.Sentence
                       || _isPointerInside;
 
-        TitleText.Text = string.IsNullOrEmpty(res.Title) ? "翻译结果" : res.Title;
+        TitleText.Text = PronunciationWord(_currentState) ?? (string.IsNullOrEmpty(res.Title) ? "翻译结果" : res.Title);
 
         // 词典里的音标可能已自带斜杠，先去掉再统一包一层，避免出现 //...//。
         var phonetic = (res.Phonetic ?? string.Empty).Trim().Trim('/').Trim();
@@ -380,6 +388,7 @@ public partial class NotchPanelWindow : Window
         var wasCompact = ExpandedContent.Visibility != Visibility.Visible;
         TitleText.FontSize = _isExpanded ? 34 : 24;
         SourceLine.Visibility = _isExpanded ? Visibility.Visible : Visibility.Collapsed;
+        RefreshPronunciation();
         PhoneticText.Visibility = _isExpanded && !string.IsNullOrEmpty(PhoneticText.Text)
             ? Visibility.Visible : Visibility.Collapsed;
         if (_isExpanded)
@@ -589,25 +598,93 @@ public partial class NotchPanelWindow : Window
         RefreshPronunciation();
     }
 
-    private void RefreshPronunciation()
+    private static string? PronunciationWord(LookupState? state)
     {
-        var word = (_currentState as LookupState.Result)?.Value.NotebookWord;
-        var playing = word is not null && string.Equals(word, _pronunciation?.PlayingWord, StringComparison.OrdinalIgnoreCase);
-        var failure = word is not null && string.Equals(word, _pronunciation?.FailedWord, StringComparison.OrdinalIgnoreCase)
-            ? _pronunciation?.FailureMessage : null;
-        SpeakButton.Content = playing ? "\uE16A" : "\uE1AA";
-        var action = playing ? "停止播放" : "播放真人发音";
-        SpeakButton.ToolTip = action;
-        System.Windows.Automation.AutomationProperties.SetName(SpeakButton, action);
-        PronunciationText.Text = failure ?? string.Empty;
-        PronunciationText.Visibility = failure is null ? Visibility.Collapsed : Visibility.Visible;
+        if (state is null or LookupState.Loading || state is LookupState.Result { Value.Kind: not TextKind.Word })
+            return null;
+        var request = state.Request;
+        if (state is not LookupState.Result && request.Mode != LookupMode.Lookup) return null;
+        if (TextFilter.Classify(request.Text) is not TextClassification.Word word)
+            return null;
+        var original = request.Text.Trim().Trim('"', '\'', '“', '”', '‘', '’', '(', ')', '[', ']', '{', '}',
+            '.', ',', '!', '?', ';', ':', '「', '」', '『', '』', '【', '】', '《', '》');
+        return CommonsPronunciation.PlaybackKey(original) ?? CommonsPronunciation.PlaybackKey(word.Value);
     }
 
-    private void SpeakButton_Click(object sender, RoutedEventArgs e)
+    private static string? Headword(LookupState? state) =>
+        state is LookupState.Result { Value.Kind: TextKind.Word } result &&
+        CommonsPronunciation.PlaybackKey(result.Value.Title) is { } headword &&
+        PronunciationWord(state) is { } word && headword != word ? headword : null;
+
+    private void RefreshPronunciation()
     {
-        if (_currentState is LookupState.Result r && r.Value.NotebookWord is { } word)
+        var word = PronunciationWord(_currentState);
+        var headword = _isExpanded ? Headword(_currentState) : null;
+        UpdateSpeakButton(SpeakButton, word, "发音");
+        UpdateSpeakButton(HeadwordSpeakButton, headword, "词头");
+        HeadwordText.Text = headword is null ? "" : $"原形 {headword}";
+        HeadwordText.Visibility = headword is null ? Visibility.Collapsed : Visibility.Visible;
+        var readings = ReadingWords().Any();
+        ReadingButton.Visibility = readings ? Visibility.Visible : Visibility.Collapsed;
+
+        var status = word is null ? (null, null) : _pronunciation?.Status(word) ?? (null, null);
+        if (status.Item1 is null && headword is not null) status = _pronunciation?.Status(headword) ?? (null, null);
+        var changed = PronunciationText.Text != (status.Item1 ?? string.Empty);
+        PronunciationText.Text = status.Item1 ?? string.Empty;
+        PronunciationText.Visibility = status.Item1 is null ? Visibility.Collapsed : Visibility.Visible;
+        PronunciationCredit.Tag = status.Item2;
+        PronunciationCredit.Visibility = status.Item2 is null ? Visibility.Collapsed : Visibility.Visible;
+        if (changed && status.Item1 is not null && AutomationPeer.ListenerExists(AutomationEvents.LiveRegionChanged))
+            UIElementAutomationPeer.CreatePeerForElement(PronunciationText)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+    }
+
+    private void UpdateSpeakButton(System.Windows.Controls.Button button, string? word, string label)
+    {
+        var playing = word is not null && _pronunciation?.IsPlaying(word, this) == true;
+        button.Visibility = word is null ? Visibility.Collapsed : Visibility.Visible;
+        button.Content = playing ? "\uE16A" : "\uE1AA";
+        var action = playing ? $"停止播放 {word}" : $"播放{label} {word}";
+        button.ToolTip = action;
+        AutomationProperties.SetName(button, action);
+        AutomationProperties.SetHelpText(button, word is null ? "" : _pronunciation?.Status(word).Text ?? "");
+    }
+
+    private IEnumerable<string> ReadingWords() =>
+        new[] { PronunciationWord(_currentState), _isExpanded ? Headword(_currentState) : null }.OfType<string>()
+            .Where(word => _pronunciation?.Readings(word).Count > 0);
+
+    private void PlayOrStop(string? word)
+    {
+        if (word is null || _pronunciation is null) return;
+        if (_pronunciation.IsPlaying(word, this)) _pronunciation.Stop(this);
+        else _pronunciation.Play(word, owner: this);
+    }
+
+    private void SpeakButton_Click(object sender, RoutedEventArgs e) => PlayOrStop(PronunciationWord(_currentState));
+
+    private void HeadwordSpeakButton_Click(object sender, RoutedEventArgs e) => PlayOrStop(Headword(_currentState));
+
+    private void ReadingButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_pronunciation is not { } player) return;
+        var menu = new System.Windows.Controls.ContextMenu { PlacementTarget = ReadingButton };
+        foreach (var word in ReadingWords())
+        foreach (var reading in player.Readings(word))
         {
-            SpeakRequested?.Invoke(word);
+            var item = new System.Windows.Controls.MenuItem { Header = $"{word} /{reading.Ipa}/  {reading.Label}" };
+            item.Click += (_, _) => player.Play(word, reading, owner: this);
+            menu.Items.Add(item);
+        }
+        ReadingButton.ContextMenu = menu;
+        menu.IsOpen = true;
+    }
+
+    private void PronunciationCredit_Click(object sender, RoutedEventArgs e)
+    {
+        if (PronunciationCredit.Tag is Uri credit)
+        {
+            try { Process.Start(new ProcessStartInfo(credit.AbsoluteUri) { UseShellExecute = true }); }
+            catch (System.ComponentModel.Win32Exception) { }
         }
     }
 

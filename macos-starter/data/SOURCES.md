@@ -40,10 +40,12 @@ python3 scripts/build_wordparts.py \
 
 `build_dictionary.py`
 
-- 只保留有中文释义的单词语条（`frq` 1—60000 或带考试标签）
+- 收录有中文释义且拼写合规的单个英文词。保留旧词头和屈折默认映射，并优先展示常用词候选。
 - 词头小写去重，重复时优先带标签、词频靠前的条目
 - `PRAGMA integrity_check` 必须为 `ok`
-- `forms.lemma` 必须全部能回到 `words`
+- `forms.lemma` 必须全部能回到 `words`。独立义项和原形只解析一层，旧默认映射下另行显示新增独立义项。
+- 原数据未提供屈折时，仅对词库中可数证据明确、没有其他精确匹配的名词补充常规复数。
+- 压实后数据库必须小于 GitHub 单文件 100 MiB 的限制。
 - `zh_glosses` 的中文义项从现有译文生成，词头全部能回到 `words`
 - 词条数低于 10000 视为输入异常
 
@@ -142,3 +144,7 @@ RFC 0015 从 Commons 和 Lingua Libre 补充高频缺词。以 Commons 文件名
 ```bash
 afconvert -f m4af -d aac -c 1 -b 64000 -q 127 input.flac apple.m4a
 ```
+
+### 按需真人录音
+
+双端仅在主动点读时使用 Commons 的 `En-us-<word>.ogg` 对应 MP3 转码。请求带 Englishwords User-Agent，发送当前英文单词，禁用重定向，限制响应体为 256 KiB 和约两秒联网等待。缓存上限 32 MiB 和 512 条，结果界面能打开对应文件页查看作者与许可。Commons 对单个文件分别标示许可。随包的 `readings.json` 记录 19 个多读音词的美式 IPA，选定读法交由平台系统英语语音合成。[Commons 复用说明](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) · [Wikimedia User-Agent 规则](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy)

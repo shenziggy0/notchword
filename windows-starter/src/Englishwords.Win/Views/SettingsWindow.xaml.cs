@@ -22,7 +22,6 @@ public partial class SettingsWindow : Window
     private readonly DpapiSecretStore _secretStore;
     private readonly TranslationCoordinator _translator;
     private readonly PronunciationPlayer _pronunciation;
-    private const string PreviewWord = "apple";
     private readonly Func<IReadOnlyList<string>> _onPreferencesChanged;
     private bool _isInitializing = true;
     private bool _isRefreshingList;
@@ -57,19 +56,54 @@ public partial class SettingsWindow : Window
         _isInitializing = false;
     }
 
-    private void PronunciationPreview_Click(object sender, RoutedEventArgs e) => _pronunciation.Play(PreviewWord);
+    private void PronunciationPreview_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Button { Tag: string word }) _pronunciation.Play(word);
+    }
+
+    private void PronunciationOnline_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_isInitializing) return;
+        _preferences.PronunciationOnlineEnabled = PronunciationOnlineToggle.IsChecked == true;
+        _pronunciation.SetOnline(_preferences.PronunciationOnlineEnabled);
+        SaveAndNotify();
+    }
+
+    private void PronunciationClear_Click(object sender, RoutedEventArgs e)
+    {
+        PronunciationStatus.Text = _pronunciation.ClearCache() ? "已清除发音缓存" : "无法清除发音缓存";
+        PronunciationStatus.Visibility = Visibility.Visible;
+    }
+
+    private void PronunciationCredit_Click(object sender, RoutedEventArgs e)
+    {
+        if (PronunciationCredit.Tag is Uri credit)
+        {
+            try { Process.Start(new ProcessStartInfo(credit.AbsoluteUri) { UseShellExecute = true }); }
+            catch (Win32Exception) { }
+        }
+    }
 
     private void UpdatePreview()
     {
-        PronunciationPreview.Content = _pronunciation.PlayingWord == PreviewWord ? "停止试听" : "试听 apple";
-        PronunciationStatus.Text = _pronunciation.FailedWord == PreviewWord ? _pronunciation.FailureMessage : string.Empty;
-        PronunciationStatus.Visibility = string.IsNullOrEmpty(PronunciationStatus.Text) ? Visibility.Collapsed : Visibility.Visible;
+        foreach (var button in new[] { PronunciationPreview, PronunciationFormPreview })
+        {
+            var word = (string)button.Tag;
+            button.Content = _pronunciation.IsPlaying(word) ? $"停止试听 {word}" : $"试听 {word}";
+        }
+        var status = _pronunciation.Status("apple");
+        if (status.Text is null) status = _pronunciation.Status("walked");
+        PronunciationStatus.Text = status.Text ?? string.Empty;
+        PronunciationStatus.Visibility = status.Text is null ? Visibility.Collapsed : Visibility.Visible;
+        PronunciationCredit.Tag = status.Credit;
+        PronunciationCredit.Visibility = status.Credit is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void LoadInitialState()
     {
         ThemeCombo.SelectedValue = _preferences.Theme.ToString();
         PanelStyleCombo.SelectedIndex = _preferences.PanelStyle == PanelStyle.Notch ? 0 : 1;
+        PronunciationOnlineToggle.IsChecked = _preferences.PronunciationOnlineEnabled;
         SelectionToggle.IsChecked = _preferences.SelectionLookupEnabled;
         AutoHideToggle.Content = $"展示 {Math.Clamp(_preferences.AutoHideSeconds, 2, 30):0.#} 秒后自动收起";
         AutoHideToggle.IsChecked = _preferences.AutoHideEnabled;
