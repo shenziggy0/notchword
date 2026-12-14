@@ -132,9 +132,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
 
 | 内容 | 来源 | 许可 |
 | --- | --- | --- |
-| 项目代码 | 本项目 | MIT |
+| 自有代码（自 v0.9.1 起） | 本项目 | [非商业使用许可](LICENSE) |
 | 内置英语词典 | ECDICT | MIT |
 | 词根词缀整理数据 | 本项目整理 | CC BY-SA 4.0 |
 | 美式英语单词发音 | Wikimedia Commons、Lingua Libre | 按录音署名，见第三方声明 |
+
+自 v0.9.1 起，自有代码允许非商业学习、修改和二次开发。商用、出售或付费分发须事先取得版权所有者的书面许可。旧版本按各自标签所附许可使用。
 
 完整第三方组件与数据来源见 [THIRD-PARTY-NOTICES.md](macos-starter/Sources/Englishwords/Resources/THIRD-PARTY-NOTICES.md)。Dipword 为专有软件，其代码、图标和 UI 素材均未用于本项目。
