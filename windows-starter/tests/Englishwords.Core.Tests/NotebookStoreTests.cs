@@ -10,6 +10,42 @@ public sealed class NotebookStoreTests : IDisposable
     private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"ew-notebook-{Guid.NewGuid():N}.sqlite");
 
     [Fact]
+    public async Task ExportFavorites_OnlyIncludesSavedWordsInNotebookOrder()
+    {
+        using var store = new NotebookStore(_dbPath);
+        await store.SetFavoriteAsync("believe", true);
+        await store.RecordLookupAsync("run", "内置词库", LookupTrigger.Hotkey);
+        await store.SaveExampleAsync("foil", new LookupContext("They foiled it.", 5, 6), "挫败");
+        var favorites = await store.GetFavoritesAsync();
+        var book = new FavoriteWordbook(favorites);
+        Assert.Equal(["believe", "foil"], book.Words.Order());
+        var path = Path.ChangeExtension(_dbPath, ".txt");
+        try
+        {
+            await book.WriteAsync(path);
+            Assert.Equal(System.Text.Encoding.UTF8.GetBytes(string.Join("\n", favorites)), await File.ReadAllBytesAsync(path));
+            Assert.Equal(favorites, await store.GetFavoritesAsync());
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public async Task ExportFavorites_DeduplicatesAndProtectsExistingFileOnInvalidInput()
+    {
+        var book = new FavoriteWordbook(["  Apple ", "apple", "can’t", "can't", "well-being", "café",
+                                         "", "apple\nrun", "中文", "run\t跑"]);
+        var path = Path.ChangeExtension(_dbPath, ".txt");
+        try
+        {
+            await book.WriteAsync(path);
+            await Assert.ThrowsAsync<InvalidOperationException>(() => new FavoriteWordbook([]).WriteAsync(path));
+            await Assert.ThrowsAsync<ArgumentException>(() => book.WriteAsync(_dbPath));
+            Assert.Equal("Apple\ncan't\nwell-being\ncafé"u8.ToArray(), await File.ReadAllBytesAsync(path));
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
     public async Task History_AcrossPagesWithIdenticalTimestampsAndNewInsert()
     {
         using var store = new NotebookStore(_dbPath);

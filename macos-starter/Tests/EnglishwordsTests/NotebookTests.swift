@@ -3,6 +3,40 @@ import SQLite3
 import Testing
 @testable import Englishwords
 
+@Test("搜索时导出最新的全部收藏，TXT 不含例句、释义或历史")
+@MainActor
+func exportFavoriteWordbook() async throws {
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let store = NotebookStore(url: folder.appendingPathComponent("user.sqlite"))
+    let model = NotebookModel(store: store)
+    let url = folder.appendingPathComponent("收藏.txt")
+    try await store.setFavorite(word: "believe", on: true)
+    await model.refresh()
+    model.search = "bel"
+    try await store.recordLookup(word: "run", source: "内置词库", trigger: .hotkey)
+    let context = LookupContext(sentence: "They foiled it.", range: NSRange(location: 5, length: 6))
+    try await store.saveExample(word: "foil", context: context, meaning: "挫败")
+    let book = try await model.favoriteWordbook()
+    let favorites = try await store.favorites()
+    #expect(Set(book.words) == ["believe", "foil"])
+    try await book.write(to: url)
+    #expect(try Data(contentsOf: url) == Data(favorites.joined(separator: "\n").utf8))
+    #expect(try await store.favorites() == favorites)
+}
+
+@Test("词书保留撇号、连字符和重音，去重且不写入空文件")
+func favoriteWordbookFormat() async throws {
+    let book = FavoriteWordbook(favorites: ["  Apple ", "apple", "can’t", "can't", "well-being", "café",
+                                            "", "apple\nrun", "中文", "run\t跑"])
+    #expect(book.words == ["Apple", "can't", "well-being", "café"])
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).txt")
+    defer { try? FileManager.default.removeItem(at: url) }
+    try await book.write(to: url)
+    await #expect(throws: CocoaError.self) { try await FavoriteWordbook(favorites: []).write(to: url) }
+    #expect(try Data(contentsOf: url) == Data("Apple\ncan't\nwell-being\ncafé".utf8))
+}
+
 @Test("笔记本持久化收藏、历史与本地日期统计")
 func notebookPersistsUserData() async throws {
     let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

@@ -1,5 +1,6 @@
 import CoreServices
 import Foundation
+import NaturalLanguage
 
 protocol SystemDictionaryLooking {
     func lookup(_ word: String) -> Entry?
@@ -22,6 +23,15 @@ struct SystemDictionaryBridge: SystemDictionaryLooking {
         guard !cleaned.isEmpty else { return nil }
 
         return Entry(word: word, translation: cleaned, dictionary: "系统词典")
+    }
+
+    static func englishDefinition(_ text: String) -> String? {
+        guard text.range(of: #"\p{sc=Han}"#, options: .regularExpression) == nil else { return nil }
+        // 系统词典的「词头 | 音标 | 释义」会让语言识别把英语误判为其他语言。
+        let definition = text.replacingOccurrences(of: #"^[^|\n]*\|[^|\n]+\|\s*"#,
+                                                   with: "", options: .regularExpression)
+        guard NLLanguageRecognizer.dominantLanguage(for: definition) == .english else { return nil }
+        return definition
     }
 
     /// 系统词典返回的第一行通常就是词头本身，去掉它以免面板重复标题。

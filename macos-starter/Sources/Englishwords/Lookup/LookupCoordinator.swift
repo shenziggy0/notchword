@@ -2,7 +2,7 @@ import AppKit
 
 /// 查询编排。所有入口（热键、菜单、剪贴板、悬停、划词）都提交到这里。
 ///
-/// 单词按启用的词典顺序查找，全部未命中时再翻译。短句直接翻译。
+/// 单词按启用的词典顺序查找，系统英文释义可本地补译。全部未命中时翻译单词。
 /// 每次提交带递增标识，只有最新请求可以更新 UI。
 @MainActor
 final class LookupCoordinator {
@@ -117,6 +117,11 @@ final class LookupCoordinator {
                     var result = LookupResult.word(input: word, entry: entry, morphology: morphology, note: note)
                     result.readings = store.readingHints(for: word, excluding: entry.word)
                     if let context = request.context { result.phrase = store.phrase(in: context) }
+                    if source.kind == .system,
+                       let chinese = await translatedDefinition(entry.translation) {
+                        result.originalText = entry.translation
+                        result.body = chinese
+                    }
                     return .result(request, result)
                 }
             } catch {
@@ -125,6 +130,18 @@ final class LookupCoordinator {
         }
         let note = notes.isEmpty ? nil : notes.joined(separator: "\n")
         return try await translate(text: word, request: request, kind: .word, note: note, morphology: morphology)
+    }
+
+    private func translatedDefinition(_ text: String) async -> String? {
+        let target = preferences.targetLanguage
+        guard Locale.Language(identifier: target).languageCode == .chinese,
+              let definition = SystemDictionaryBridge.englishDefinition(text) else { return nil }
+
+        // 释义已经命中，缺语言包、超时或没有得到中文时都继续显示原文。
+        let request = TranslationRequest(text: definition, source: "en", target: target, localOnly: true)
+        guard let translation = try? await translator.translate(request),
+              translation.text.range(of: #"\p{sc=Han}"#, options: .regularExpression) != nil else { return nil }
+        return translation.text
     }
 
     private func translate(text: String,

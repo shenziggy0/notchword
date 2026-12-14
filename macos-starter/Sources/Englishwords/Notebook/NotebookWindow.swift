@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 private typealias NotebookViewState<Value> = State<Value>
 
@@ -36,6 +37,10 @@ final class NotebookModel: ObservableObject {
         } catch {
             self.error = error.localizedDescription
         }
+    }
+
+    func favoriteWordbook() async throws -> FavoriteWordbook {
+        try await FavoriteWordbook(favorites: store.favorites())
     }
 
     func refresh() async {
@@ -211,6 +216,8 @@ struct NotebookView: View {
     @NotebookViewState private var pendingRemoval: String?
     @NotebookViewState private var confirmsRemoval = false
     @NotebookViewState private var loadingReview = false
+    @NotebookViewState private var exporting = false
+    @NotebookViewState private var exportMessage: String?
     @NotebookViewState private var selection: Selection?
 
     private struct Selection: Equatable {
@@ -225,6 +232,20 @@ struct NotebookView: View {
             HStack(spacing: 12) {
                 heading
                 Spacer(minLength: 0)
+                if page == .favorites && !reviewing {
+                    Button {
+                        Task { await exportFavorites() }
+                    } label: {
+                        Label("导出全部…", systemImage: "square.and.arrow.up")
+                            .font(.system(size: 14, weight: .semibold))
+                            .frame(minHeight: 30)
+                    }
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                    .disabled(exporting || model.favorites.isEmpty || !model.updating.isEmpty)
+                    .help("将全部收藏导出为 TXT，可导入不背单词的自制词书")
+                }
                 reviewActions
             }
             HStack(spacing: 12) {
@@ -257,6 +278,11 @@ struct NotebookView: View {
         }
         .padding(20)
         .lexiconPage()
+        .alert("导出收藏", isPresented: Binding(get: { exportMessage != nil }, set: { if !$0 { exportMessage = nil } })) {
+            Button("好") { exportMessage = nil }
+        } message: {
+            Text(exportMessage ?? "")
+        }
         .confirmationDialog("移除收藏及该词的例句？", isPresented: $confirmsRemoval) {
             Button("移除收藏", role: .destructive) {
                 if let word = pendingRemoval { Task { await model.setFavorite(word, on: false) } }
@@ -275,6 +301,28 @@ struct NotebookView: View {
             if page == .favorites, let selection, !favorites.contains(selection.word) {
                 self.selection = nil
             }
+        }
+    }
+
+    private func exportFavorites() async {
+        guard !exporting else { return }
+        exporting = true
+        defer { exporting = false }
+        do {
+            let book = try await model.favoriteWordbook()
+            guard !book.words.isEmpty else {
+                exportMessage = "收藏中没有可导出的英文单词。"
+                return
+            }
+            let panel = NSSavePanel()
+            panel.nameFieldStringValue = "Englishwords-收藏.txt"
+            panel.allowedContentTypes = [.plainText]
+            panel.message = "导出 \(book.words.count) 个单词，每行一个，可用于不背单词的「自制词书」。"
+            guard panel.runModal() == .OK, let url = panel.url else { return }
+            try await book.write(to: url)
+            exportMessage = "已导出 \(book.words.count) 个单词。可在不背单词官网的「自制词书」中上传 \(url.lastPathComponent)。"
+        } catch {
+            exportMessage = "导出失败。\(error.localizedDescription)"
         }
     }
 

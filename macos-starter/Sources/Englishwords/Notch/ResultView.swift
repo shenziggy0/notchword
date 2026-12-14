@@ -272,6 +272,13 @@ struct ResultView: View {
                     .textSelection(.enabled)
                     .padding(.top, 12)
                     .accessibilityFocused($accessibilityFocus, equals: .definition)
+                if let original = result.originalText {
+                    Text(original)
+                        .font(.system(size: definitionSize - 1)).foregroundStyle(Lexicon.secondary)
+                        .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                        .textSelection(.enabled)
+                        .padding(.top, 8)
+                }
                 if let notebook, let word = result.notebookWord, let context = state.request.context,
                    context.selected.map({ TextFilter.normalizeWord($0) == result.input }) == true {
                     exampleControls(notebook, word: word, context: context, result: result)
@@ -321,7 +328,7 @@ struct ResultView: View {
 
     private func sourceLine(_ result: LookupResult) -> some View {
         HStack(spacing: 8) {
-            Text(result.source)
+            Text(result.kind == .word && result.originalText != nil ? "\(result.source) · Apple 本地翻译" : result.source)
                 .fontWeight(.semibold)
                 .accessibilityFocused($accessibilityFocus, equals: .source)
             Text(state.request.trigger.label)

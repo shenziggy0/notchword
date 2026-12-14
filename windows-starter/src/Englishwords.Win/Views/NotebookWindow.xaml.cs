@@ -78,6 +78,40 @@ public partial class NotebookWindow : Window
         }
     }
 
+    private async void ExportFavorites_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button) return;
+        button.IsEnabled = false;
+        try
+        {
+            var book = new FavoriteWordbook(await _store.GetFavoritesAsync());
+            if (!IsLoaded) return;
+            if (book.Words.Count == 0)
+            {
+                System.Windows.MessageBox.Show(this, "收藏中没有可导出的英文单词。", "导出收藏");
+                return;
+            }
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = $"导出 {book.Words.Count} 个单词",
+                FileName = "Englishwords-收藏.txt",
+                Filter = "文本文件 (*.txt)|*.txt",
+                DefaultExt = ".txt"
+            };
+            if (dialog.ShowDialog(this) != true) return;
+            await book.WriteAsync(dialog.FileName);
+            if (IsLoaded)
+                System.Windows.MessageBox.Show(this,
+                    $"已导出 {book.Words.Count} 个单词。可在不背单词官网的「自制词书」中上传 {dialog.SafeFileName}。", "导出收藏");
+        }
+        catch (Exception ex)
+        {
+            if (IsLoaded)
+                System.Windows.MessageBox.Show(this, ex.Message, "导出收藏失败", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        finally { button.IsEnabled = true; }
+    }
+
     private async void HistorySearch_Changed(object sender, System.Windows.Controls.TextChangedEventArgs e)
     {
         if (IsLoaded) await LoadHistoryAsync(append: false);

@@ -46,7 +46,7 @@ final class TranslationCoordinator: Translating {
             localFailure = error
         }
 
-        guard preferences.onlineEnabled else { throw localFailure }
+        guard !request.localOnly, preferences.onlineEnabled else { throw localFailure }
         try Task.checkCancellation()
         guard let provider = makeOnlineProvider() else { throw TranslationError.configurationMissing }
 
@@ -97,7 +97,7 @@ final class TranslationCoordinator: Translating {
     }
 
     private func cacheKey(_ request: TranslationRequest) -> String {
-        let signature = preferences.onlineEnabled
+        let signature = !request.localOnly && preferences.onlineEnabled
             ? "\(preferences.translationPreset.rawValue)|\(preferences.onlineAddress)|\(preferences.onlineModel)"
             : "offline"
         return "\(request.text)|\(request.source ?? "auto")|\(request.target)|\(signature)"

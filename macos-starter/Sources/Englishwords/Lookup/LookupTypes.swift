@@ -132,7 +132,7 @@ struct LookupResult {
     let pos: String
     let tags: [String]
     var body: String               // 释义或译文
-    let originalText: String?      // 翻译时展示的原文
+    var originalText: String?      // 短句原文或本地补译前的系统词典释义
     let segments: [Segment]
     let origin: String
     let source: String             // 内置词库 / 系统词典 / Apple 本地翻译 / 联网翻译

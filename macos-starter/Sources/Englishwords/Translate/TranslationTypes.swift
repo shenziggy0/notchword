@@ -4,6 +4,7 @@ struct TranslationRequest {
     let text: String
     let source: String?     // nil = 自动检测
     let target: String      // "zh-Hans"
+    var localOnly = false   // 自动补译系统释义时不向联网服务发送词典正文
 }
 
 struct TranslationResult {
