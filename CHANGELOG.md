@@ -15,6 +15,26 @@
 - 打包工作流若未从 tag 运行，或版本号无法解析为严格的 `x.y.z`，直接失败，不再回退到最近的 `v*` tag 继续构建
 - 打包完成后将安装包上传到 Release 草稿。新建草稿时正文留空，由维护者在公开发布前补写。补跑时可更新已有草稿的同名附件，并保留已写的正文
 
+## [0.9.1] - 2026-12-14
+
+### 新增
+
+- 在 macOS 和 Windows 的「笔记本 → 收藏」中点击「导出全部…」，即可将全部收藏保存为 UTF-8 的 `.txt` 文件。每行一个单词，忽略大小写去重，不含释义、例句和查词历史。搜索时也会导出全部收藏。
+- 文件只保存在本机，可自行上传到不背单词的「自制词书」。实际收录以网站识别结果为准。
+
+### 修复
+
+- 在 Mac 上查 `caboclos` 等仅命中系统英文释义的词时，若目标语言为中文，应用会用已安装的 Apple 语言包补译，并在下方保留英文原文。已有中文释义时不再补译。缺少语言包或补译失败时仍显示英文，不会把系统词典释义发送给联网服务。
+
+### 许可变更
+
+- 自 v0.9.1 起，自有代码采用非商业使用许可，允许非商业学习、修改与二次开发。商用、出售或付费分发须事先取得书面许可。第三方代码、词库、字体、录音和其他素材保留各自许可，旧版本授权不变。
+
+### 安装与升级
+
+- macOS 15 及以上可下载通用版 PKG 或包含同一安装器的 DMG。安装包为临时签名，未经 Apple 公证。安装前请退出旧版，首次启动后按需重新授权。
+- Windows x64 下载 ZIP 后解压运行，需要 .NET 8 Desktop Runtime（x64）。Windows 程序未签名。各安装包均附 SHA-256 校验文件。
+
 ## [0.9.0] - 2026-12-12
 
 ### 新增
@@ -193,7 +213,8 @@ macOS 应用首次发布。
 - 修复取词、翻译取消与密钥保存缺陷
 - 修正自动化权限状态码类型，消除 `AXPicker.describe` 中 bounds 命名歧义
 
-[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/shenziggy0/notchword/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/shenziggy0/notchword/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/shenziggy0/notchword/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/shenziggy0/notchword/compare/v0.7.0...v0.7.1

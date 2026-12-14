@@ -60,7 +60,7 @@ macOS 的翻译目标为中文时，如果系统词典只提供英文释义，�
 | 平台 | 安装包 | 备注 |
 | --- | --- | --- |
 | macOS（Apple Silicon / Intel） | Universal DMG 或 PKG | 安装前退出旧版；安装后首次启动可能需要重新授权 |
-| Windows x64 | [v0.9.0 ZIP](https://github.com/shenziggy0/notchword/releases/download/v0.9.0/Englishwords-0.9.0-win-x64.zip) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
+| Windows x64 | [v0.9.1 ZIP](https://github.com/shenziggy0/notchword/releases/download/v0.9.1/Englishwords-0.9.1-win-x64.zip) | 解压后运行 `Englishwords.Win.exe`，需要 .NET 8 Desktop Runtime（x64） |
 
 安装包附带 SHA-256 校验文件。macOS 需要 **macOS 15+** 和 Xcode Command Line Tools 才能从源码构建；Windows 构建使用 .NET 8。
 
