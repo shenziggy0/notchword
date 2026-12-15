@@ -9,7 +9,7 @@ namespace Englishwords.Core.Audio;
 public static partial class CommonsPronunciation
 {
     public const int MaxBytes = 256 * 1024;
-    public const string UserAgent = "Englishwords/0.9.1 (https://github.com/shenziggy0/notchword)";
+    public const string UserAgent = "Englishwords/1.0.0 (https://github.com/shenziggy0/notchword)";
     private static long _nextRequest;
     private static readonly HttpClient Client = new(new HttpClientHandler
     {
