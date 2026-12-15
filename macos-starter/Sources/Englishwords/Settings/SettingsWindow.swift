@@ -791,8 +791,10 @@ struct SettingsView: View {
             if !model.localExample.isEmpty { Text(model.localExample) }
         }
         Section {
-            settingsSwitch("本地不可用时允许联网翻译", isOn: binding(\.onlineEnabled))
+            settingsSwitch("启用联网翻译与 AI 讲解", isOn: binding(\.onlineEnabled))
                 .onChange(of: preferences.onlineEnabled) { _, _ in refreshOnlineStatus() }
+            Text("普通翻译优先使用本地语言包。AI 讲解在你确认发送后才会将预览的原文和目标词发给下方服务，可能产生费用。")
+                .font(.callout).foregroundStyle(.secondary)
             if preferences.onlineEnabled {
                 Picker("翻译服务", selection: binding(\.translationPreset)) {
                     ForEach(ProviderPreset.allCases) { preset in

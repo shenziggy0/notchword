@@ -14,6 +14,8 @@ final class HoverMonitor {
     private var dwellWorkItem: DispatchWorkItem?
     private var lastPoint: NSPoint = .zero
     private var lastWord: String = ""
+    private var lastSentenceHash: Int?
+    private var lastRange: NSRange?
     private var lastWordTime: Date = .distantPast
 
     private let pollInterval: TimeInterval = 0.06
@@ -38,6 +40,8 @@ final class HoverMonitor {
         timer = nil
         dwellWorkItem?.cancel()
         dwellWorkItem = nil
+        lastSentenceHash = nil
+        lastRange = nil
     }
 
     private func tick() {
@@ -73,7 +77,11 @@ final class HoverMonitor {
         let word = TextFilter.normalizeWord(candidate)
         guard !word.isEmpty, TextFilter.isSingleWord(candidate) else { return }
 
-        if word == lastWord, Date().timeIntervalSince(lastWordTime) < 3 { return }
+        // 同一单词在相邻两句、甚至同一句不同位置可能属于不同短语。
+        if word == lastWord, lastSentenceHash == picked.context?.sentence.hashValue,
+           lastRange == picked.context?.range, Date().timeIntervalSince(lastWordTime) < 3 { return }
+        lastSentenceHash = picked.context?.sentence.hashValue
+        lastRange = picked.context?.range
         lastWord = word
         lastWordTime = Date()
 

@@ -10,7 +10,8 @@
         --output Sources/Englishwords/Resources/dictionary.sqlite
 
 重建规则：
-    - 只保留有中文释义、且是单个英文词的条目
+    - words 只保留有中文释义、且是单个英文词的条目
+    - phrases 来自 data/phrases.tsv，phrase_forms 生成可索引的完整拼写
     - 完整保留有释义的单词，旧版常用词和查词映射享有兼容优先级
     - 词头统一小写；重复时优先保留带考试标签、词频更靠前的条目
     - forms 由 ECDICT 的 exchange 字段解析（p/i/d/3/r/t/s 等），只保留能回到词头的形式
@@ -183,6 +184,61 @@ def chinese_glosses(rows):
                 sense_order += 1
 
 
+def build_phrases(connection, indexed):
+    """只展开词表明确标记的变化，不对任意单词做去尾猜测。"""
+    phrase_path = os.path.join(os.path.dirname(__file__), "../data/phrases.tsv")
+    with open(phrase_path, encoding="utf-8", newline="") as source:
+        phrases = list(csv.DictReader(source, delimiter="\t"))
+    if not 3000 <= len(phrases) <= 5000:
+        raise SystemExit(f"短语数量异常：{len(phrases)}")
+
+    people = "me you him her us them someone somebody".split()
+    forms = {}
+    for row in phrases:
+        pattern, gloss, mode = row["pattern"], row["gloss"], row["mode"]
+        canonical = pattern.replace("{person}", "someone")
+        if (not re.fullmatch(r"[a-z]+(?: [a-z]+){1,5}", canonical)
+                or not HAN.search(gloss) or row["source"] not in {"ECDICT", "project"}
+                or mode not in {"fixed", "verb", "split", "plural", "article"}):
+            raise SystemExit(f"短语格式不合法：{pattern}")
+        connection.execute("INSERT INTO phrases VALUES (?, ?, ?)", (pattern, gloss, canonical))
+        first, *rest = pattern.split()
+        heads = {first}
+        if mode in {"verb", "split", "article"}:
+            heads.update(form for kind, form in exchange_forms(indexed[first]["exchange"])
+                         if kind in {"p", "d", "3", "i"} and form.isalpha())
+            # ECDICT 的 be 和 get 词头只列了部分形式。
+            if first == "be":
+                heads.update(["am", "are", "were"])
+            if first == "get":
+                heads.add("gotten")
+
+        tails = {tuple(rest)}
+        if "{person}" in rest:
+            tails = {tuple(person if part == "{person}" else part for part in rest) for person in people}
+        if mode == "split":
+            tails.update((obj, *rest) for obj in ["it", *people])
+        if mode in {"article", "plural"}:
+            # make a decision → made decisions；take notes 不做任意反向还原。
+            nouns = rest[1:] if mode == "article" else rest
+            plurals = {word for kind, word in exchange_forms(indexed[nouns[-1]]["exchange"]) if kind == "s"}
+            if not plurals or (mode == "article" and rest[0] not in {"a", "an"}):
+                raise SystemExit(f"缺少复数或冠词：{pattern}")
+            tails.update((*nouns[:-1], plural) for plural in plurals)
+        for head in heads:
+            for tail in tails:
+                form = " ".join((head, *tail))
+                if not re.fullmatch(r"[a-z]+(?: [a-z]+){1,5}", form):
+                    raise SystemExit(f"不合法的短语变体：{form}")
+                # 原文精确匹配优先于另一短语的词形。
+                if form == canonical or form not in forms:
+                    forms[form] = pattern
+    connection.executemany("INSERT INTO phrase_forms VALUES (?, ?)", sorted(forms.items()))
+    if connection.execute("PRAGMA foreign_key_check(phrase_forms)").fetchone():
+        raise SystemExit("短语索引引用了不存在的词组")
+    print(f"phrases: {len(phrases)} 个词组, {len(forms)} 种拼写")
+
+
 def build(rows, output, core_rows=None):
     indexed = {row["word"]: row for row in rows}
     core = {row["word"] for row in core_rows} if core_rows is not None else {
@@ -299,7 +355,12 @@ def build(rows, output, core_rows=None):
                 short_gloss TEXT,
                 PRIMARY KEY (form, lemma, kind)
             ) WITHOUT ROWID;
-            CREATE TABLE phrases (pattern TEXT PRIMARY KEY, gloss TEXT NOT NULL) WITHOUT ROWID;
+            CREATE TABLE phrases (
+                pattern TEXT PRIMARY KEY, gloss TEXT NOT NULL, canonical TEXT NOT NULL UNIQUE
+            ) WITHOUT ROWID;
+            CREATE TABLE phrase_forms (
+                form TEXT PRIMARY KEY, pattern TEXT NOT NULL REFERENCES phrases(pattern)
+            ) WITHOUT ROWID;
         """)
         glosses = {("foiled", "foil"): "挫败、阻止"}
         connection.executemany(
@@ -308,11 +369,7 @@ def build(rows, output, core_rows=None):
              for form, lemma, kind in sorted(readings)
              if form_map.get(form, form) != lemma],
         )
-        phrase_path = os.path.join(os.path.dirname(__file__), "../data/phrases.tsv")
-        with open(phrase_path, encoding="utf-8", newline="") as source:
-            phrases = csv.DictReader(source, delimiter="\t")
-            connection.executemany("INSERT INTO phrases VALUES (?, ?)",
-                                   [(row["pattern"], row["gloss"]) for row in phrases])
+        build_phrases(connection, indexed)
         connection.commit()
         connection.execute("VACUUM")
         if os.path.getsize(temp_path) >= 100 * 1024**2:

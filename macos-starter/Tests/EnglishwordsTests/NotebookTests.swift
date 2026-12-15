@@ -107,6 +107,14 @@ func contextualNotebook() async throws {
     sqlite3_close(legacy)
     let store = NotebookStore(url: url)
     #expect(try await store.favorites() == ["abduct"])
+    let snapshots = try FileManager.default.contentsOfDirectory(atPath: root.path).filter { $0.hasPrefix("user.before-v1-") }
+    let snapshot = try #require(snapshots.first)
+    var old: OpaquePointer?
+    try #require(sqlite3_open_v2(root.appendingPathComponent(snapshot).path, &old, SQLITE_OPEN_READONLY, nil) == SQLITE_OK)
+    defer { sqlite3_close(old) }
+    let previous = try #require(old)
+    #expect(try NotebookStore.rows(previous, "PRAGMA user_version") { sqlite3_column_int($0, 0) } == [1])
+    #expect(try NotebookStore.rows(previous, "SELECT word FROM favorites") { NotebookStore.text($0, 0) } == ["abduct"])
     #expect(try await store.history().count == 1)
     let text = "They foiled it, then foiled it again."
     let context = LookupContext(sentence: text, range: NSRange(location: 21, length: 6))

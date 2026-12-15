@@ -57,6 +57,18 @@ final class TranslationCoordinator: Translating {
         return result
     }
 
+    func explain(sentence: String, word: String) async throws -> TranslationResult {
+        try Task.checkCancellation()
+        guard preferences.onlineEnabled else { throw TranslationError.onlineDisabled }
+        let message = try OnlineMessage.explanation(sentence: sentence, word: word)
+        guard let provider = makeOnlineProvider() as? any OnlineTranslationProviding else {
+            throw TranslationError.configurationMissing
+        }
+        let result = try await provider.send(message)
+        try Task.checkCancellation()
+        return result
+    }
+
     func onlineAvailability() -> OnlineAvailability {
         guard preferences.onlineEnabled else { return .disabled }
         return makeOnlineProvider() == nil ? .missingCredentials : .ready

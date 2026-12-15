@@ -7,7 +7,7 @@
     <StackPanel Margin="18,14,18,18">
         <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <TextBox x:Name="WordInput" AutomationProperties.Name="英文单词"
+            <TextBox x:Name="WordInput" AutomationProperties.Name="英文单词或短语"
                      AutomationProperties.HelpText="按回车查询原文，或按方向键选择候选词"
                      Background="{DynamicResource SurfaceBrush}" FontSize="17" MinHeight="44" VerticalContentAlignment="Center"/>
             <Button x:Name="SearchButton" Grid.Column="1" Content="查询" Tag="primary" MinWidth="68" Margin="8,0,0,0"

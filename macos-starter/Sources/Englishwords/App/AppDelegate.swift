@@ -136,6 +136,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - 装配
 
     private func setupLookup() {
+        panels.translator = translator
+        notebookModel.onRestored = { [weak self] in self?.panels.hide() }
         notebookModel.dictionary = store
         notebookModel.launchVideo = { [weak self] bookmark in self?.subtitles.open(bookmark) }
         panels.relatedWords = { [weak self] id, word in
@@ -154,9 +156,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let open = state.request.trigger == .example || state.request.previous != nil
             self.panels.show(state, mode: open ? .expanded : .compact)
             guard case .result(let request, let result) = state, request.trigger != .example, let word = result.notebookWord else { return }
-            Task { [weak self, store = self.notebookStore] in
+            Task { [weak self, store = self.notebookStore, session = self.panels.study] in
                 do {
-                    try await store.recordLookup(word: word, source: result.source, trigger: request.trigger)
+                    let prior = try await store.recordLookup(word: word, source: result.source, trigger: request.trigger)
+                    session.reminder = prior
+                    if prior.count > 0 {
+                        session.example = try? await store.examples(word: word).first?.context.sentence
+                    }
                     self?.notebookWindow.refreshIfVisible()
                 } catch {
                     FileLog.write("记录查词历史失败")
@@ -560,7 +566,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func submitLookup(_ request: LookupRequest) {
         guard manualSearch?.window?.isVisible != true else { return }
         if request.trigger.isPassive,
-           regionPicker.isPicking || subtitlePicker.isPicking || panels.isShowingSubtitle {
+           regionPicker.isPicking || subtitlePicker.isPicking || panels.isShowingSubtitle || panels.isExplaining {
             return
         }
         if coordinator.submit(request) {

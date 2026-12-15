@@ -8,7 +8,7 @@ namespace Englishwords.Core.Translate;
 /// <summary>
 /// OpenAI 兼容协议联网翻译实现。
 /// </summary>
-public sealed partial class OpenAICompatProvider : ITranslationProviding
+public sealed partial class OpenAICompatProvider : IOnlineTranslationProviding
 {
     private static readonly HttpClient SharedHttpClient = new();
 
@@ -46,9 +46,11 @@ public sealed partial class OpenAICompatProvider : ITranslationProviding
         TranslationRequest request,
         CancellationToken cancellationToken = default)
     {
-        var text = (request.Text ?? string.Empty).Trim();
-        if (text.Length == 0) throw new TranslationException(TranslationErrorKind.EmptyText);
+        return await SendAsync(OnlineMessage.Translation(request), cancellationToken).ConfigureAwait(false);
+    }
 
+    public async Task<TranslationResult> SendAsync(OnlineMessage input, CancellationToken cancellationToken)
+    {
         var endpoint = AppendPath(BaseUrl, "chat/completions");
         var payload = new
         {
@@ -56,8 +58,8 @@ public sealed partial class OpenAICompatProvider : ITranslationProviding
             temperature = 0,
             messages = new[]
             {
-                new { role = "system", content = BuildPrompt(request.Target) },
-                new { role = "user", content = text }
+                new { role = "system", content = input.SystemPrompt },
+                new { role = "user", content = input.Text }
             }
         };
 
@@ -69,14 +71,14 @@ public sealed partial class OpenAICompatProvider : ITranslationProviding
             };
             message.Headers.Authorization = new AuthenticationHeaderValue("Bearer", ApiKey);
             return message;
-        }, Timeout, cancellationToken).ConfigureAwait(false);
+        }, Timeout, cancellationToken, input.IsExplanation).ConfigureAwait(false);
         var content = ExtractContent(body)
             ?? throw new TranslationException(TranslationErrorKind.Service, "响应格式无法解析");
 
         var cleaned = Clean(content);
         if (cleaned.Length == 0) throw new TranslationException(TranslationErrorKind.Service, "服务返回空译文");
 
-        return new TranslationResult(cleaned, Id, DisplayName);
+        return new TranslationResult(input.Render(cleaned), Id, DisplayName);
     }
 
     public async Task<IReadOnlyList<string>> FetchModelsAsync(CancellationToken cancellationToken = default)
@@ -131,7 +133,8 @@ public sealed partial class OpenAICompatProvider : ITranslationProviding
         HttpClient client,
         Func<HttpRequestMessage> createRequest,
         TimeSpan timeout,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool isExplanation = false)
     {
         try
         {
@@ -143,9 +146,9 @@ public sealed partial class OpenAICompatProvider : ITranslationProviding
                 var data = await resp.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
                 if (!resp.IsSuccessStatusCode)
                 {
-                    throw new TranslationException(
-                        TranslationErrorKind.Service,
-                        $"HTTP {(int)resp.StatusCode}{ExtractErrorDetail(data)}");
+                    // 讲解请求的错误体可能回显用户原文或密钥。
+                    var detail = isExplanation ? string.Empty : ExtractErrorDetail(data);
+                    throw new TranslationException(TranslationErrorKind.Service, $"HTTP {(int)resp.StatusCode}{detail}");
                 }
                 return data;
             }, cancellationToken).ConfigureAwait(false);
@@ -163,7 +166,8 @@ public sealed partial class OpenAICompatProvider : ITranslationProviding
         }
         catch (Exception ex)
         {
-            throw new TranslationException(TranslationErrorKind.Service, ex.Message);
+            throw new TranslationException(TranslationErrorKind.Service,
+                isExplanation ? "AI 讲解请求失败，请检查网络和服务地址。" : ex.Message);
         }
     }
 

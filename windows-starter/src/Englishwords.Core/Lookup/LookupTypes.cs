@@ -79,16 +79,36 @@ public sealed record LookupContext
         return new LookupContext(text[first..end], start - first, length);
     }
 
-    public string? Match(string pattern)
+    private static readonly Regex Word = new(@"(?<![A-Za-z0-9_])[A-Za-z]+(?![A-Za-z0-9_])");
+
+    // 与构建脚本的六词上限一致，最多检查 20 个覆盖整个选区的窗口。
+    internal IEnumerable<(string Key, int Start, int Length)> PhraseCandidates()
     {
-        if (Selected is null) return null;
-        var parts = pattern.Split(' ').Select(part => part == "{person}"
-            ? "(?:me|you|him|her|us|them)" : Regex.Escape(part));
-        var expression = "(?<![A-Za-z])" + string.Join(@"\s+", parts) + "(?![A-Za-z])";
-        foreach (Match hit in Regex.Matches(Sentence, expression, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
-            if (hit.Index <= Start && hit.Index + hit.Length >= Start + Length) return hit.Value;
-        return null;
+        if (Selected is null) yield break;
+        var words = Word.Matches(Sentence);
+        var anchor = 0;
+        while (anchor < words.Count && words[anchor].Index + words[anchor].Length <= Start) anchor++;
+        if (anchor == words.Count || words[anchor].Index > Start) yield break;
+        for (var size = Math.Min(6, words.Count); size >= 2; size--)
+        {
+            var lastStart = Math.Min(anchor, words.Count - size);
+            for (var i = Math.Max(0, anchor - size + 1); i <= lastStart; i++)
+            {
+                var first = words[i].Index;
+                var last = words[i + size - 1];
+                var end = last.Index + last.Length;
+                if (end < Start + Length) continue;
+                var parts = Sentence[first..end].Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+                // 标点和数字保留在查询键中，不会误把 “give, up” 当作 “give up”。
+                if (parts.Length == size) yield return (string.Join(" ", parts).ToLowerInvariant(), first, end - first);
+            }
+        }
     }
+}
+
+public sealed record PhraseMatch(string Text, string Canonical, string Gloss, LookupContext Context)
+{
+    public string Display => $"{Text} · {Gloss}";
 }
 
 public sealed record LookupRequest(
@@ -120,13 +140,15 @@ public sealed class LookupResult
     public string? Note { get; set; }
 
     public IReadOnlyList<string> Readings { get; set; } = [];
-    public string? Phrase { get; set; }
+    public string? Phrase => Title == PhraseMatch?.Canonical ? null : PhraseMatch?.Display;
+    public PhraseMatch? PhraseMatch { get; set; }
 
     public string? NotebookWord
     {
         get
         {
             if (Kind != TextKind.Word) return null;
+            if (PhraseMatch is not null && Title == PhraseMatch.Canonical) return Title;
             var word = TextFilter.NormalizeWord(string.IsNullOrEmpty(Title) ? Input : Title);
             return string.IsNullOrEmpty(word) ? null : word;
         }

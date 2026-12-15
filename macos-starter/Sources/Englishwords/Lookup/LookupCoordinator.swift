@@ -81,6 +81,16 @@ final class LookupCoordinator {
         case .rejected(let reason):
             return .failure(request, reason.message)
         case .sentence(let text):
+            // 精确命中的短语使用本地词卡，翻译快捷键仍尊重用户的显式选择。
+            if request.mode == .lookup, preferences.dictionarySources.contains(where: { $0.enabled && $0.kind == .builtin }),
+               let phrase = await Task.detached(priority: .userInitiated, operation: { [store] in
+                   store.lookupPhrase(text)
+               }).value {
+                let entry = Entry(word: phrase.canonical, translation: phrase.gloss, dictionary: "内置短语")
+                var result = LookupResult.word(input: text, entry: entry, morphology: nil, note: request.note)
+                result.phraseMatch = phrase
+                return .result(request, result)
+            }
             return try await translate(text: text, request: request, kind: .sentence, note: request.note)
         case .word(let word):
             return try await resolveWord(word, request: request)
@@ -116,7 +126,11 @@ final class LookupCoordinator {
                     let note = notes.isEmpty ? nil : notes.joined(separator: "\n")
                     var result = LookupResult.word(input: word, entry: entry, morphology: morphology, note: note)
                     result.readings = store.readingHints(for: word, excluding: entry.word)
-                    if let context = request.context { result.phrase = store.phrase(in: context) }
+                    if let context = request.context, preferences.dictionarySources.contains(where: { $0.enabled && $0.kind == .builtin }) {
+                        result.phraseMatch = await Task.detached(priority: .userInitiated) { [store] in
+                            store.phraseMatch(in: context)
+                        }.value
+                    }
                     if source.kind == .system,
                        let chinese = await translatedDefinition(entry.translation) {
                         result.originalText = entry.translation

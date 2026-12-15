@@ -45,6 +45,9 @@ final class PanelController {
     var isShowingSubtitle: Bool { isVisible && subtitle != nil }
 
     /// 面板被收起（Esc / 超时 / 新入口）时通知外层，用于丢弃在途查询。
+    var translator: TranslationCoordinator?
+    private(set) var study = StudySession()
+    var isExplaining: Bool { study.explaining }
     var onHide: (() -> Void)?
     var onOpenTranslationSettings: (() -> Void)?
     var onBackToSubtitle: (() -> Void)?
@@ -99,13 +102,16 @@ final class PanelController {
     // MARK: - 对外
 
     func show(_ state: LookupState, mode: Mode = .compact) {
+        study.cancel()
+        study = StudySession()
+        study.busyChanged = { [weak self] in self?.restartHideTimer() }
         // Loading 已展开时，结果回来不要突然塌缩；紧凑切展开时给一次触觉反馈
         let keepExpanded = isVisible && subtitle == nil
             && (self.mode == .expanded || pointerInside) && mode == .compact
         let previousMode = self.mode
         let previousRequest = self.state?.request
         if case .loading = state { Speaker.shared.stop(owner: pronunciationOwner) }
-        if !isVisible || previousRequest?.text != state.request.text ||
+        if !isVisible || previousRequest?.context?.sentence != state.request.context?.sentence || previousRequest?.text != state.request.text ||
             previousRequest?.trigger != state.request.trigger || previousRequest?.mode != state.request.mode {
             Speaker.shared.stop(owner: pronunciationOwner)
             resetResultFocus()
@@ -131,6 +137,7 @@ final class PanelController {
         Speaker.shared.stop(owner: pronunciationOwner)
         guard let screen = screen ?? NSScreen.main else { return }
         resetResultFocus()
+        study.cancel()
         subtitle = view
         state = nil
         mode = .expanded
@@ -150,6 +157,7 @@ final class PanelController {
     }
 
     func hide() {
+        study.cancel()
         Speaker.shared.stop(owner: pronunciationOwner)
         hideWorkItem?.cancel()
         hideWorkItem = nil
@@ -237,7 +245,7 @@ final class PanelController {
         if inside {
             if preferences.expandsOnHover { expand() }
         } else {
-            if preferences.expandsOnHover, !accessibilityFocusInside { collapse() }
+            if preferences.expandsOnHover, !accessibilityFocusInside, !study.explaining { collapse() }
         }
         restartHideTimer()
     }
@@ -328,6 +336,8 @@ final class PanelController {
             showWordParts: preferences.showWordParts,
             lookupShortcut: preferences.lookupHotKey.display,
             notebook: notebook,
+            study: study,
+            translator: translator,
             relatedWords: relatedWords,
             lookupRelated: lookupRelated,
             lookupPrevious: lookupPrevious,
@@ -369,7 +379,7 @@ final class PanelController {
         hideWorkItem?.cancel()
         hideWorkItem = nil
         // 字幕不需要自动隐藏，由用户或 Esc 收起
-        guard isVisible, subtitle == nil, !pointerInside, !accessibilityFocusInside else { return }
+        guard isVisible, !study.explaining, subtitle == nil, !pointerInside, !accessibilityFocusInside else { return }
         if case .loading? = state { return }
         let item = DispatchWorkItem { [weak self] in
             guard let self, !self.accessibilityFocusInside, !self.contains(NSEvent.mouseLocation) else { return }

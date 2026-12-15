@@ -45,6 +45,8 @@ struct ResultView: View {
     var showWordParts = true
     let lookupShortcut: String
     var notebook: NotebookModel? = nil
+    var study: StudySession?
+    var translator: TranslationCoordinator?
     var relatedWords: ((Int32, String) async -> [Entry])? = nil
     var lookupRelated: ((String, LookupRequest) -> Void)? = nil
     var lookupPrevious: ((String, NSScreen?) -> Void)? = nil
@@ -184,6 +186,7 @@ struct ResultView: View {
         case .loading: return nil
         case .result(_, let result):
             guard result.kind == .word else { return nil }
+            if result.phrase == nil, let phrase = result.phraseMatch { return phrase.text }
         default:
             guard request.mode == .lookup else { return nil }
         }
@@ -200,7 +203,9 @@ struct ResultView: View {
     }
 
     private var pronunciationWords: [String] {
-        [pronunciationWord, pronunciationHeadword].compactMap { $0 }
+        var words = [pronunciationWord, pronunciationHeadword].compactMap { $0 }
+        if case .result(_, let result) = state, let phrase = result.phraseMatch { words.append(phrase.text) }
+        return words
     }
 
     @ViewBuilder
@@ -233,7 +238,7 @@ struct ResultView: View {
         switch state {
         case .loading(let request): return request.text
         case .miss(let request): return pronunciationWord == nil ? request.text : "未收录"
-        case .result(_, let result): return firstLine(result.body)
+        case .result(_, let result): return result.phrase ?? firstLine(result.body)
         case .failure(_, let message), .languagePackRequired(_, let message): return firstLine(message)
         }
     }
@@ -260,8 +265,12 @@ struct ResultView: View {
             } else {
                 header(result)
                 Divider().padding(.top, 12)
-                if let phrase = result.phrase {
-                    Text(phrase).foregroundStyle(Lexicon.link).padding(.top, 8)
+                if let phrase = result.phraseMatch {
+                    if result.phrase != nil {
+                        phraseCard(phrase)
+                    } else if phrase.text.lowercased() != phrase.canonical {
+                        Text("原形 \(phrase.canonical)").foregroundStyle(Lexicon.link).padding(.top, 8)
+                    }
                 }
                 ForEach(result.readings, id: \.self) { reading in
                     Text(reading).foregroundStyle(Lexicon.ink).padding(.top, 8)
@@ -290,14 +299,56 @@ struct ResultView: View {
                     .fixedSize(horizontal: false, vertical: true).padding(.top, 10)
                     .accessibilityFocused($accessibilityFocus, equals: .note)
             }
+            studyControls(result)
             sourceLine(result)
             footer
         case .miss(let request):
             status(title: "未收录", message: "词典里没有「\(request.text)」。选中一句话可以直接翻译。")
         case .failure(_, let message):
             status(title: "没能完成查询", message: message)
+            studyControls(nil)
         case .languagePackRequired(_, let message):
             status(title: "缺少语言包", message: message, settingsAction: onOpenTranslationSettings)
+            studyControls(nil)
+        }
+    }
+
+    @ViewBuilder private func studyControls(_ result: LookupResult?) -> some View {
+        if let study, let translator, state.request.trigger != .example {
+            switch TextFilter.classify(state.request.text) {
+            case .rejected: EmptyView()
+            default:
+                StudyControls(session: study, request: state.request, result: result, notebook: notebook,
+                              translator: translator, openSettings: onOpenTranslationSettings)
+            }
+        }
+    }
+
+    private func phraseCard(_ phrase: PhraseMatch) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Text(verbatim: phrase.text).font(.headline).foregroundStyle(Lexicon.link)
+                pronunciationButton(phrase.text)
+                Spacer(minLength: 0)
+                if let notebook { NotebookStar(model: notebook, word: phrase.canonical) }
+            }
+            if phrase.text.lowercased() != phrase.canonical {
+                Text("原形 \(phrase.canonical)").font(.callout).foregroundStyle(Lexicon.secondary)
+            }
+            Text(verbatim: phrase.gloss).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .background(Lexicon.subtle, in: RoundedRectangle(cornerRadius: 12))
+        .padding(.top, 10)
+    }
+
+    private func saveExample(_ notebook: NotebookModel, word: String, context: LookupContext, meaning: String) {
+        savingInProgress = true
+        Task {
+            let saved = await notebook.saveExample(word: word, context: context, meaning: meaning)
+            exampleStatus = saved ? (word.contains(" ") ? "已收藏短语和原句" : "已收藏原句") : (notebook.error ?? "保存失败")
+            savingInProgress = false
+            if saved { savingExample = false }
         }
     }
 
@@ -306,16 +357,15 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 6) {
             if savingExample {
                 Text(context.sentence).fixedSize(horizontal: false, vertical: true)
-                ForEach(Array(([result.phrase].compactMap { $0 } + result.readings + [firstLine(result.body)]).enumerated()),
+                if let phrase = result.phraseMatch {
+                    Button("收藏短语和原句 · \(phrase.canonical)") {
+                        saveExample(notebook, word: phrase.canonical, context: phrase.context, meaning: phrase.gloss)
+                    }.disabled(savingInProgress)
+                }
+                ForEach(Array((result.readings + [firstLine(result.body)]).enumerated()),
                         id: \.offset) { _, meaning in
                     Button("保存 · \(firstLine(meaning))") {
-                        savingInProgress = true
-                        Task {
-                            let saved = await notebook.saveExample(word: word, context: context, meaning: meaning)
-                            exampleStatus = saved ? "已收藏原句" : (notebook.error ?? "保存失败")
-                            savingInProgress = false
-                            if saved { savingExample = false }
-                        }
+                        saveExample(notebook, word: word, context: context, meaning: meaning)
                     }.disabled(savingInProgress)
                 }
                 Button("取消") { savingExample = false }.disabled(savingInProgress)
@@ -323,7 +373,9 @@ struct ResultView: View {
                 Button("连同原句收藏") { savingExample = true }
             }
             if !exampleStatus.isEmpty { Text(exampleStatus).font(.callout) }
-        }.padding(.top, 10)
+        }
+        .buttonStyle(StudyButtonStyle())
+        .padding(.top, 10)
     }
 
     private func sourceLine(_ result: LookupResult) -> some View {
@@ -346,6 +398,7 @@ struct ResultView: View {
         return HStack(spacing: 2) {
             Button {
                 if speaking { speaker.stop(owner: pronunciationOwner) }
+                else if word.contains(where: { $0.isWhitespace }) { speaker.speakPhrase(word, owner: pronunciationOwner) }
                 else { speaker.speak(word, owner: pronunciationOwner) }
             } label: {
                 LexiconIcon(speaking ? .stop : .volume, size: 17)

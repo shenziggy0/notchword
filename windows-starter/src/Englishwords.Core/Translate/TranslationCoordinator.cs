@@ -82,6 +82,20 @@ public sealed class TranslationCoordinator : ITranslating
         return result;
     }
 
+    public async Task<TranslationResult> ExplainAsync(
+        string sentence, string word, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!_preferences.OnlineEnabled) throw new TranslationException(TranslationErrorKind.OnlineDisabled);
+        var message = OnlineMessage.Explanation(sentence, word);
+        if (CreateProvider() is not IOnlineTranslationProviding provider)
+            throw new TranslationException(TranslationErrorKind.ConfigurationMissing);
+
+        var result = await provider.SendAsync(message, cancellationToken).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        return result;
+    }
+
     public OnlineAvailability GetOnlineAvailability()
     {
         if (!_preferences.OnlineEnabled) return OnlineAvailability.Disabled;

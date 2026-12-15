@@ -317,17 +317,39 @@ public sealed class DictionaryStore : IDisposable
         }
     }
 
-    public string? FindPhrase(LookupContext context)
+    public string? FindPhrase(LookupContext context) => FindPhraseMatch(context)?.Display;
+
+    /// <summary>仅接受整段匹配，不会把包含短语的长句截成局部查询。</summary>
+    public PhraseMatch? LookupPhrase(string text) => text.Length <= 800
+        ? FindPhraseMatch(new LookupContext(text, 0, text.Length)) : null;
+
+    public PhraseMatch? FindPhraseMatch(LookupContext context)
     {
         lock (_sync)
         {
-            if (_db is null || !TableExists(_db, "phrases")) return null;
+            if (_disposed || _db is null) return null;
             using var cmd = _db.CreateCommand();
-            cmd.CommandText = "SELECT pattern, gloss FROM phrases ORDER BY length(pattern) DESC, pattern";
-            using var reader = cmd.ExecuteReader();
-            while (reader.Read())
-                if (context.Match(reader.GetString(0)) is { } hit)
-                    return $"{hit} · {reader.GetString(1)}";
+            cmd.CommandText = """
+                SELECT p.canonical, p.gloss FROM phrase_forms f JOIN phrases p ON p.pattern = f.pattern
+                WHERE f.form = $form
+                """;
+            var key = cmd.Parameters.Add("$form", SqliteType.Text);
+            try
+            {
+                foreach (var (form, start, length) in context.PhraseCandidates())
+                {
+                    key.Value = form;
+                    using var reader = cmd.ExecuteReader();
+                    if (!reader.Read()) continue;
+                    var match = new LookupContext(context.Sentence, start, length);
+                    return new PhraseMatch(match.Selected!, reader.GetString(0), reader.GetString(1), match);
+                }
+            }
+            catch (SqliteException)
+            {
+                // 旧词库没有短语索引。附加查询失败时保留主词条。
+                return null;
+            }
             return null;
         }
     }

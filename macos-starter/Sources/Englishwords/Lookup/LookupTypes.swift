@@ -92,19 +92,36 @@ struct LookupContext: Sendable {
         return context.selected == nil ? nil : context
     }
 
-    func match(_ pattern: String) -> String? {
-        guard selected != nil else { return nil }
-        let words = pattern.split(separator: " ").map {
-            $0 == "{person}" ? "(?:me|you|him|her|us|them)" : NSRegularExpression.escapedPattern(for: String($0))
-        }.joined(separator: #"\s+"#)
-        guard let regex = try? NSRegularExpression(pattern: "(?<![A-Za-z])" + words + "(?![A-Za-z])",
-                                                   options: .caseInsensitive) else { return nil }
-        let matches = regex.matches(in: sentence, range: NSRange(sentence.startIndex..., in: sentence))
-        guard let hit = matches.first(where: {
-            $0.range.location <= range.location && NSMaxRange($0.range) >= NSMaxRange(range)
-        }) else { return nil }
-        return (sentence as NSString).substring(with: hit.range)
+    private static let word = try! NSRegularExpression(pattern: #"(?<![A-Za-z0-9_])[A-Za-z]+(?![A-Za-z0-9_])"#)
+
+    /// 构建脚本限制词组最多六词。只检查覆盖整个选区的窗口，从长到短，最多 20 个。
+    var phraseCandidates: [(key: String, range: NSRange)] {
+        guard selected != nil else { return [] }
+        let source = sentence as NSString
+        let words = Self.word.matches(in: sentence, range: NSRange(location: 0, length: source.length))
+        guard let anchor = words.firstIndex(where: { NSLocationInRange(range.location, $0.range) }) else { return [] }
+        var candidates: [(String, NSRange)] = []
+        for size in stride(from: min(6, words.count), through: 2, by: -1) {
+            for start in max(0, anchor - size + 1)...min(anchor, words.count - size) {
+                let span = NSUnionRange(words[start].range, words[start + size - 1].range)
+                guard NSMaxRange(span) >= NSMaxRange(range) else { continue }
+                let parts = source.substring(with: span).split(whereSeparator: \.isWhitespace)
+                // 标点、数字等不能被跳过，例如 “give, up” 不能当作 “give up”。
+                guard parts.count == size else { continue }
+                candidates.append((parts.joined(separator: " ").lowercased(), span))
+            }
+        }
+        return candidates
     }
+}
+
+struct PhraseMatch: Sendable {
+    let text: String
+    let canonical: String
+    let gloss: String
+    let context: LookupContext
+
+    var display: String { "\(text) · \(gloss)" }
 }
 
 struct VideoBookmark: Sendable {
@@ -139,10 +156,13 @@ struct LookupResult {
     var note: String?              // 降级说明，例如内置库读取失败
 
     var readings: [String] = []
-    var phrase: String? = nil
+    // 直接查短语已有独立词卡。仅在查单词时额外展示命中的搭配。
+    var phrase: String? { title == phraseMatch?.canonical ? nil : phraseMatch?.display }
+    var phraseMatch: PhraseMatch? = nil
 
     var notebookWord: String? {
         guard kind == .word else { return nil }
+        if let phraseMatch, title == phraseMatch.canonical { return title }
         let word = TextFilter.normalizeWord(title.isEmpty ? input : title)
         return word.isEmpty ? nil : word
     }

@@ -3,7 +3,7 @@ import Foundation
 /// OpenAI 兼容的联网翻译。
 ///
 /// 只接入一个可由配置指定的服务，不做供应商目录。
-struct OpenAICompatProvider: TranslationProviding {
+struct OpenAICompatProvider: OnlineTranslationProviding {
 
     let id: String
     let displayName: String
@@ -22,9 +22,10 @@ struct OpenAICompatProvider: TranslationProviding {
     }
 
     func translate(_ request: TranslationRequest) async throws -> TranslationResult {
-        let text = request.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { throw TranslationError.emptyText }
+        try await send(.translation(request))
+    }
 
+    func send(_ message: OnlineMessage) async throws -> TranslationResult {
         var url = baseURL
         url.appendPathComponent("chat/completions")
 
@@ -38,20 +39,20 @@ struct OpenAICompatProvider: TranslationProviding {
             "model": model,
             "temperature": 0,
             "messages": [
-                ["role": "system", "content": Self.prompt(target: request.target)],
-                ["role": "user", "content": text]
+                ["role": "system", "content": message.system],
+                ["role": "user", "content": message.text]
             ]
         ]
         urlRequest.httpBody = try JSONSerialization.data(withJSONObject: body)
 
-        let data = try await Self.responseData(for: urlRequest)
+        let data = try await Self.responseData(for: urlRequest, isExplanation: message.isExplanation)
         guard let content = Self.content(from: data) else {
             throw TranslationError.service("响应格式无法解析")
         }
         let cleaned = Self.clean(content)
         guard !cleaned.isEmpty else { throw TranslationError.service("服务返回空译文") }
 
-        return TranslationResult(text: cleaned, providerID: id, providerName: displayName)
+        return TranslationResult(text: try message.render(cleaned), providerID: id, providerName: displayName)
     }
 
     func fetchModels() async throws -> [String] {
@@ -72,7 +73,7 @@ struct OpenAICompatProvider: TranslationProviding {
         return Array(Set(list.data.map(\.id).filter { !$0.isEmpty })).sorted()
     }
 
-    static func responseData(for urlRequest: URLRequest) async throws -> Data {
+    static func responseData(for urlRequest: URLRequest, isExplanation: Bool = false) async throws -> Data {
         let data: Data
         let response: URLResponse
         do {
@@ -87,14 +88,16 @@ struct OpenAICompatProvider: TranslationProviding {
         } catch where TranslationError.isCancellation(error) {
             throw TranslationError.cancelled
         } catch {
-            throw TranslationError.service(error.localizedDescription)
+            throw TranslationError.service(isExplanation ? "AI 讲解请求失败，请检查网络和服务地址。" : error.localizedDescription)
         }
 
         guard let http = response as? HTTPURLResponse else {
             throw TranslationError.service("响应无效")
         }
         guard (200..<300).contains(http.statusCode) else {
-            throw TranslationError.service("HTTP \(http.statusCode)\(Self.errorDetail(from: data))")
+            // 讲解请求的错误体可能回显用户原文或密钥。
+            let detail = isExplanation ? "" : Self.errorDetail(from: data)
+            throw TranslationError.service("HTTP \(http.statusCode)\(detail)")
         }
 
         return data

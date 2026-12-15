@@ -115,6 +115,16 @@ public sealed class PronunciationPlayer : IDisposable
             _ = StartRecordingAsync(word, _request!.Token);
     }
 
+    // 多词短语只使用系统语音，不向录音站点发送原句。
+    public void PlayPhrase(string phrase, object owner)
+    {
+        var toggleOff = IsPlaying(phrase, owner);
+        Stop();
+        if (toggleOff || string.IsNullOrWhiteSpace(phrase)) return;
+        Begin(phrase, null, owner);
+        Synthesize(phrase, null);
+    }
+
     private void Begin(string word, string? ipa, object? owner)
     {
         _owner = owner;

@@ -107,7 +107,7 @@
                         <Border Style="{StaticResource ContentCard}" Padding="16,4">
                             <CheckBox Style="{StaticResource SwitchRow}" x:Name="OnlineEnabledToggle" Content="启用联网翻译" Checked="OnlineEnabled_Changed" Unchecked="OnlineEnabled_Changed"/>
                         </Border>
-                        <TextBlock Text="单词可离线查，整句翻译需配置联网服务。" TextWrapping="Wrap" Margin="6,10,0,0"/>
+                        <TextBlock Text="单词和收录的短语可离线查。整句翻译需联网。AI 讲解会在确认后发送预览原文和目标词，可能产生费用。" TextWrapping="Wrap" Margin="6,10,0,0"/>
                         <StackPanel x:Name="OnlineDetails">
                             <TextBlock Style="{StaticResource GroupTitle}" Text="服务配置" Margin="6,16,0,7"/>
                             <Border Style="{StaticResource ContentCard}">

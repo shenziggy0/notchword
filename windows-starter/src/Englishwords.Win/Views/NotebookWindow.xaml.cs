@@ -30,6 +30,7 @@ public partial class NotebookWindow : Window
     private bool IsWide => ActualWidth >= 660;
 
     public event Action<string>? WordSelected;
+    public event Action? NotebookRestored;
 
     public NotebookWindow(NotebookStore store, DictionaryStore? dictionary)
     {
@@ -76,6 +77,64 @@ public partial class NotebookWindow : Window
             System.Windows.MessageBox.Show(this, $"读取笔记本失败：{ex.Message}", "Englishwords",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
+    }
+
+    private void BackupMenu_Click(object sender, RoutedEventArgs e)
+    {
+        BackupButton.ContextMenu.PlacementTarget = BackupButton;
+        BackupButton.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+        BackupButton.ContextMenu.IsOpen = true;
+    }
+
+    private async void ExportBackup_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = "明文备份收藏、原句、历史和复习进度（不含服务密钥），请选择新文件名",
+            FileName = $"Englishwords-{DateTime.Now:yyyyMMdd-HHmmss}.json",
+            Filter = "Englishwords 备份 (*.json)|*.json", DefaultExt = ".json"
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        BackupButton.IsEnabled = false;
+        try
+        {
+            await _store.ExportBackupAsync(dialog.FileName);
+            if (IsLoaded) System.Windows.MessageBox.Show(this, $"笔记本已备份至 {dialog.FileName}", "备份完成");
+        }
+        catch (Exception ex)
+        {
+            if (IsLoaded) System.Windows.MessageBox.Show(this, ex.Message, "备份失败");
+        }
+        finally { BackupButton.IsEnabled = true; }
+    }
+
+    private async void RestoreBackup_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Title = "从备份恢复", Filter = "Englishwords 备份 (*.json)|*.json" };
+        if (dialog.ShowDialog(this) != true) return;
+        IsEnabled = false;
+        try
+        {
+            var backup = await NotebookBackup.ReadAsync(dialog.FileName);
+            if (!IsLoaded || System.Windows.MessageBox.Show(this,
+                $"{dialog.SafeFileName}\n{backup.Summary}。\n将先自动备份当前数据，再用以上内容替换全部笔记本记录。",
+                "替换当前笔记本？", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+                return;
+            var rollback = await _store.RestoreBackupAsync(backup);
+            NotebookRestored?.Invoke();
+            if (!IsLoaded) return;
+            HistorySearch.Clear();
+            FavoritesList.SelectedIndex = HistoryList.SelectedIndex = -1;
+            ReviewContent.Children.Clear();
+            await RefreshAsync();
+            if (IsLoaded) System.Windows.MessageBox.Show(this,
+                $"已恢复{backup.Summary}。" + (rollback is null ? "" : $"\n原数据备份在 {rollback}"), "恢复完成");
+        }
+        catch (Exception ex)
+        {
+            if (IsLoaded) System.Windows.MessageBox.Show(this, ex.Message, "恢复失败");
+        }
+        finally { IsEnabled = true; }
     }
 
     private async void ExportFavorites_Click(object sender, RoutedEventArgs e)
@@ -215,6 +274,8 @@ public partial class NotebookWindow : Window
         {
             var result = _dictionary is null ? null : await _dictionary.LookupAsync(word, retryOpening: retry);
             var entry = result?.Entry;
+            var gloss = word.Contains(' ') ? _dictionary?.LookupPhrase(word)?.Gloss : null;
+            var meaning = gloss ?? entry?.Translation;
             var examples = await _store.GetExamplesAsync(word);
             if (request != _detailRequest) return;
 
@@ -223,10 +284,10 @@ public partial class NotebookWindow : Window
                 NotebookDetailPhonetic.Text = entry.Phonetic;
                 NotebookDetailPhonetic.Visibility = Visibility.Visible;
             }
-            if (!string.IsNullOrWhiteSpace(entry?.Translation))
+            if (!string.IsNullOrWhiteSpace(meaning))
                 NotebookDetailBody.Children.Add(new TextBlock
                 {
-                    Text = entry.Translation, TextWrapping = TextWrapping.Wrap, FontSize = 15
+                    Text = meaning, TextWrapping = TextWrapping.Wrap, FontSize = 15
                 });
             else
                 AddDetailRetry(result is null || result.Error is not null ? "暂时无法读取词库" : "内置词库暂无这个词的释义");
@@ -297,19 +358,22 @@ public partial class NotebookWindow : Window
     private async void Review_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button start) return;
-        start.IsEnabled = false;
+        start.IsEnabled = BackupButton.IsEnabled = false;
         try
         {
-            var words = await _store.GetReviewWordsAsync();
+            var words = await _store.GetReviewWordsAsync(limit: int.MaxValue);
+            var cards = 0;
             if (!IsLoaded) return;
             ReviewContent.Children.Clear();
             foreach (var word in words)
             {
+                if (cards == 3) break;
                 var examples = await _store.GetExamplesAsync(word);
                 var example = examples.FirstOrDefault();
                 var lookup = example is null && _dictionary is not null ? await _dictionary.LookupAsync(word) : null;
                 if (lookup?.Error is { } error) throw error;
-                var card = ReviewCard.Create(word, example, lookup?.Entry?.Translation);
+                var phrase = example is null && word.Contains(' ') ? _dictionary?.LookupPhrase(word) : null;
+                var card = ReviewCard.Create(word, example, phrase?.Gloss ?? lookup?.Entry?.Translation);
                 if (card is null) continue;
                 if (!IsLoaded) return;
                 ReviewContent.Children.Add(new TextBlock
@@ -324,23 +388,53 @@ public partial class NotebookWindow : Window
                 };
                 // 长释义换行显示，给下一题留出阅读空间。
                 var revealed = new TextBlock { TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed, FontSize = 15 };
+                var feedback = new System.Windows.Controls.WrapPanel { Visibility = Visibility.Collapsed };
+                var progress = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 12) };
+                void AddChoice(string label, ReviewAction action)
+                {
+                    var choice = new Button { Content = label, Margin = new Thickness(0, 6, 6, 0) };
+                    choice.Click += async (_, _) =>
+                    {
+                        feedback.IsEnabled = false;
+                        try
+                        {
+                            var due = await _store.ReviewAsync(word, action);
+                            progress.Text = due is null ? "已掌握，暂停复习" : $"下次复习 {due.Value.ToLocalTime():g}";
+                            feedback.Visibility = Visibility.Collapsed;
+                        }
+                        catch (Exception ex)
+                        {
+                            feedback.IsEnabled = true;
+                            progress.Text = $"复习进度保存失败，请重试。{ex.Message}";
+                        }
+                    };
+                    feedback.Children.Add(choice);
+                }
+                AddChoice("认识", ReviewAction.Known);
+                AddChoice("模糊", ReviewAction.Fuzzy);
+                AddChoice("忘记", ReviewAction.Forgotten);
+                AddChoice("已掌握", ReviewAction.Mastered);
                 answer.Click += (_, _) =>
                 {
                     revealed.Text = card.Answer;
                     revealed.Visibility = Visibility.Visible;
-                    answer.IsEnabled = false;
+                    answer.Visibility = Visibility.Collapsed;
+                    feedback.Visibility = Visibility.Visible;
                 };
                 ReviewContent.Children.Add(answer);
                 ReviewContent.Children.Add(revealed);
+                ReviewContent.Children.Add(feedback);
+                ReviewContent.Children.Add(progress);
+                cards++;
             }
             if (ReviewContent.Children.Count == 0)
                 ReviewContent.Children.Add(new TextBlock
                 {
-                    Text = "最近七天在不同日期主动查过、且有释义或例句的词会出现在这里。", TextWrapping = TextWrapping.Wrap
+                    Text = "优先复习已到期的重点词和其他到期词，再补充近七天跨日主动查询、有释义或例句的词。", TextWrapping = TextWrapping.Wrap
                 });
             NotebookWorkspace.Visibility = Visibility.Collapsed;
             ReviewSurface.Visibility = Visibility.Visible;
-            ReviewButton.Visibility = Visibility.Collapsed;
+            ReviewButton.Visibility = BackupButton.Visibility = Visibility.Collapsed;
             DesktopAppearance.Reveal(ReviewSurface);
             ReviewBackButton.Focus();
         }
@@ -348,14 +442,14 @@ public partial class NotebookWindow : Window
         {
             System.Windows.MessageBox.Show(this, ex.Message, "读取复习词失败");
         }
-        finally { start.IsEnabled = true; }
+        finally { start.IsEnabled = BackupButton.IsEnabled = true; }
     }
 
     private void CloseReview_Click(object sender, RoutedEventArgs e)
     {
         ReviewSurface.Visibility = Visibility.Collapsed;
         NotebookWorkspace.Visibility = Visibility.Visible;
-        ReviewButton.Visibility = Visibility.Visible;
+        ReviewButton.Visibility = BackupButton.Visibility = Visibility.Visible;
         DesktopAppearance.Reveal(NotebookWorkspace);
         ReviewButton.Focus();
     }

@@ -102,6 +102,9 @@ case "$CHECK" in
     *) echo "随包词库自检失败" >&2; exit 1 ;;
 esac
 
+PHRASE="$(env -u EW_DICT "$APP/Contents/MacOS/Englishwords" --check-word "ran out of")"
+[[ "$PHRASE" = "OK run out of | 用完" ]] || { echo "随包短语自检失败" >&2; exit 1; }
+
 if ! find "$APP/Contents/Resources" -name subtitle.js -type f | awk 'NF { found = 1 } END { exit !found }'; then
     echo "缺少字幕资源" >&2
     exit 1

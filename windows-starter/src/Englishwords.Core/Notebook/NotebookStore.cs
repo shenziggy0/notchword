@@ -18,7 +18,9 @@ public sealed record ReviewCard(string Prompt, string Answer)
         var prompt = (example?.Prompt ?? translation)?.Trim();
         if (string.IsNullOrWhiteSpace(prompt) || string.Equals(word, prompt, StringComparison.OrdinalIgnoreCase))
             return null;
-        return new ReviewCard(prompt, example is null ? word : $"{word} · {example.Meaning}");
+        var answer = word.Contains(' ') && example?.Context.Selected is { } selected &&
+            !string.Equals(word, selected, StringComparison.OrdinalIgnoreCase) ? $"{selected} · {word}" : word;
+        return new ReviewCard(prompt, example is null ? word : $"{answer} · {example.Meaning}");
     }
 }
 
@@ -33,9 +35,9 @@ public sealed record NotebookStats(
 
 /// <summary>
 /// 笔记本本地持久化（<c>%LOCALAPPDATA%\Englishwords\user.sqlite</c>），
-/// 表结构与 macOS 版保持 100% 兼容（<c>PRAGMA user_version = 2</c>）。
+/// 表结构与 macOS 版保持 100% 兼容（<c>PRAGMA user_version = 3</c>）。
 /// </summary>
-public sealed class NotebookStore : IDisposable
+public sealed partial class NotebookStore : IDisposable
 {
     private readonly string _dbPath;
     private readonly SemaphoreSlim _gate = new(1, 1);
@@ -46,7 +48,7 @@ public sealed class NotebookStore : IDisposable
         _dbPath = dbPath;
     }
 
-    public async Task RecordLookupAsync(
+    public async Task<LookupReminder> RecordLookupAsync(
         string word,
         string source,
         LookupTrigger trigger,
@@ -54,8 +56,9 @@ public sealed class NotebookStore : IDisposable
         CancellationToken cancellationToken = default)
     {
         var timestamp = (date ?? DateTimeOffset.UtcNow).ToUnixTimeSeconds();
-        await PerformAsync(conn =>
+        return await PerformAsync(conn =>
         {
+            var previous = ReadReminder(conn, word);
             using var cmd = conn.CreateCommand();
             cmd.CommandText = "INSERT INTO lookups(word, source, trigger, created_at) VALUES ($w, $s, $t, $c)";
             cmd.Parameters.AddWithValue("$w", word);
@@ -63,7 +66,7 @@ public sealed class NotebookStore : IDisposable
             cmd.Parameters.AddWithValue("$t", trigger.ToRawValue());
             cmd.Parameters.AddWithValue("$c", timestamp);
             cmd.ExecuteNonQuery();
-            return 0;
+            return previous;
         }, cancellationToken).ConfigureAwait(false);
     }
 
@@ -133,7 +136,7 @@ public sealed class NotebookStore : IDisposable
     public Task SaveExampleAsync(string word, LookupContext context, string meaning,
         CancellationToken cancellationToken = default)
     {
-        if (context.Selected is not { } selected || TextFilter.Classify(selected) is not TextClassification.Word ||
+        if (context.Selected is not { } selected || !ValidSelection(selected, word) ||
             string.IsNullOrWhiteSpace(word) || string.IsNullOrWhiteSpace(meaning))
             throw new ArgumentException("无法保存此原句");
         return PerformAsync(conn =>
@@ -177,15 +180,31 @@ public sealed class NotebookStore : IDisposable
         }, cancellationToken);
 
     public Task<IReadOnlyList<string>> GetReviewWordsAsync(DateTimeOffset? now = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, int limit = 3)
         => PerformAsync<IReadOnlyList<string>>(conn =>
         {
-            var date = (now ?? DateTimeOffset.Now).LocalDateTime.Date;
+            if (limit <= 0) return Array.Empty<string>();
+            var instant = now ?? DateTimeOffset.Now;
+            var scheduled = new List<string>();
+            using (var due = conn.CreateCommand())
+            {
+                due.CommandText = """
+                    SELECT word FROM reviews WHERE due_at <= $now
+                    ORDER BY focused DESC, due_at, word LIMIT $limit
+                    """;
+                due.Parameters.AddWithValue("$now", instant.ToUnixTimeSeconds());
+                due.Parameters.AddWithValue("$limit", limit);
+                using var rows = due.ExecuteReader();
+                while (rows.Read()) scheduled.Add(rows.GetString(0));
+            }
+            if (scheduled.Count == limit) return scheduled;
+            var date = instant.LocalDateTime.Date;
             var start = date.AddDays(-6);
             var end = date.AddDays(1);
             using var cmd = conn.CreateCommand();
             cmd.CommandText = """
                 SELECT word, created_at FROM lookups WHERE created_at >= $start AND created_at < $end
+                AND NOT EXISTS (SELECT 1 FROM reviews WHERE reviews.word = lookups.word)
                 AND trigger IN ('hotkey', 'translate', 'menu', 'clipboard', 'region', 'subtitle', 'manualSearch')
                 """;
             cmd.Parameters.AddWithValue("$start", new DateTimeOffset(start).ToUnixTimeSeconds());
@@ -194,12 +213,25 @@ public sealed class NotebookStore : IDisposable
             var records = new List<(string Word, DateTimeOffset Date)>();
             while (reader.Read())
                 records.Add((reader.GetString(0), DateTimeOffset.FromUnixTimeSeconds(reader.GetInt64(1))));
-            return records.GroupBy(row => row.Word)
+            reader.Close();
+            var ranked = scheduled.Concat(records.GroupBy(row => row.Word)
                 .Select(group => (Word: group.Key, Days: group.Select(row => row.Date.LocalDateTime.Date).Distinct().Count(),
                                   Count: group.Count(), Latest: group.Max(row => row.Date)))
                 .Where(row => row.Days > 1).OrderByDescending(row => row.Days).ThenByDescending(row => row.Count)
                 .ThenByDescending(row => row.Latest).ThenBy(row => row.Word, StringComparer.Ordinal)
-                .Take(3).Select(row => row.Word).ToArray();
+                .Take(limit - scheduled.Count).Select(row => row.Word)).ToList();
+            if (ranked.Count == limit) return ranked;
+            var seen = ranked.ToHashSet(StringComparer.Ordinal);
+            using var phrases = conn.CreateCommand();
+            phrases.CommandText = """
+                SELECT word FROM favorites WHERE instr(word, ' ') > 0
+                AND NOT EXISTS (SELECT 1 FROM reviews WHERE reviews.word = favorites.word)
+                ORDER BY created_at DESC, word
+                """;
+            using var saved = phrases.ExecuteReader();
+            while (ranked.Count < limit && saved.Read())
+                if (seen.Add(saved.GetString(0))) ranked.Add(saved.GetString(0));
+            return ranked;
         }, cancellationToken);
 
     public async Task<NotebookStats> GetStatsAsync(DateTimeOffset? now = null, CancellationToken cancellationToken = default,
@@ -293,6 +325,17 @@ public sealed class NotebookStore : IDisposable
                 busyCmd.ExecuteNonQuery();
             }
 
+            // 旧版打不开版本 3。升级前用 SQLite 一致快照保留旧格式和已提交的 WAL。
+            using (var snapshot = conn.CreateCommand())
+            {
+                snapshot.CommandText = "PRAGMA user_version";
+                if (Convert.ToInt32(snapshot.ExecuteScalar()) is 1 or 2)
+                {
+                    snapshot.CommandText = "VACUUM INTO $path";
+                    snapshot.Parameters.AddWithValue("$path", Path.ChangeExtension(_dbPath, $"before-v1-{Guid.NewGuid():N}.sqlite"));
+                    snapshot.ExecuteNonQuery();
+                }
+            }
             using var transaction = conn.BeginTransaction(deferred: false);
             int version;
             using (var verCmd = conn.CreateCommand())
@@ -323,7 +366,7 @@ public sealed class NotebookStore : IDisposable
                     """;
                 migCmd.ExecuteNonQuery();
             }
-            else if (version is not (1 or 2))
+            else if (version is not (1 or 2 or 3))
             {
                 throw new InvalidOperationException("此版本无法读取较新的笔记本格式");
             }
@@ -347,6 +390,23 @@ public sealed class NotebookStore : IDisposable
                                (video_ref IS NOT NULL AND video_seconds IS NOT NULL AND video_seconds >= 0))
                     ) WITHOUT ROWID;
                     PRAGMA user_version = 2;
+                    """;
+                migrate.ExecuteNonQuery();
+            }
+            if (version < 3)
+            {
+                using var migrate = conn.CreateCommand();
+                migrate.Transaction = transaction;
+                migrate.CommandText = """
+                    CREATE TABLE reviews (
+                        word TEXT PRIMARY KEY,
+                        level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 4),
+                        focused INTEGER NOT NULL CHECK(focused IN (0,1)),
+                        due_at INTEGER,
+                        CHECK(due_at IS NOT NULL OR focused = 0)
+                    ) WITHOUT ROWID;
+                    CREATE INDEX reviews_due ON reviews(focused DESC, due_at);
+                    PRAGMA user_version = 3;
                     """;
                 migrate.ExecuteNonQuery();
             }

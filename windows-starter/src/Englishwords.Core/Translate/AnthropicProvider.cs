@@ -6,7 +6,7 @@ namespace Englishwords.Core.Translate;
 /// <summary>
 /// Anthropic Messages API 联网翻译实现。
 /// </summary>
-public sealed class AnthropicProvider : ITranslationProviding
+public sealed class AnthropicProvider : IOnlineTranslationProviding
 {
     private static readonly HttpClient SharedHttpClient = new();
 
@@ -37,18 +37,20 @@ public sealed class AnthropicProvider : ITranslationProviding
         TranslationRequest request,
         CancellationToken cancellationToken = default)
     {
-        var text = (request.Text ?? string.Empty).Trim();
-        if (text.Length == 0) throw new TranslationException(TranslationErrorKind.EmptyText);
+        return await SendAsync(OnlineMessage.Translation(request), cancellationToken).ConfigureAwait(false);
+    }
 
+    public async Task<TranslationResult> SendAsync(OnlineMessage input, CancellationToken cancellationToken)
+    {
         var endpoint = OpenAICompatProvider.AppendPath(BaseUrl, "messages");
         var payload = new
         {
             model = Model,
             max_tokens = 1024,
-            system = OpenAICompatProvider.BuildPrompt(request.Target),
+            system = input.SystemPrompt,
             messages = new[]
             {
-                new { role = "user", content = text }
+                new { role = "user", content = input.Text }
             }
         };
 
@@ -61,9 +63,9 @@ public sealed class AnthropicProvider : ITranslationProviding
             message.Headers.Add("x-api-key", ApiKey);
             message.Headers.Add("anthropic-version", "2023-06-01");
             return message;
-        }, Timeout, cancellationToken).ConfigureAwait(false);
+        }, Timeout, cancellationToken, input.IsExplanation).ConfigureAwait(false);
         var translation = ParseTranslationText(body);
-        return new TranslationResult(translation, Id, DisplayName);
+        return new TranslationResult(input.Render(translation), Id, DisplayName);
     }
 
     public static string ParseTranslationText(string json)

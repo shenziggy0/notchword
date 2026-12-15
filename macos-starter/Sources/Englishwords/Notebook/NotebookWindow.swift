@@ -17,6 +17,7 @@ final class NotebookModel: ObservableObject {
     @Published private(set) var reviewStarted = false
     var dictionary: DictionaryStore?
     var launchVideo: ((VideoBookmark) -> Void)?
+    var onRestored: (() -> Void)?
     @Published var search = ""
     @Published var historySearch = ""
     @Published private(set) var moreHistory = false
@@ -25,7 +26,7 @@ final class NotebookModel: ObservableObject {
     private let pageSize = 200
     @Published fileprivate var page = NotebookPage.favorites
 
-    private let store: NotebookStore
+    let store: NotebookStore
 
     init(store: NotebookStore) {
         self.store = store
@@ -96,14 +97,41 @@ final class NotebookModel: ObservableObject {
         }
     }
 
+    func restore(_ backup: NotebookBackup) async throws -> URL? {
+        let rollback = try await store.restoreBackup(backup)
+        onRestored?()
+        examples.removeAll()
+        review.removeAll()
+        reviewStarted = false
+        search = ""
+        historySearch = ""
+        await refresh()
+        return rollback
+    }
+
+    func rate(_ word: String, _ action: ReviewAction) async -> String? {
+        guard updating.insert(word).inserted else { return nil }
+        defer { updating.remove(word) }
+        do {
+            let due = try await store.review(word: word, action: action)
+            error = nil
+            return due.map { "下次复习 " + $0.formatted(date: .abbreviated, time: .shortened) } ?? "已掌握，暂停复习"
+        } catch {
+            self.error = error.localizedDescription
+            return nil
+        }
+    }
+
     func startReview() async {
         reviewStarted = false
         do {
             var cards: [ReviewCard] = []
-            for word in try await store.reviewWords() {
+            for word in try await store.reviewWords(limit: Int.max) {
+                if cards.count == 3 { break }
                 if let example = try await store.examples(word: word).first {
-                    cards.append(ReviewCard(word: word, prompt: example.prompt, meaning: example.meaning))
-                } else if let dictionary, let entry = try await dictionary.lookupAsync(word).get() {
+                    cards.append(ReviewCard(word: word, prompt: example.prompt, meaning: example.meaning,
+                                            selected: example.context.selected))
+                } else if let dictionary, let entry = try await dictionary.notebookEntry(word, retry: true).get() {
                     let meaning = entry.translation.trimmingCharacters(in: .whitespacesAndNewlines)
                     if !meaning.isEmpty && meaning.caseInsensitiveCompare(word) != .orderedSame {
                         cards.append(ReviewCard(word: word, prompt: meaning, meaning: ""))
@@ -137,6 +165,21 @@ struct ReviewCard: Identifiable {
     let word: String
     let prompt: String
     let meaning: String
+    var selected: String? = nil
+    var answer: String {
+        if word.contains(" "), let selected, selected.caseInsensitiveCompare(word) != .orderedSame {
+            return "\(selected) · \(word)"
+        }
+        return word
+    }
+}
+
+private extension DictionaryStore {
+    func notebookEntry(_ word: String, retry: Bool) async -> Result<Entry?, DictionaryError> {
+        let result = await lookupAsync(word, retryOpening: retry)
+        guard word.contains(" "), let phrase = lookupPhrase(word) else { return result }
+        return .success(Entry(word: phrase.canonical, translation: phrase.gloss))
+    }
 }
 
 @MainActor
@@ -213,6 +256,7 @@ struct NotebookView: View {
     @Namespace private var tabSelection
     @NotebookViewState private var reviewing = false
     @NotebookViewState private var revealed: Set<String> = []
+    @NotebookViewState private var rated: [String: String] = [:]
     @NotebookViewState private var pendingRemoval: String?
     @NotebookViewState private var confirmsRemoval = false
     @NotebookViewState private var loadingReview = false
@@ -232,19 +276,17 @@ struct NotebookView: View {
             HStack(spacing: 12) {
                 heading
                 Spacer(minLength: 0)
-                if page == .favorites && !reviewing {
-                    Button {
-                        Task { await exportFavorites() }
-                    } label: {
-                        Label("导出全部…", systemImage: "square.and.arrow.up")
-                            .font(.system(size: 14, weight: .semibold))
-                            .frame(minHeight: 30)
+                if !reviewing {
+                    Menu("数据") {
+                        Button("导出收藏词书（TXT）…") { Task { await exportFavorites() } }
+                            .disabled(model.favorites.isEmpty)
+                        Divider()
+                        Button("备份笔记本…") { Task { await transferBackup(restore: false) } }
+                        Button("从备份恢复…") { Task { await transferBackup(restore: true) } }
                     }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
+                    .fixedSize()
                     .controlSize(.large)
-                    .disabled(exporting || model.favorites.isEmpty || !model.updating.isEmpty)
-                    .help("将全部收藏导出为 TXT，可导入不背单词的自制词书")
+                    .disabled(exporting || loadingReview || !model.updating.isEmpty)
                 }
                 reviewActions
             }
@@ -278,7 +320,7 @@ struct NotebookView: View {
         }
         .padding(20)
         .lexiconPage()
-        .alert("导出收藏", isPresented: Binding(get: { exportMessage != nil }, set: { if !$0 { exportMessage = nil } })) {
+        .alert("笔记本数据", isPresented: Binding(get: { exportMessage != nil }, set: { if !$0 { exportMessage = nil } })) {
             Button("好") { exportMessage = nil }
         } message: {
             Text(exportMessage ?? "")
@@ -301,6 +343,43 @@ struct NotebookView: View {
             if page == .favorites, let selection, !favorites.contains(selection.word) {
                 self.selection = nil
             }
+        }
+    }
+
+    private func transferBackup(restore: Bool) async {
+        guard !exporting else { return }
+        exporting = true
+        defer { exporting = false }
+        do {
+            if restore {
+                let panel = NSOpenPanel()
+                panel.title = "从备份恢复"
+                panel.allowedContentTypes = [.json]
+                guard panel.runModal() == .OK, let url = panel.url else { return }
+                let backup = try await NotebookBackup.read(from: url)
+                let alert = NSAlert()
+                alert.alertStyle = .warning
+                alert.messageText = "替换当前笔记本？"
+                alert.informativeText = "\(url.lastPathComponent)\n\(backup.summary)。\n将先自动备份当前数据，再用以上内容替换全部笔记本记录。"
+                alert.addButton(withTitle: "取消")
+                alert.addButton(withTitle: "替换并恢复")
+                guard alert.runModal() == .alertSecondButtonReturn else { return }
+                let rollback = try await model.restore(backup)
+                selection = nil
+                revealed = []
+                rated = [:]
+                exportMessage = "已恢复\(backup.summary)。" + (rollback.map { "\n原数据备份在 \($0.path)" } ?? "")
+            } else {
+                let panel = NSSavePanel()
+                panel.allowedContentTypes = [.json]
+                panel.nameFieldStringValue = "Englishwords-\(Int(Date.now.timeIntervalSince1970)).json"
+                panel.message = "明文保存收藏、原句、历史和复习进度，不含服务密钥。请选择新文件名。"
+                guard panel.runModal() == .OK, let url = panel.url else { return }
+                try await model.store.exportBackup(to: url)
+                exportMessage = "笔记本已备份至 \(url.path)"
+            }
+        } catch {
+            exportMessage = "操作失败。\(error.localizedDescription)"
         }
     }
 
@@ -336,6 +415,7 @@ struct NotebookView: View {
                     defer { loadingReview = false }
                     await model.startReview()
                     revealed = []
+                    rated = [:]
                     reviewing = model.reviewStarted
                 }
             }
@@ -347,13 +427,13 @@ struct NotebookView: View {
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.capsule)
         .controlSize(.large)
-        .disabled(loadingReview)
+        .disabled(loadingReview || exporting || !model.updating.isEmpty)
     }
 
     private var reviewList: some View {
         Group {
             if model.review.isEmpty {
-                empty(title: "暂时没有需要复习的词", message: "最近七天在不同日期主动查过、且有释义或例句的词会出现在这里。", icon: "book")
+                empty(title: "暂时没有需要复习的词", message: "优先复习已到期的重点词和其他到期词，再补充近七天跨日主动查询、有释义或例句的词。", icon: "book")
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
@@ -363,8 +443,19 @@ struct NotebookView: View {
                                 Text(card.prompt).font(.system(size: 16))
                                     .fixedSize(horizontal: false, vertical: true)
                                 if revealed.contains(card.word) {
-                                    Text(verbatim: card.word).font(.headline).foregroundStyle(Lexicon.link)
+                                    Text(verbatim: card.answer).font(.headline).foregroundStyle(Lexicon.link)
                                     if !card.meaning.isEmpty { Text(card.meaning).foregroundStyle(Lexicon.secondary) }
+                                    if let message = rated[card.word] {
+                                        Text(message).foregroundStyle(Lexicon.secondary)
+                                    } else {
+                                        FlowLayout(spacing: 8) {
+                                            feedback("认识", .known, card)
+                                            feedback("模糊", .fuzzy, card)
+                                            feedback("忘记", .forgotten, card)
+                                            feedback("已掌握", .mastered, card)
+                                        }
+                                        .disabled(model.updating.contains(card.word))
+                                    }
                                 } else {
                                     Button("显示答案") { _ = revealed.insert(card.word) }
                                         .buttonStyle(.bordered)
@@ -381,6 +472,12 @@ struct NotebookView: View {
                 .lexiconGroup()
             }
         }
+    }
+
+    private func feedback(_ title: String, _ action: ReviewAction, _ card: ReviewCard) -> some View {
+        Button(title) {
+            Task { rated[card.word] = await model.rate(card.word, action) }
+        }.buttonStyle(.bordered)
     }
 
     private func highlightedSentence(_ example: FavoriteExample) -> Text {
@@ -417,11 +514,11 @@ struct NotebookView: View {
                 Group {
                     if reviewing {
                         if !model.review.isEmpty {
-                            Text("已查看 \(revealed.count) / \(model.review.count) 个答案")
+                            Text("已复习 \(rated.count) / \(model.review.count) 项")
                         }
                     } else {
                         switch page {
-                        case .favorites: Text("已收藏 \(model.favorites.count) 个单词")
+                        case .favorites: Text("已收藏 \(model.favorites.count) 项")
                         case .history: Text("已显示 \(model.history.count) 条记录")
                         case .statistics: Text("累计查词 \(model.stats?.total ?? 0) 次")
                         }
@@ -826,7 +923,7 @@ private struct NotebookWordDetail<Examples: View>: View {
         .onAppear { backFocused = back != nil }
         .task(id: attempt) {
             loading = true
-            let result = await model.dictionary?.lookupAsync(word, retryOpening: attempt > 0)
+            let result = await model.dictionary?.notebookEntry(word, retry: attempt > 0)
             guard !Task.isCancelled else { return }
             switch result {
             case .success(let value):
@@ -848,6 +945,8 @@ struct NotebookStar: View {
 
     var body: some View {
         let isFavorite = model.favorites.contains(word)
+        let item = word.contains(" ") ? "短语" : "单词"
+        let label = isFavorite ? "取消收藏\(item)" : "收藏\(item)"
         Button {
             Task {
                 if isFavorite {
@@ -867,8 +966,8 @@ struct NotebookStar: View {
             LexiconIcon(isFavorite ? .bookmarked : .bookmark, size: 16)
         }
         .buttonStyle(LexiconIconButtonStyle(active: isFavorite))
-        .accessibilityLabel(isFavorite ? "取消收藏" : "收藏单词")
-        .help(model.error ?? (isFavorite ? "取消收藏" : "收藏单词"))
+        .accessibilityLabel(label)
+        .help(model.error ?? label)
         .disabled(model.updating.contains(word))
     }
 }

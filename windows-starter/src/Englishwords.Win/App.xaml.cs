@@ -115,6 +115,13 @@ public partial class App : System.Windows.Application
         {
             var (dictPath, partsPath) = ResolveBundledResources();
             using var store = new DictionaryStore(dictPath, partsPath);
+            if (args[1].Contains(' '))
+            {
+                var phrase = store.LookupPhrase(args[1]);
+                Console.WriteLine(phrase == null ? "未收录该短语" : $"OK {phrase.Canonical} | {phrase.Gloss}");
+                Environment.Exit(phrase == null ? 2 : 0);
+                return true;
+            }
             var word = TextFilter.NormalizeWord(args[1]);
             var outcome = store.Lookup(word);
             if (outcome.Error is not null)
@@ -178,7 +185,12 @@ public partial class App : System.Windows.Application
 
     private void InitializeUiAndHooks()
     {
-        _panel = new NotchPanelWindow(_preferences);
+        _panel = new NotchPanelWindow(_preferences)
+        {
+            Notebook = _notebookStore,
+            Translator = _translator,
+            OpenSettings = OpenSettingsWindow
+        };
         if (_pronunciation is { } pronunciation)
         {
             _panel.UpdatePronunciation(pronunciation);
@@ -208,13 +220,19 @@ public partial class App : System.Windows.Application
             Dispatcher.BeginInvoke(async () =>
             {
                 var isFav = false;
+                var phraseSaved = false;
+                LookupReminder? reminder = null;
+                string? savedSentence = null;
                 if (state is LookupState.Result res && res.Request.Trigger != LookupTrigger.Example && res.Value.NotebookWord is { } word && _notebookStore is not null)
                 {
                     try
                     {
-                        await _notebookStore.RecordLookupAsync(word, res.Value.Source, res.Request.Trigger);
+                        reminder = await _notebookStore.RecordLookupAsync(word, res.Value.Source, res.Request.Trigger);
+                        if (reminder.Count > 0)
+                            savedSentence = (await _notebookStore.GetExamplesAsync(word)).FirstOrDefault()?.Context.Sentence;
                         var favs = await _notebookStore.GetFavoritesAsync();
                         isFav = favs.Contains(word, StringComparer.OrdinalIgnoreCase);
+                        phraseSaved = res.Value.PhraseMatch is { } phrase && favs.Contains(phrase.Canonical, StringComparer.OrdinalIgnoreCase);
                     }
                     catch (Exception ex)
                     {
@@ -227,7 +245,7 @@ public partial class App : System.Windows.Application
                 if (Interlocked.Read(ref _dismissSeq) != dismissAtDispatch) return;
                 if (_manualSearchWindow is not null) return;
 
-                _panel?.UpdateState(state, isFav);
+                _panel?.UpdateState(state, isFav, reminder, savedSentence, phraseSaved);
                 if (state.Request.Trigger == LookupTrigger.Example) _panel?.ExpandForExample();
             });
         };
@@ -260,6 +278,7 @@ public partial class App : System.Windows.Application
     private bool SubmitLookup(LookupRequest request)
     {
         if (_coordinator is null || _manualSearchWindow is not null) return false;
+        if (request.Trigger.IsPassive() && _panel?.IsExplaining == true) return false;
         var accepted = _coordinator.Submit(request);
         if (accepted && request.Trigger != LookupTrigger.Region)
         {
@@ -559,6 +578,7 @@ public partial class App : System.Windows.Application
         if (_notebookWindow is null || !_notebookWindow.IsLoaded)
         {
             _notebookWindow = new NotebookWindow(_notebookStore, _dictionaryStore);
+            _notebookWindow.NotebookRestored += () => _panel?.HidePanel(cancelActive: true);
             _notebookWindow.WordSelected += word =>
                 SubmitLookup(new LookupRequest(word, LookupTrigger.Notebook));
             _notebookWindow.Show();

@@ -17,6 +17,7 @@ enum TranslationError: LocalizedError {
     case emptyText
     case languageUnavailable
     case languagePackRequired
+    case onlineDisabled
     case configurationMissing
     case timedOut
     case service(String)
@@ -34,6 +35,7 @@ enum TranslationError: LocalizedError {
         case .emptyText:             return "没有可翻译的内容。"
         case .languageUnavailable:   return "这台 Mac 不支持英译中本地翻译。"
         case .languagePackRequired:  return "需要先下载语言包：设置 → 翻译 → 准备语言包。"
+        case .onlineDisabled:        return "未启用联网翻译。请前往「设置 → 翻译」开启并配置服务。"
         case .configurationMissing:  return "联网翻译未配置完整的服务地址、模型或密钥。"
         case .timedOut:              return "翻译超时，请稍后重试。"
         case .service(let detail):   return "翻译服务失败：\(detail)"

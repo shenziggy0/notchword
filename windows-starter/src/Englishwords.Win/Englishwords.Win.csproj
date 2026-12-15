@@ -36,4 +36,16 @@
     <Content Include="..\..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\..\macos-starter\Sources\Englishwords\Resources\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- 自带运行时的 ZIP 需要附上实际打包版本的许可，不能覆盖项目自己的 LICENSE。 -->
+  <Target Name="IncludeRuntimeNotices" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+    <ItemGroup>
+      <CoreRuntime Include="@(ResolvedRuntimePack)" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" />
+      <DesktopRuntime Include="@(ResolvedRuntimePack)" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.WindowsDesktop.App'" />
+    </ItemGroup>
+    <Error Condition="'@(CoreRuntime)' == '' Or '@(DesktopRuntime)' == ''" Text="缺少 .NET 运行时许可来源。" />
+    <Copy SourceFiles="@(CoreRuntime->'%(PackageDirectory)/LICENSE.TXT');@(CoreRuntime->'%(PackageDirectory)/THIRD-PARTY-NOTICES.TXT')"
+          DestinationFolder="$(PublishDir)/licenses/Microsoft.NETCore.App" />
+    <Copy SourceFiles="@(DesktopRuntime->'%(PackageDirectory)/LICENSE')"
+          DestinationFolder="$(PublishDir)/licenses/Microsoft.WindowsDesktop.App" />
+  </Target>
 </Project>

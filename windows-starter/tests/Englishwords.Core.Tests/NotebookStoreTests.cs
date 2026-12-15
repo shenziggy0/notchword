@@ -137,6 +137,19 @@ public sealed class NotebookStoreTests : IDisposable
         }
         using var store = new NotebookStore(_dbPath);
         Assert.Equal(["abduct"], await store.GetFavoritesAsync());
+        var snapshot = Assert.Single(Directory.GetFiles(Path.GetDirectoryName(_dbPath)!,
+            Path.GetFileNameWithoutExtension(_dbPath) + ".before-v1-*.sqlite"));
+        try
+        {
+            using var old = new SqliteConnection($"Data Source={snapshot};Pooling=false;Mode=ReadOnly");
+            old.Open();
+            using var query = old.CreateCommand();
+            query.CommandText = "PRAGMA user_version";
+            Assert.Equal(1L, query.ExecuteScalar());
+            query.CommandText = "SELECT word FROM favorites";
+            Assert.Equal("abduct", query.ExecuteScalar());
+        }
+        finally { File.Delete(snapshot); }
         Assert.Single(await store.GetHistoryAsync());
         var context = new LookupContext("They foiled it, then foiled it again.", 21, 6);
         await store.SaveExampleAsync("foil", context, "挫败");

@@ -68,6 +68,18 @@
                         Click="PronunciationCredit_Click"/>
                 <StackPanel x:Name="ExpandedContent">
                     <TextBlock x:Name="OriginalSentenceText" Foreground="{DynamicResource SecondaryBrush}" FontSize="14" TextWrapping="Wrap" Margin="1,9,0,0" Visibility="Collapsed"/>
+                    <Border x:Name="PhraseBox" Background="{DynamicResource TintBrush}" CornerRadius="10"
+                            Visibility="Collapsed" Padding="10,6" Margin="0,8,0,0">
+                        <StackPanel>
+                            <WrapPanel>
+                                <TextBlock x:Name="PhraseText" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TintTextBrush}" TextWrapping="Wrap"/>
+                                <Button x:Name="PhraseSpeakButton" Style="{StaticResource PanelAction}" Click="PhraseSpeak_Click"/>
+                                <Button x:Name="PhraseSaveButton" Click="PhraseSave_Click" Content="收藏短语" VerticalAlignment="Center"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="PhraseMeaning" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        </StackPanel>
+                    </Border>
                     <Button x:Name="SaveExampleButton" Content="连同原句收藏" Visibility="Collapsed" HorizontalAlignment="Left"
                             Margin="0,8,0,0" Click="SaveExampleButton_Click"/>
                     <TextBlock x:Name="BodyText" FontSize="15" LineHeight="22" Margin="1,8,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
@@ -105,6 +117,26 @@
                     <TextBlock x:Name="OriginText" Foreground="{DynamicResource SecondaryBrush}" FontSize="13" TextWrapping="Wrap" Margin="1,4,0,0" Visibility="Collapsed"/>
                     <WrapPanel x:Name="RootActions" Margin="0,6,0,0"/>
                     <StackPanel x:Name="FamilyList"/>
+                    <StackPanel x:Name="StudyBox" Visibility="Collapsed" Margin="0,6,0,0">
+                        <TextBlock x:Name="ReminderText" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryBrush}" FontSize="13"/>
+                        <TextBlock x:Name="SavedSentence" TextWrapping="Wrap" MaxHeight="64" TextTrimming="CharacterEllipsis"/>
+                        <WrapPanel Margin="0,5,0,0">
+                            <Button x:Name="MasteredButton" Content="标为已掌握" Click="Mastered_Click" Margin="0,0,6,4"/>
+                            <Button x:Name="FocusButton" Content="加入重点复习" Click="Focus_Click" Margin="0,0,6,4"/>
+                            <Button x:Name="ExplainButton" Content="AI 讲解" Click="Explain_Click" Margin="0,0,6,4"/>
+                        </WrapPanel>
+                        <Border x:Name="ExplanationBox" Background="{DynamicResource ControlBrush}" Padding="10" CornerRadius="10" Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock x:Name="PassageText" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryBrush}"/>
+                                <TextBlock x:Name="ExplanationText" TextWrapping="Wrap" LineHeight="22" Margin="0,6,0,0"
+                                           AutomationProperties.LiveSetting="Polite"/>
+                                <WrapPanel x:Name="SendActions" Margin="0,6,0,0">
+                                    <Button x:Name="SendButton" Content="发送并讲解" Click="Send_Click" Margin="0,0,6,0"/>
+                                    <Button Content="打开设置" Click="Settings_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
                     <DockPanel x:Name="SourceLine" Margin="0,12,0,0">
                         <TextBlock x:Name="SourceText" Foreground="{DynamicResource SecondaryBrush}" FontSize="13" TextWrapping="Wrap"/>
                     </DockPanel>

@@ -3,12 +3,13 @@ import SwiftUI
 
 /// 离屏渲染结果面板，用于自检与生成预览图。
 ///
-/// 用法：`Englishwords --render-preview /tmp/preview.png [word|sentence|loading|miss|failure]`
+/// 用法：`Englishwords --render-preview /tmp/preview.png [word|phrase|sentence|loading|miss|failure]`
 /// 演示数据只在这里显式构造，查询链路不会拿它兜底。
 enum PreviewRenderer {
 
     enum Demo: String {
         case word
+        case phrase
         case sentence
         case loading
         case miss
@@ -29,6 +30,8 @@ enum PreviewRenderer {
             showWordParts: true,
             lookupShortcut: HotKeySpec.lookup.display,
             notebook: NotebookModel(store: NotebookStore()),
+            study: StudySession(),
+            translator: TranslationCoordinator(preferences: .shared),
             relatedWords: { id, word in await dictionary.relatedWords(partID: id, excluding: word) },
             onOpenTranslationSettings: {},
             isStaticPreview: true
@@ -77,6 +80,15 @@ enum PreviewRenderer {
             case .success(nil): return .miss(wordRequest)
             case .failure(let error): return .failure(wordRequest, error.localizedDescription)
             }
+
+        case .phrase:
+            let text = "I ran out of money."
+            let context = LookupContext(sentence: text, range: (text as NSString).range(of: "ran"))
+            let request = LookupRequest(text: "ran", trigger: .hover, screen: NSScreen.main, context: context)
+            guard let entry = try? dictionary.lookup(request.text).get() else { return .miss(request) }
+            var result = LookupResult.word(input: request.text, entry: entry, morphology: nil, note: nil)
+            result.phraseMatch = dictionary.phraseMatch(in: context)
+            return .result(request, result)
 
         case .sentence:
             return .result(sentenceRequest, .translated(

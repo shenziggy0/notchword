@@ -41,6 +41,13 @@ if ($Proc.ExitCode -ne 0 -or $CheckOut -notmatch "词素:") {
     exit 1
 }
 
+$PhraseCheck = Start-Process -FilePath $ExePath -ArgumentList '--check-word "ran out of"' -RedirectStandardOutput $OutLog -NoNewWindow -PassThru -Wait
+$PhraseText = Get-Content $OutLog -Raw
+Remove-Item $OutLog -Force
+if ($PhraseCheck.ExitCode -ne 0 -or $PhraseText -notmatch "OK run out of") {
+    throw "随包短语自检失败"
+}
+
 $ZipName = "Englishwords-$Version-win-x64.zip"
 $ZipPath = Join-Path $DistDir $ZipName
 if (Test-Path $ZipPath) { Remove-Item $ZipPath -Force }

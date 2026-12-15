@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using Englishwords.Core.Audio;
+using Englishwords.Core.Notebook;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -97,8 +98,10 @@ public partial class NotchPanelWindow : Window
         return IntPtr.Zero;
     }
 
-    public void UpdateState(LookupState state, bool isFavorite = false)
+    public void UpdateState(LookupState state, bool isFavorite = false,
+        LookupReminder? reminder = null, string? savedSentence = null, bool phraseSaved = false)
     {
+        CancelExplanation();
         var previous = _currentState;
         _currentState = state;
         if (state is LookupState.Loading || (previous is not null &&
@@ -164,6 +167,7 @@ public partial class NotchPanelWindow : Window
                 break;
         }
 
+        ShowStudy(state, reminder, savedSentence, phraseSaved);
         RefreshPronunciation();
         ApplyPosition(state.Request);
         if (!IsVisible)
@@ -187,6 +191,7 @@ public partial class NotchPanelWindow : Window
 
     public void HidePanel(bool cancelActive)
     {
+        CancelExplanation();
         _pronunciation?.Stop(this);
         _autoHideTimer.Stop();
         _avoidanceTimer.Stop();
@@ -271,7 +276,7 @@ public partial class NotchPanelWindow : Window
             OriginalSentenceText.Visibility = Visibility.Collapsed;
         }
 
-        var supplements = new[] { res.Phrase }.OfType<string>().Concat(res.Readings);
+        var supplements = res.Readings;
         BodyText.Text = string.Join("\n", supplements.Append(res.Body));
         foreach (var segment in res.Segments.Where(segment => segment.Role == "root" && segment.PartId.HasValue)
                      .DistinctBy(segment => segment.PartId))
@@ -350,7 +355,8 @@ public partial class NotchPanelWindow : Window
         content.Children.Add(new System.Windows.Controls.TextBlock { Text = context.Sentence, TextWrapping = TextWrapping.Wrap });
         var choice = new System.Windows.Controls.ComboBox
         {
-            ItemsSource = new[] { result.Value.Phrase }.OfType<string>().Concat(result.Value.Readings)
+            ItemsSource = (result.Value.PhraseMatch is { } hit ? new[] { $"收藏短语和原句 · {hit.Canonical}" } : Array.Empty<string>())
+                .Concat(result.Value.Readings)
                 .Append(result.Value.Body.Split('\n')[0]).Select(value => value.Split('\n')[0]).Distinct().ToArray(),
             SelectedIndex = 0,
             Margin = new Thickness(0, 10, 0, 10)
@@ -364,12 +370,28 @@ public partial class NotchPanelWindow : Window
             WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = content, ShowInTaskbar = false
         };
         saveButton.Click += (_, _) => dialog.DialogResult = true;
-        if (dialog.ShowDialog() != true || choice.SelectedItem is not string meaning || !_pendingFavorites.Add(word)) return;
+        _autoHideTimer.Stop();
+        bool confirmed;
+        try { confirmed = dialog.ShowDialog() == true; }
+        finally { RestartHideTimerIfEligible(); }
+        if (!confirmed || choice.SelectedItem is not string meaning) return;
+        if (choice.SelectedIndex == 0 && result.Value.PhraseMatch is { } phrase)
+        {
+            word = phrase.Canonical;
+            context = phrase.Context;
+            meaning = phrase.Gloss;
+        }
+        if (!_pendingFavorites.Add(word)) return;
         SaveExampleButton.IsEnabled = false;
         try
         {
             await save(word, context, meaning);
             if (ShowingWord(word)) { _isFavorite = true; UpdateFavoriteButton(); }
+            else if (ReferenceEquals(_currentState, result) && result.Value.PhraseMatch?.Canonical == word)
+            {
+                PhraseSaveButton.Content = "短语已收藏";
+                PhraseSaveButton.IsEnabled = false;
+            }
         }
         catch (Exception ex)
         {
@@ -517,7 +539,7 @@ public partial class NotchPanelWindow : Window
     private void RestartHideTimerIfEligible()
     {
         _autoHideTimer.Stop();
-        if (!_preferences.AutoHideEnabled || _isPointerInside) return;
+        if (!_preferences.AutoHideEnabled || _isPointerInside || IsExplaining) return;
         // Loading 态不启动自动收起计时，避免慢翻译被中断
         if (_currentState is LookupState.Loading or null) return;
 
@@ -602,6 +624,7 @@ public partial class NotchPanelWindow : Window
     {
         if (state is null or LookupState.Loading || state is LookupState.Result { Value.Kind: not TextKind.Word })
             return null;
+        if (state is LookupState.Result { Value.Phrase: null, Value.PhraseMatch: { } phrase }) return phrase.Text;
         var request = state.Request;
         if (state is not LookupState.Result && request.Mode != LookupMode.Lookup) return null;
         if (TextFilter.Classify(request.Text) is not TextClassification.Word word)
@@ -620,6 +643,8 @@ public partial class NotchPanelWindow : Window
     {
         var word = PronunciationWord(_currentState);
         var headword = _isExpanded ? Headword(_currentState) : null;
+        var phrase = _currentState is LookupState.Result { Value.Phrase: not null } current ? current.Value.PhraseMatch?.Text : null;
+        UpdateSpeakButton(PhraseSpeakButton, phrase, "短语");
         UpdateSpeakButton(SpeakButton, word, "发音");
         UpdateSpeakButton(HeadwordSpeakButton, headword, "词头");
         HeadwordText.Text = headword is null ? "" : $"原形 {headword}";
@@ -629,6 +654,7 @@ public partial class NotchPanelWindow : Window
 
         var status = word is null ? (null, null) : _pronunciation?.Status(word) ?? (null, null);
         if (status.Item1 is null && headword is not null) status = _pronunciation?.Status(headword) ?? (null, null);
+        if (status.Item1 is null && phrase is not null) status = _pronunciation?.Status(phrase) ?? (null, null);
         var changed = PronunciationText.Text != (status.Item1 ?? string.Empty);
         PronunciationText.Text = status.Item1 ?? string.Empty;
         PronunciationText.Visibility = status.Item1 is null ? Visibility.Collapsed : Visibility.Visible;
@@ -657,6 +683,7 @@ public partial class NotchPanelWindow : Window
     {
         if (word is null || _pronunciation is null) return;
         if (_pronunciation.IsPlaying(word, this)) _pronunciation.Stop(this);
+        else if (word.Any(char.IsWhiteSpace)) _pronunciation.PlayPhrase(word, this);
         else _pronunciation.Play(word, owner: this);
     }
 

@@ -1,6 +1,6 @@
 import Foundation
 
-struct AnthropicProvider: TranslationProviding {
+struct AnthropicProvider: OnlineTranslationProviding {
     let id = "anthropic"
     let displayName = "Anthropic"
     let baseURL: URL
@@ -8,9 +8,10 @@ struct AnthropicProvider: TranslationProviding {
     let apiKey: String
 
     func translate(_ request: TranslationRequest) async throws -> TranslationResult {
-        let text = request.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { throw TranslationError.emptyText }
+        try await send(.translation(request))
+    }
 
+    func send(_ message: OnlineMessage) async throws -> TranslationResult {
         var urlRequest = URLRequest(url: baseURL.appendingPathComponent("messages"))
         urlRequest.httpMethod = "POST"
         urlRequest.timeoutInterval = 20
@@ -20,12 +21,12 @@ struct AnthropicProvider: TranslationProviding {
         urlRequest.httpBody = try JSONSerialization.data(withJSONObject: [
             "model": model,
             "max_tokens": 1024,
-            "system": OpenAICompatProvider.prompt(target: request.target),
-            "messages": [["role": "user", "content": text]]
+            "system": message.system,
+            "messages": [["role": "user", "content": message.text]]
         ])
-        let data = try await OpenAICompatProvider.responseData(for: urlRequest)
+        let data = try await OpenAICompatProvider.responseData(for: urlRequest, isExplanation: message.isExplanation)
         let translation = try Self.translationText(from: data)
-        return TranslationResult(text: translation, providerID: id, providerName: displayName)
+        return TranslationResult(text: try message.render(translation), providerID: id, providerName: displayName)
     }
 
     nonisolated static func translationText(from data: Data) throws -> String {

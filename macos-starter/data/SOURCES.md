@@ -7,10 +7,22 @@
 | 文件 | 来源 | 版本 / 校验 |
 |---|---|---|
 | `ecdict.csv` | <https://github.com/skywind3000/ECDICT> | 2026-11-03 获取，SHA-256 `d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc` |
+| `phrases.tsv` | 同一版 ECDICT（MIT）及项目整理 | 3,400 条，逐行记录来源与允许的词形变化 |
 | `morphemes.tsv` | 本项目整理 | 见文件本身；许可 CC BY-SA 4.0 |
 | `wordparts.tsv` | 本项目整理 | 见文件本身；许可 CC BY-SA 4.0 |
 
 `ecdict.csv` 体积约 63 MB，不进入仓库，放在 `scripts/.cache/`（已 gitignore）。
+
+### 离线短语
+
+`phrases.tsv` 是随仓库维护的构建输入。ECDICT 的多词条目没有可用的短语频次。筛选时参考各组成单词的词频和考试标签，优先常见动词搭配、介词短语、连词和日常表达，排除带专业领域标签的释义。该清单没有按短语出现频次排名，也未逐条人工审校。
+
+- `source=ECDICT` 共 3,068 条，取自上述 CSV。取首行中文释义，统一分隔符和省略号，最多保留前三项。许可原文见 [第三方数据与许可](../Sources/Englishwords/Resources/THIRD-PARTY-NOTICES.md)。
+- `source=project` 共 332 条，包含原有短语、项目新增搭配及重写的释义。词形仍取自 ECDICT 的 `exchange` 字段，另补 `be` 和 `get` 未列全的词形。
+- `mode=fixed` 只接受原文。`verb` 展开首词的动词形式，`split` 另允许在动词后插入指定代词，如 `gave it up`。`{person}` 是必填人称槽，规范写法为 `someone`，不接受任意单词。
+- `plural` 展开末尾名词复数，如 `credit cards`。`article` 同时处理首词动词变形和去掉不定冠词后的复数，如 `made decisions` 归入 `make a decision`。
+
+两端只读同一个 SQLite。当前 `phrase_forms` 包含原形在内共有 13,386 条拼写，按完整短语主键检索。每次只查覆盖选区的二至六词窗口，优先较长的窗口。直接查询必须完整匹配输入。
 
 ## 2. 重建
 
@@ -47,6 +59,7 @@ python3 scripts/build_wordparts.py \
 - 原数据未提供屈折时，仅对词库中可数证据明确、没有其他精确匹配的名词补充常规复数。
 - 压实后数据库必须小于 GitHub 单文件 100 MiB 的限制。
 - `zh_glosses` 的中文义项从现有译文生成，词头全部能回到 `words`
+- `phrases` 收录 3,000 至 5,000 个规范短语，校验拼写、来源、中文释义及模式。`phrase_forms` 的每个索引项都要能回到短语。运行 `python3 -m unittest discover -s scripts/tests -p test_phrase_index.py` 校验正式库与清单一致、所有规范写法均可直接查回，并确认走索引查找。
 - 词条数低于 10000 视为输入异常
 
 `build_wordparts.py`

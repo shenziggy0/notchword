@@ -136,6 +136,17 @@ public sealed class LookupCoordinator
         TextClassification classification,
         CancellationToken ct)
     {
+        // 输入整个短语时直接用离线词卡，显式翻译仍走用户选定的服务。
+        if (classification is TextClassification.Sentence input && request.Mode == LookupMode.Lookup &&
+            _preferences.DictionarySources.Any(s => s.Enabled && s.Kind == DictionarySourceKind.Builtin) &&
+            _store.LookupPhrase(input.Value) is { } phrase)
+        {
+            return new LookupState.Result(request, new LookupResult
+            {
+                Input = input.Value, Title = phrase.Canonical, Kind = TextKind.Word, Body = phrase.Gloss,
+                Source = "内置短语", Note = request.Note, PhraseMatch = phrase
+            });
+        }
         return classification switch
         {
             TextClassification.Rejected rejected => new LookupState.Failure(request, rejected.Reason.ToMessage()),
@@ -193,7 +204,10 @@ public sealed class LookupCoordinator
                     var note = notes.Count == 0 ? null : string.Join("\n", notes);
                     var result = LookupResult.FromWord(word, entry, morphology, note);
                     result.Readings = _store.ReadingHints(word, entry.Word);
-                    if (request.Context is { } context) result.Phrase = _store.FindPhrase(context);
+                    if (request.Context is { } context && sources.Any(s => s.Enabled && s.Kind == DictionarySourceKind.Builtin))
+                    {
+                        result.PhraseMatch = _store.FindPhraseMatch(context);
+                    }
                     return new LookupState.Result(request, result);
                 }
             }

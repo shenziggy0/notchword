@@ -26,7 +26,7 @@ struct NotebookStats: Sendable {
 }
 
 final class NotebookStore: @unchecked Sendable {
-    private let url: URL
+    let url: URL
     private let queue = DispatchQueue(label: "io.github.shenziggy0.notchword.notebook")
     private var database: OpaquePointer?
 
@@ -39,14 +39,17 @@ final class NotebookStore: @unchecked Sendable {
         if let database { sqlite3_close(database) }
     }
 
-    func recordLookup(word: String, source: String, trigger: LookupTrigger, date: Date = .now) async throws {
+    @discardableResult
+    func recordLookup(word: String, source: String, trigger: LookupTrigger, date: Date = .now) async throws -> LookupReminder {
         try await perform { db in
+            let previous = try Self.reminder(db, word: word)
             try Self.execute(db, "INSERT INTO lookups(word, source, trigger, created_at) VALUES (?, ?, ?, ?)") { stmt in
                 try Self.bind(word, at: 1, to: stmt)
                 try Self.bind(source, at: 2, to: stmt)
                 try Self.bind(trigger.rawValue, at: 3, to: stmt)
                 try Self.check(sqlite3_bind_int64(stmt, 4, Int64(date.timeIntervalSince1970)), db)
             }
+            return previous
         }
     }
 
@@ -91,8 +94,9 @@ final class NotebookStore: @unchecked Sendable {
     }
 
     func saveExample(word: String, context: LookupContext, meaning: String) async throws {
-        guard let selected = context.selected, TextFilter.isSingleWord(selected),
-              !word.isEmpty, !meaning.isEmpty else { throw NotebookStoreError.invalidExample }
+        guard let selected = context.selected, Self.validSelection(selected, word: word),
+              !word.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !meaning.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw NotebookStoreError.invalidExample }
         try await perform { db in
             try Self.check(sqlite3_exec(db, "BEGIN IMMEDIATE", nil, nil, nil), db)
             do {
@@ -140,13 +144,24 @@ final class NotebookStore: @unchecked Sendable {
         }
     }
 
-    func reviewWords(now: Date = .now, calendar: Calendar = .current) async throws -> [String] {
+    func reviewWords(now: Date = .now, calendar: Calendar = .current, limit: Int = 3) async throws -> [String] {
         let start = calendar.startOfDay(for: now)
         guard let from = calendar.date(byAdding: .day, value: -6, to: start),
               let until = calendar.date(byAdding: .day, value: 1, to: start) else { return [] }
         return try await perform { db in
+            guard limit > 0 else { return [] }
+            let scheduled = try Self.rows(db, """
+                SELECT word FROM reviews WHERE due_at <= ?
+                ORDER BY focused DESC, due_at, word LIMIT ?
+                """, bind: { stmt in
+                    try Self.check(sqlite3_bind_int64(stmt, 1, Int64(now.timeIntervalSince1970)), db)
+                    try Self.check(sqlite3_bind_int64(stmt, 2, Int64(limit)), db)
+                }) { Self.text($0, 0) }
+            guard scheduled.count < limit else { return scheduled }
+            // 排程中的词（含已掌握）不能被旧七天规则提前召回。
             let records = try Self.rows(db, """
                 SELECT word, created_at FROM lookups WHERE created_at >= ? AND created_at < ?
+                AND NOT EXISTS (SELECT 1 FROM reviews WHERE reviews.word = lookups.word)
                 AND trigger IN ('hotkey', 'translate', 'menu', 'clipboard', 'region', 'subtitle', 'manualSearch')
                 """, bind: { stmt in
                     try Self.check(sqlite3_bind_int64(stmt, 1, Int64(from.timeIntervalSince1970)), db)
@@ -159,12 +174,20 @@ final class NotebookStore: @unchecked Sendable {
                 let latest = hits.map(\.1).max() ?? .distantPast
                 return days > 1 ? (word, days, hits.count, latest) : nil
             }
-            return ranks.sorted {
+            let ranked = scheduled + ranks.sorted {
                 if $0.1 != $1.1 { return $0.1 > $1.1 }
                 if $0.2 != $1.2 { return $0.2 > $1.2 }
                 if $0.3 != $1.3 { return $0.3 > $1.3 }
                 return $0.0 < $1.0
-            }.prefix(3).map(\.0)
+            }.prefix(limit - scheduled.count).map(\.0)
+            guard ranked.count < limit else { return ranked }
+            let seen = Set(ranked)
+            let phrases = try Self.rows(db, """
+                SELECT word FROM favorites WHERE instr(word, ' ') > 0
+                AND NOT EXISTS (SELECT 1 FROM reviews WHERE reviews.word = favorites.word)
+                ORDER BY created_at DESC, word
+                """) { Self.text($0, 0) }
+            return ranked + phrases.lazy.filter { !seen.contains($0) }.prefix(limit - ranked.count)
         }
     }
 
@@ -198,7 +221,7 @@ final class NotebookStore: @unchecked Sendable {
         }
     }
 
-    private func perform<T: Sendable>(_ operation: @escaping @Sendable (OpaquePointer) throws -> T) async throws -> T {
+    func perform<T: Sendable>(_ operation: @escaping @Sendable (OpaquePointer) throws -> T) async throws -> T {
         try await withCheckedThrowingContinuation { continuation in
             queue.async {
                 continuation.resume(with: Result { try operation(self.open()) })
@@ -215,6 +238,12 @@ final class NotebookStore: @unchecked Sendable {
         do {
             try Self.check(result, handle)
             try Self.check(sqlite3_busy_timeout(handle, 1_000), handle)
+            // 旧应用打不开版本 3。升级前用 SQLite 一致快照保留旧格式，包含尚未合并的 WAL。
+            let initial = try Self.rows(handle, "PRAGMA user_version") { sqlite3_column_int($0, 0) }.first
+            if initial == 1 || initial == 2 {
+                let copy = url.deletingPathExtension().appendingPathExtension("before-v1-\(UUID()).sqlite")
+                try Self.execute(handle, "VACUUM INTO ?") { try Self.bind(copy.path, at: 1, to: $0) }
+            }
             try Self.check(sqlite3_exec(handle, "PRAGMA foreign_keys = ON; BEGIN IMMEDIATE", nil, nil, nil), handle)
             let version = try Self.rows(handle, "PRAGMA user_version") { sqlite3_column_int($0, 0) }.first ?? 0
             switch version {
@@ -227,7 +256,7 @@ final class NotebookStore: @unchecked Sendable {
                 CREATE TABLE favorites (word TEXT PRIMARY KEY, created_at INTEGER NOT NULL) WITHOUT ROWID;
                 """
                 try Self.check(sqlite3_exec(handle, migration, nil, nil, nil), handle)
-            case 1, 2:
+            case 1, 2, 3:
                 break
             default:
                 throw NotebookStoreError.sqlite("此版本无法读取较新的笔记本格式")
@@ -251,6 +280,20 @@ final class NotebookStore: @unchecked Sendable {
                 """
                 try Self.check(sqlite3_exec(handle, migration, nil, nil, nil), handle)
             }
+            if version < 3 {
+                let migration = """
+                CREATE TABLE reviews (
+                    word TEXT PRIMARY KEY,
+                    level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 4),
+                    focused INTEGER NOT NULL CHECK(focused IN (0,1)),
+                    due_at INTEGER,
+                    CHECK(due_at IS NOT NULL OR focused = 0)
+                ) WITHOUT ROWID;
+                CREATE INDEX reviews_due ON reviews(focused DESC, due_at);
+                PRAGMA user_version = 3;
+                """
+                try Self.check(sqlite3_exec(handle, migration, nil, nil, nil), handle)
+            }
             try Self.check(sqlite3_exec(handle, "COMMIT", nil, nil, nil), handle)
             database = handle
             return handle
@@ -260,7 +303,7 @@ final class NotebookStore: @unchecked Sendable {
         }
     }
 
-    private static func execute(_ db: OpaquePointer, _ sql: String,
+    static func execute(_ db: OpaquePointer, _ sql: String,
                                 bind: (OpaquePointer) throws -> Void) throws {
         let stmt = try SQLite.prepare(db, sql)
         defer { sqlite3_finalize(stmt) }
@@ -269,7 +312,7 @@ final class NotebookStore: @unchecked Sendable {
         guard result == SQLITE_DONE else { throw error(db) }
     }
 
-    private static func rows<T>(_ db: OpaquePointer, _ sql: String,
+    static func rows<T>(_ db: OpaquePointer, _ sql: String,
                                 bind: ((OpaquePointer) throws -> Void)? = nil,
                                 read: (OpaquePointer) -> T) throws -> [T] {
         let stmt = try SQLite.prepare(db, sql)
@@ -285,15 +328,15 @@ final class NotebookStore: @unchecked Sendable {
         }
     }
 
-    private static func text(_ stmt: OpaquePointer, _ index: Int32) -> String {
+    static func text(_ stmt: OpaquePointer, _ index: Int32) -> String {
         sqlite3_column_text(stmt, index).map { String(cString: $0) } ?? ""
     }
 
-    private static func bind(_ value: String, at index: Int32, to stmt: OpaquePointer) throws {
+    static func bind(_ value: String, at index: Int32, to stmt: OpaquePointer) throws {
         try check(sqlite3_bind_text(stmt, index, value, -1, SQLITE_TRANSIENT), sqlite3_db_handle(stmt))
     }
 
-    private static func check(_ status: Int32, _ db: OpaquePointer?) throws {
+    static func check(_ status: Int32, _ db: OpaquePointer?) throws {
         guard status == SQLITE_OK else { throw error(db) }
     }
 

@@ -11,6 +11,10 @@ if let index = CommandLine.arguments.firstIndex(of: "--check-word"),
     let word = CommandLine.arguments[index + 1]
     MainActor.assumeIsolated {
         let store = DictionaryStore()
+        if word.contains(" "), let phrase = store.lookupPhrase(word) {
+            print("OK \(phrase.canonical) | \(phrase.gloss)")
+            exit(0)
+        }
         switch store.lookup(word) {
         case .success(let entry?):
             print("OK \(entry.word) | \(entry.translation.prefix(80))")

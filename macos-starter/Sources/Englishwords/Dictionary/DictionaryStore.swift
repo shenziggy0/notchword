@@ -481,15 +481,32 @@ final class DictionaryStore: @unchecked Sendable {
     }
 
     func phrase(in context: LookupContext) -> String? {
-        queue.sync {
-            guard let db, tableExists(db, "phrases"),
-                  let stmt = try? SQLite.prepare(db, "SELECT pattern, gloss FROM phrases ORDER BY length(pattern) DESC, pattern")
-            else { return nil }
+        phraseMatch(in: context)?.display
+    }
+
+    /// 将整段输入作为选区，不会把包含短语的长句截成局部查询。
+    func lookupPhrase(_ text: String) -> PhraseMatch? {
+        guard text.utf16.count <= 800 else { return nil }
+        return phraseMatch(in: LookupContext(sentence: text, range: NSRange(text.startIndex..., in: text)))
+    }
+
+    func phraseMatch(in context: LookupContext) -> PhraseMatch? {
+        let candidates = context.phraseCandidates
+        guard !candidates.isEmpty else { return nil }
+        return queue.sync {
+            guard let db, let stmt = try? SQLite.prepare(db, """
+                SELECT p.canonical, p.gloss FROM phrase_forms f JOIN phrases p ON p.pattern = f.pattern
+                WHERE f.form = ?
+                """) else { return nil }
             defer { sqlite3_finalize(stmt) }
-            while sqlite3_step(stmt) == SQLITE_ROW {
-                let pattern = String(cString: sqlite3_column_text(stmt, 0))
-                let gloss = String(cString: sqlite3_column_text(stmt, 1))
-                if let phrase = context.match(pattern) { return "\(phrase) · \(gloss)" }
+            for candidate in candidates {
+                sqlite3_reset(stmt)
+                sqlite3_bind_text(stmt, 1, candidate.key, -1, SQLITE_TRANSIENT)
+                guard sqlite3_step(stmt) == SQLITE_ROW else { continue }
+                let match = LookupContext(sentence: context.sentence, range: candidate.range, video: context.video)
+                guard let text = match.selected else { return nil }
+                return PhraseMatch(text: text, canonical: String(cString: sqlite3_column_text(stmt, 0)),
+                                   gloss: String(cString: sqlite3_column_text(stmt, 1)), context: match)
             }
             return nil
         }

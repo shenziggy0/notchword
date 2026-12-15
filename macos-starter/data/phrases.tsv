@@ -1,5 +1,3401 @@
-pattern	gloss
-walk {person} through	带某人逐步了解
-take off	起飞；脱下
-on the fence	犹豫不决
-look forward to	期待
+pattern	gloss	mode	source
+a bad job	白费力的事	fixed	ECDICT
+a best man	男傧相	fixed	ECDICT
+a bit	一点儿；有一点儿	fixed	ECDICT
+a bit of	一点	fixed	ECDICT
+a bunch of	一束；一串；一群	fixed	ECDICT
+a case in point	恰当的例子	fixed	ECDICT
+a couple of	一对…；三两个…	fixed	ECDICT
+a day off	休息日	fixed	ECDICT
+a few	几个；少数；一些	fixed	ECDICT
+a few of	少数；几个；一些	fixed	ECDICT
+a good few	相当多	fixed	ECDICT
+a good job	幸运事	fixed	ECDICT
+a good life	道德的生活；活得到平均寿命的人；好的生活	fixed	ECDICT
+a good many	很多	fixed	ECDICT
+a good time	一段美好时光	fixed	ECDICT
+a good turn	有利的举动	fixed	ECDICT
+a good while	好些时候；很长时间	fixed	ECDICT
+a great many	许许多多	fixed	ECDICT
+a great number of	许多	fixed	ECDICT
+a group of	一组；一队；一群	fixed	ECDICT
+a handful of	一小撮；少数	fixed	ECDICT
+a home from home	象家里一样舒适的环境	fixed	ECDICT
+a kind of	一种；一类	fixed	ECDICT
+a large body of	一大堆；许多…	fixed	ECDICT
+a large number of	大量的…；许多…	fixed	ECDICT
+a line of	一行；一列；一排	fixed	ECDICT
+a little	一些；一点点；一点儿	fixed	ECDICT
+a little bit	有点；些许	fixed	ECDICT
+a little while	一会儿；短时间	fixed	ECDICT
+a little while ago	方才	fixed	ECDICT
+a long time ago	很久以前	fixed	ECDICT
+a long way from	距离…遥远	fixed	ECDICT
+a long while ago	很长时间以前	fixed	ECDICT
+a long word	很长的时间	fixed	ECDICT
+a lot of	许多	fixed	project
+a man of business	代理人	fixed	ECDICT
+a man of his word	恪守信用者；言之有信者	fixed	ECDICT
+a man of the world	深通世故的人	fixed	ECDICT
+a moment ago	刚才；将才	fixed	ECDICT
+a month or so	一个月左右	fixed	ECDICT
+a number of	许多的	fixed	ECDICT
+a pair of	一对…；一付…	fixed	ECDICT
+a part of	部分	fixed	ECDICT
+a pay raise	加薪	fixed	ECDICT
+a piece of	一块…；一片…	fixed	ECDICT
+a piece of cake	轻而易举的事	fixed	project
+a quarter of	四分之一的	fixed	ECDICT
+a range of	一系列；一些；一套	fixed	ECDICT
+a series of	一系列…；一批…	fixed	ECDICT
+a set of	一组；一套；一副	fixed	ECDICT
+a small number of	少量的…	fixed	ECDICT
+a team of	一队；一组…	fixed	ECDICT
+a variety of	各种各样的…；种种…	fixed	ECDICT
+a week later	一星期后	fixed	ECDICT
+a woman of the world	世故的女人	fixed	ECDICT
+a world of	很多；大量	fixed	ECDICT
+a young child	幼童	fixed	ECDICT
+a young country	新兴的国家	fixed	ECDICT
+a young family	幼小子女	fixed	ECDICT
+a young man	青年男子	fixed	ECDICT
+a young person	年轻人	fixed	ECDICT
+about to	即将；正要；刚要	fixed	ECDICT
+above all	尤其是；首先	fixed	ECDICT
+according as	依据；按照；如果	fixed	ECDICT
+according to	根据	fixed	project
+account for	对…负有责任；对…做出解释；说明……的原因	fixed	ECDICT
+across from	在…对面	fixed	ECDICT
+act against	违反	verb	ECDICT
+act as	担当…；起…的作用；充	verb	ECDICT
+act for	代理	verb	ECDICT
+act on	按…行动；作用于	verb	ECDICT
+act out	将…表演出来；将…付诸行动	verb	ECDICT
+act up	运作不正常；调皮	verb	ECDICT
+act up to	按…办事；实践	verb	ECDICT
+adapt to	适应…；适合…	fixed	ECDICT
+add in	把…包括在内	verb	ECDICT
+add to	增加	verb	project
+add together	加起来；总计；相加	verb	ECDICT
+add up	合计	verb	ECDICT
+add up to	合计达	verb	ECDICT
+admit of	承认；坦白	verb	ECDICT
+admit to	准许进入	verb	ECDICT
+after a little	过了一会儿	fixed	ECDICT
+after a time	过了一会儿	fixed	ECDICT
+after a while	过了一会儿	fixed	ECDICT
+after all	毕竟	fixed	ECDICT
+after school	放学后	fixed	ECDICT
+after that	然后；此后	fixed	ECDICT
+agree about	对…取得一致意见	verb	ECDICT
+agree in	在…意见一致	verb	ECDICT
+agree on	就…取得一致意见；商定	verb	ECDICT
+agree to	同意；赞成…	verb	ECDICT
+agree with	同意…；与…意见一致；适应…	verb	ECDICT
+ahead of	在…之前	fixed	ECDICT
+aim at	瞄准；对准；旨在	verb	ECDICT
+aim for	计划；打算	verb	ECDICT
+aim to	计划；打算；目标在于…	verb	ECDICT
+all about	关于…的一切；到处；各处	fixed	ECDICT
+all along	始终；一直	fixed	ECDICT
+all along the line	到处；在全线	fixed	ECDICT
+all around	周围	fixed	ECDICT
+all at once	突然；同时	fixed	ECDICT
+all but	几乎；差一点	fixed	ECDICT
+all by himself	他独自地；他独立地	fixed	ECDICT
+all day	整天	fixed	ECDICT
+all day long	整天	fixed	ECDICT
+all in	疲乏到极点	fixed	ECDICT
+all in all	总而言之	fixed	project
+all in one	合为一体；整个的	fixed	ECDICT
+all night	整夜	fixed	ECDICT
+all night long	整夜	fixed	ECDICT
+all of	实足	fixed	ECDICT
+all of a sudden	突然	fixed	project
+all out	竭尽全力	fixed	ECDICT
+all over	全部结束；到处；浑身	fixed	ECDICT
+all over again	完全重做；从头开始	fixed	ECDICT
+all over the place	到处	fixed	ECDICT
+all over the world	全世界	fixed	ECDICT
+all right	好；顺利；良好的	fixed	ECDICT
+all set	一切准备就绪	fixed	ECDICT
+all that	那么…	fixed	ECDICT
+all the best	一切顺利	fixed	project
+all the better	更好	fixed	ECDICT
+all the day	整天地	fixed	ECDICT
+all the more	更加	fixed	ECDICT
+all the same	仍然	fixed	ECDICT
+all the time	始终	fixed	ECDICT
+all the way	从远道；自始至终；一路上	fixed	ECDICT
+all the while	一直；始终	fixed	ECDICT
+all the world	一切	fixed	ECDICT
+all the year around	一年到头；整年	fixed	ECDICT
+all the year through	整年；一年到头	fixed	ECDICT
+all through	一直	fixed	ECDICT
+all together	一起	fixed	ECDICT
+all too	太	fixed	ECDICT
+all well	一切安好	fixed	ECDICT
+all well and good	也好；还好；很不错	fixed	ECDICT
+all year long	终年；一年到头	fixed	ECDICT
+allow for	虑及；体谅	verb	ECDICT
+allow in	准许进入	verb	ECDICT
+allow of	容许	verb	ECDICT
+along with	与…一道；与…一起；连同…	fixed	ECDICT
+and all that	诸如此类	fixed	ECDICT
+and so on	等等	fixed	ECDICT
+and the like	等等	fixed	ECDICT
+and then some	而且还远不止此；至少	fixed	ECDICT
+and what have you	诸如此类；等等	fixed	ECDICT
+and what not	诸如此类；等等	fixed	ECDICT
+answer a question	回答问题	article	project
+answer back	顶嘴	verb	ECDICT
+answer to	与…一致；符合；因…而起作用	verb	ECDICT
+answer to the name of	名叫；叫做	verb	ECDICT
+any number of	许多	fixed	ECDICT
+apart from	除了…之外	fixed	ECDICT
+appeal for	呼吁；将	verb	ECDICT
+appear as	表现为	verb	ECDICT
+appear to	似乎；好像	verb	ECDICT
+apply for	申请；请求；要求…	verb	ECDICT
+apply to	适用于；向…申请	verb	project
+approve of	赞成；批准…	verb	ECDICT
+argue about	争论…；辩论…	verb	ECDICT
+argue against	反对；为反对…而辩论	verb	ECDICT
+argue away	把…辩解过去	verb	ECDICT
+argue for	支持；为支持…而辩论	verb	ECDICT
+argue out	把…辩论清楚	verb	ECDICT
+argue over	争论…；辩论…	verb	ECDICT
+argue with	和…辩论	verb	ECDICT
+around the time of	在…前后；大约在…时候	fixed	ECDICT
+around the world	全世界；遍及全世界；世界各地	fixed	ECDICT
+arrive at	到达；达到	verb	ECDICT
+arrive in	到达；抵达；来到	verb	ECDICT
+as a body	作为一个整体	fixed	ECDICT
+as a child	在童年；在孩提时代	fixed	ECDICT
+as a group	作为整体；总的来说	fixed	ECDICT
+as a man	一致地；如同一人地；就他个人的品德而言	fixed	ECDICT
+as a matter of fact	事实上	fixed	project
+as a result	因此	fixed	project
+as a result of	由于	fixed	project
+as a rule	通常	fixed	ECDICT
+as a whole	总体上	fixed	ECDICT
+as always	一如往常；一如既往	fixed	ECDICT
+as anything	象什么似的；非常猛地；拼命地	fixed	ECDICT
+as before	如以前；依旧；照旧	fixed	ECDICT
+as best as one can	尽最大努力	fixed	ECDICT
+as best one can	尽最大努力	fixed	ECDICT
+as big as life	与原物一样大	fixed	ECDICT
+as black as night	漆黑	fixed	ECDICT
+as early as	早在…	fixed	ECDICT
+as ever	依旧；仍旧；照常	fixed	ECDICT
+as far as	就…而言；远至	fixed	project
+as far as possible	尽可能；尽量	fixed	ECDICT
+as for	至于	fixed	ECDICT
+as for me	对我来说；依我之见	fixed	ECDICT
+as from	从…时起	fixed	ECDICT
+as good as	和…几乎一样；实际上等于…	fixed	ECDICT
+as if	好像	fixed	ECDICT
+as large as life	与原物一样大小	fixed	ECDICT
+as like as not	大概；多半；很可能	fixed	ECDICT
+as long as	只要	fixed	project
+as many	一样多	fixed	ECDICT
+as many as	和…一样多	fixed	ECDICT
+as much	同样多少	fixed	ECDICT
+as much as	尽…那样多；差不多	fixed	ECDICT
+as much as possible	尽可能	fixed	ECDICT
+as much as to say	等于说	fixed	ECDICT
+as of	在…时候；从…时候起；到…时候止	fixed	ECDICT
+as of old	依旧	fixed	ECDICT
+as often as	每当	fixed	ECDICT
+as often as not	往往；多半	fixed	ECDICT
+as one	一致的	fixed	ECDICT
+as one man	一致地	fixed	ECDICT
+as soon as	一…就…	fixed	project
+as soon as possible	尽快	fixed	project
+as still as death	死一般的寂静	fixed	ECDICT
+as such	照比；本身	fixed	ECDICT
+as sure as	肯定无疑	fixed	ECDICT
+as sure as death	的的确确；千真万确	fixed	ECDICT
+as the case may be	看情况	fixed	ECDICT
+as though	好像；仿佛	fixed	ECDICT
+as to	根据；按照；依照	fixed	ECDICT
+as we say	正如我们所说的	fixed	ECDICT
+as well	也	fixed	ECDICT
+as well as	以及	fixed	project
+as with	如同…的情形一样	fixed	ECDICT
+as yet	至今仍	fixed	ECDICT
+as you know	如你所知；你知道	fixed	ECDICT
+ask a question	提问	article	project
+ask about	打听；询问	verb	ECDICT
+ask after	探问	verb	ECDICT
+ask around	到处打听	verb	ECDICT
+ask for	请求	verb	project
+ask off	请假	verb	ECDICT
+at a cost of	以…的价格；牺牲；丧失	fixed	ECDICT
+at a glance	看一眼；一下子	fixed	ECDICT
+at a loss	困惑；亏本地	fixed	ECDICT
+at a price of	以…的价格	fixed	ECDICT
+at a rate of	以…的速度	fixed	ECDICT
+at a run	跑着	fixed	ECDICT
+at a time	每次；在某时	fixed	ECDICT
+at a word	立即；简而言之	fixed	ECDICT
+at all	根本；完全	fixed	ECDICT
+at all times	始终	fixed	project
+at any moment	随时	fixed	ECDICT
+at any rate	无论如何；至少	fixed	ECDICT
+at any time	任何时候	fixed	ECDICT
+at best	最多	fixed	ECDICT
+at every turn	事事；经常	fixed	ECDICT
+at first	起初	fixed	project
+at first hand	直接地；第一手地	fixed	ECDICT
+at great cost to	耗费…很大的代价；大大牺牲…	fixed	ECDICT
+at hand	在手边；在附近；即将到来	fixed	ECDICT
+at heart	在内心里	fixed	ECDICT
+at home	在家；在本地；在国内	fixed	ECDICT
+at issue	在争论中；不和	fixed	ECDICT
+at large	未被捕；详尽；普遍	fixed	ECDICT
+at last	终于	fixed	ECDICT
+at least	至少	fixed	project
+at long last	终于；最后	fixed	ECDICT
+at most	至多	fixed	ECDICT
+at night	在晚上	fixed	ECDICT
+at no time	决不	fixed	ECDICT
+at once	立刻	fixed	ECDICT
+at one go	一举；一下子	fixed	ECDICT
+at one time	同时；曾经	fixed	ECDICT
+at one time or another	在某个时候	fixed	ECDICT
+at play	在玩耍	fixed	ECDICT
+at present	现在；目前	fixed	ECDICT
+at risk	在危险中；在危急时	fixed	ECDICT
+at school	在学校；在上课；在求学	fixed	ECDICT
+at second hand	间接听到	fixed	ECDICT
+at some point	在某一时刻	fixed	ECDICT
+at that time	在那时	fixed	ECDICT
+at the age of	在…年龄的时候	fixed	ECDICT
+at the base of	在…的基部；在…的根底	fixed	ECDICT
+at the beginning of	在…刚开始的时候	fixed	ECDICT
+at the best	至多；充其量	fixed	ECDICT
+at the close of	在…结束时	fixed	ECDICT
+at the cost of	以…为代价	fixed	ECDICT
+at the end	在…的末尾	fixed	ECDICT
+at the end of	在…末尾	fixed	project
+at the expense of	归…付费；在损害…的情况下	fixed	ECDICT
+at the fall of	在…降临时；在…陷落时	fixed	ECDICT
+at the foot of	在…的脚下	fixed	ECDICT
+at the head of	在…的最前面	fixed	ECDICT
+at the last minute	在最后一分钟；在最后的时刻	fixed	ECDICT
+at the latest	最迟	fixed	ECDICT
+at the least	至少；起码；无论如何	fixed	ECDICT
+at the level of	在…一级	fixed	ECDICT
+at the market	照市价	fixed	ECDICT
+at the moment	此刻	fixed	ECDICT
+at the most	至多；最多；不超过	fixed	ECDICT
+at the point of	靠近；接近	fixed	ECDICT
+at the price of	以…价格；以…为代价	fixed	ECDICT
+at the risk of	冒着…的风险	fixed	project
+at the same time	同时	fixed	project
+at the side of	在…旁边；与…相比	fixed	ECDICT
+at the sight of	在看到…时	fixed	ECDICT
+at the start	开始；起初	fixed	ECDICT
+at the time	当时；那时	fixed	ECDICT
+at the time of	在…的时候	fixed	ECDICT
+at the top of	在…顶部	fixed	ECDICT
+at the turn of the year	在旧的一年过去的时候	fixed	ECDICT
+at the very least	至少；起码；无论如何	fixed	ECDICT
+at the very moment	恰恰在那个时刻	fixed	ECDICT
+at the very start	一开始	fixed	ECDICT
+at this moment	此刻	fixed	project
+at this point	此时；此地；在这里	fixed	ECDICT
+at this time of day	直到这时	fixed	ECDICT
+at this time of year	在每年的这个时候	fixed	ECDICT
+at times	有时	fixed	project
+at war	在交战状态中	fixed	ECDICT
+at war with	与…不和	fixed	ECDICT
+at what time	在什么时候；何时	fixed	ECDICT
+at will	随意；任意	fixed	ECDICT
+at work	在工作；在运转	fixed	ECDICT
+at your service	听候吩咐	fixed	ECDICT
+attend at	出席	verb	ECDICT
+attend on	照顾	verb	ECDICT
+attend to	处理；注意；听取	verb	ECDICT
+away from	离开；远离；脱离	fixed	ECDICT
+away from the point	离题	fixed	ECDICT
+back away	逐渐后退	verb	ECDICT
+back away from	从…躲开	verb	ECDICT
+back down	放弃要求；取消前言	verb	ECDICT
+back from	远离；在…的远处	verb	ECDICT
+back in	无意中获得；偶然取得	verb	ECDICT
+back of	在…后面；在…以前；是…的起因	fixed	ECDICT
+back off	后退	verb	ECDICT
+back on	背向	verb	ECDICT
+back on to	背对着；与…相连	verb	ECDICT
+back out	停止不干；食言	verb	ECDICT
+back out of	退出；不履行	verb	ECDICT
+back to	后退到	verb	ECDICT
+back to back	背靠背；一前一后	fixed	ECDICT
+back up	备份；支持	split	project
+bank account	银行账户	plural	project
+based on	基于	fixed	project
+be a party to	和…发生关系；参与…	verb	ECDICT
+be able to	能够	verb	project
+be able to take it	能经受住	verb	ECDICT
+be about to	即将	verb	ECDICT
+be absent from	缺席	verb	ECDICT
+be accustomed to	习惯于	verb	ECDICT
+be afraid of	害怕	verb	project
+be after	追赶；寻找	verb	ECDICT
+be ahead	领先	verb	project
+be all in	精疲力竭；累极了；一切包括在内	verb	ECDICT
+be all one	都一样	verb	ECDICT
+be all set	准备就绪	verb	ECDICT
+be all the same to	对…无所谓	verb	ECDICT
+be along	来到	verb	ECDICT
+be angry with	生某人的气	verb	project
+be anxious about	渴望；担忧	verb	ECDICT
+be around	在旁边；在附近	verb	ECDICT
+be at law	在诉讼中	verb	ECDICT
+be at the end	最终	verb	ECDICT
+be at war with	处于交战状态；进行竞争	verb	ECDICT
+be available to	可被…利用或得到的	verb	ECDICT
+be aware of	意识到	verb	project
+be back	回来	verb	project
+be bad at	不擅长	verb	ECDICT
+be better off	境况好	verb	ECDICT
+be big of	慷慨；大方；好心	verb	ECDICT
+be big on	热衷于；偏爱…	verb	ECDICT
+be black with	黑压压的满是；到处都是…	verb	ECDICT
+be careful	小心	verb	project
+be careful about	注意；担心；讲究…	verb	ECDICT
+be careful of	当心	verb	project
+be central to	是…的核心；对…是重要的	verb	ECDICT
+be certain about	对…肯定	verb	ECDICT
+be certain of	确信	verb	ECDICT
+be clear about	对…很清楚	verb	ECDICT
+be close by	在…附近	verb	ECDICT
+be close to	接近于…；在…附近；在…左近	verb	ECDICT
+be concerned about	关心…	verb	ECDICT
+be covered with	被…盖满；充满着…	verb	ECDICT
+be cut out for	适合于；天生是…的料子	verb	ECDICT
+be dead against	坚决反对	verb	project
+be dead set on	坚决；决计	verb	ECDICT
+be dead to	对…无感觉	verb	ECDICT
+be different from	与…不同	verb	project
+be different than	与…不一样；不同于…	verb	ECDICT
+be down and out	被击倒而停止比赛；穷困潦倒	verb	ECDICT
+be down for	被列入名单	verb	ECDICT
+be down on	对…有怨气	verb	ECDICT
+be due to	由于；起因于	verb	ECDICT
+be even with	跟…算帐；向…报仇	verb	ECDICT
+be familiar with	熟悉	verb	ECDICT
+be famous for	因…而出名；以…着称	verb	ECDICT
+be far short of	远远不足；离…差得远	verb	ECDICT
+be filled with	充满…	verb	ECDICT
+be firm in	坚决；坚定	verb	ECDICT
+be fond of	喜爱；爱好	verb	ECDICT
+be for it	赞成；一定要受罚	verb	ECDICT
+be foreign to	无关	verb	ECDICT
+be free with	直爽；坦白	verb	ECDICT
+be full of	充满	verb	project
+be game for	高兴…；乐意…	verb	ECDICT
+be good at	擅长	verb	project
+be good company	是有趣的伙伴	verb	ECDICT
+be good for	值得；有效	verb	ECDICT
+be good money	是有利可图的投资	verb	ECDICT
+be grateful for	感恩戴德	verb	ECDICT
+be great about	对…感到十分高兴	verb	ECDICT
+be great at	善于；精于；以…见长	verb	ECDICT
+be great on	爱好；精通；对…造诣很深	verb	ECDICT
+be great with	充满…；因…而膨胀	verb	ECDICT
+be happy together	和睦相处	verb	ECDICT
+be hard hit by	因某事遭受重大损失；受到沉重的打击；很伤心	verb	ECDICT
+be hard on	对…来说很艰苦；对…很严酷	verb	ECDICT
+be hard up	短缺	verb	ECDICT
+be here to stay	留下不走；扎下根来	verb	ECDICT
+be high on	爱好；热衷于	verb	ECDICT
+be hot on	热衷于；热心于…	verb	ECDICT
+be in a bad way	处于困境；病情严重	verb	ECDICT
+be in a great way	激动	verb	ECDICT
+be in a position to	有能力…；能够…	verb	ECDICT
+be in fear of	为…提心吊胆	verb	ECDICT
+be in for	必定遭到；参加	verb	ECDICT
+be in for it	骑虎难下；势必倒霉	verb	ECDICT
+be in good health	健康	verb	ECDICT
+be in love	恋爱	verb	ECDICT
+be in love with	与…恋爱	verb	ECDICT
+be in need of	需要	verb	ECDICT
+be in on	参预	verb	ECDICT
+be in on it	熟悉内情	verb	ECDICT
+be in service	当佣人	verb	ECDICT
+be in the right	站在正义一边	verb	ECDICT
+be in touch with	与…有联系	verb	ECDICT
+be interested in	对…感兴趣	verb	project
+be involved in	涉及；专心；卷入	verb	ECDICT
+be known as	被认为是	verb	ECDICT
+be known for	以…闻名	verb	project
+be likely to	很可能	verb	project
+be made of	由…制成	verb	project
+be made up of	由…组成	verb	project
+be mean about	在…很吝啬	verb	ECDICT
+be more than likely to	很可能；极可能	verb	ECDICT
+be most likely to	很可能；极可能	verb	ECDICT
+be new at	对…很生疏；对…不熟悉	verb	ECDICT
+be not up to much	不是怎样了不起；蹩脚	verb	ECDICT
+be nothing to	对…无足轻重；不能与…相比	verb	ECDICT
+be of age	成年	verb	ECDICT
+be of great moment	很重要	verb	ECDICT
+be of help to	对…有帮助	verb	ECDICT
+be of no effect	无效	verb	ECDICT
+be of service to	对…有用	verb	ECDICT
+be off	离开；取消；竣工	verb	ECDICT
+be off with	和…断绝关系	verb	ECDICT
+be on it	准备就绪；决定动手做某事	verb	ECDICT
+be on leave	在休假	verb	ECDICT
+be on the air	正在播送	verb	ECDICT
+be on the market	被供应出售	verb	ECDICT
+be on the track of	寻找	verb	ECDICT
+be on to	意识到；找…岔子	verb	ECDICT
+be open to	对…开放；愿接受…的	verb	ECDICT
+be out and about	到处走动；病愈下床走动	verb	ECDICT
+be out for	力图要	verb	ECDICT
+be out of use	不用了	verb	ECDICT
+be out to	企图；决心；很想…	verb	ECDICT
+be over	完了；结束	verb	ECDICT
+be patient with	对…有耐心	verb	ECDICT
+be present at	出席；参加	verb	ECDICT
+be proud of	为…感到骄傲	verb	project
+be ready for	为…作好准备	verb	ECDICT
+be ready to	准备好；愿意	verb	project
+be related to	与…有关；和…有联系；和…有亲戚关系	verb	ECDICT
+be responsible for	对…负责	verb	project
+be satisfied with	对…感到满意	verb	ECDICT
+be set against	反对；坚决反对	verb	ECDICT
+be set on	一心想…；决心…	verb	ECDICT
+be short of	缺乏…；…不足	verb	ECDICT
+be similar to	与…相似	verb	project
+be so kind as to	劳驾	verb	ECDICT
+be sorry for	对…感到抱歉	verb	project
+be strong in	长于…	verb	ECDICT
+be subject to	受支配；从属于；可以…的	verb	ECDICT
+be supposed to	应该	verb	project
+be sure about	对…有把握	verb	ECDICT
+be sure of	确信…；肯定…；对…有把握	verb	ECDICT
+be sure that	确信…；肯定…	verb	ECDICT
+be sure to	肯定；必定；必然会…	verb	ECDICT
+be that as it may	即使如此；尽管这样	fixed	ECDICT
+be the same with	也一样	verb	ECDICT
+be through	完成；做完；弃绝	verb	ECDICT
+be through with	完成；弃绝	verb	ECDICT
+be tired of	厌烦	verb	ECDICT
+be too much for	非…力所能及	verb	ECDICT
+be true about	符合于…	verb	ECDICT
+be true of	符合于	verb	ECDICT
+be true to	信守；遵守；忠于	verb	ECDICT
+be up	起床	verb	ECDICT
+be up against	面临	verb	ECDICT
+be up and about	起来走动	verb	ECDICT
+be up and around	起床到处走动	verb	ECDICT
+be up on	精通；熟悉	verb	ECDICT
+be up to	胜任；达到；由…负责	verb	ECDICT
+be up to no good	尽干坏事	verb	ECDICT
+be used for	用于	verb	project
+be used to	习惯于	verb	project
+be well off	生活过得好	verb	ECDICT
+be willing to	愿意	verb	project
+be with child	怀孕	verb	ECDICT
+be within the law	合法	verb	ECDICT
+be worried about	为…着急	verb	ECDICT
+be young at	对…没有经验	verb	ECDICT
+bear away	夺得；改变航道	verb	ECDICT
+bear down	压倒；击败	verb	ECDICT
+bear in mind	牢记	verb	project
+bear off	赢得；驶离	verb	ECDICT
+bear on	使难以承受负荷；有关；瞄准	verb	ECDICT
+bear out	证实	verb	ECDICT
+bear up	承受；使振作；始终忠于	verb	ECDICT
+beat about	四处闲逛；四处寻找	verb	ECDICT
+beat against	打击；敲打	verb	ECDICT
+beat away	打掉	verb	ECDICT
+beat back	击退；抗击；打退	verb	ECDICT
+beat down	打倒；镇压；杀价	verb	ECDICT
+beat off	打退	verb	ECDICT
+beat on	敲打	verb	ECDICT
+beat out	敲平；搞清	verb	ECDICT
+beat up	痛打；惊扰；招募	verb	ECDICT
+beat up and down	来回奔走	verb	ECDICT
+because of	因为	fixed	project
+become aware of	意识到	verb	project
+become of	发生；结果是	verb	ECDICT
+before anything else	首先	fixed	ECDICT
+before long	不久以后	fixed	ECDICT
+before the turn of	在旧的世纪结束；新的世纪开始之前	fixed	ECDICT
+before the world	在全世界面前；公然地	fixed	ECDICT
+before this	在这以前	fixed	ECDICT
+begin as	起初作为；开始时作为	verb	ECDICT
+begin by	以…开始	verb	ECDICT
+begin on	开始；着手；动手	verb	ECDICT
+begin with	以…开始；首先	verb	ECDICT
+believe in	信仰；信任	verb	ECDICT
+belong in	应该在…；住在…	verb	ECDICT
+belong to	属于	verb	ECDICT
+belong together	属于一个整体；属于同类	verb	ECDICT
+belong with	属于…；与…配套；适合…	verb	ECDICT
+bend down	弯腰；俯身	verb	ECDICT
+bend over	俯身于…	verb	ECDICT
+bend to	屈服于	verb	ECDICT
+better off	比较富裕；情况好转	fixed	ECDICT
+between man and man	两人间私下讲讲	fixed	ECDICT
+between you and me	只限于我俩之间	fixed	ECDICT
+big on	热衷于	fixed	ECDICT
+black out	使停刊；熄灭灯火	fixed	ECDICT
+blow away	吹散；吹走	verb	ECDICT
+blow in	突然来到；突然来访	verb	ECDICT
+blow into	突然来到…；非正式走访…	verb	ECDICT
+blow off	吹掉；放出	verb	ECDICT
+blow on	吹凉；吹气；吹在…上	verb	ECDICT
+blow out	吹熄；爆裂	verb	ECDICT
+blow over	被淡忘	verb	ECDICT
+blow up	使充气；爆炸；放大	verb	ECDICT
+boarding pass	登机牌	plural	project
+break a record	打破记录	verb	ECDICT
+break apart	分裂；解体	verb	ECDICT
+break away	突然离开；脱离；放弃	verb	ECDICT
+break away from	摆脱；脱离	verb	ECDICT
+break down	出故障；崩溃；分解	verb	project
+break down into	把…分解成	verb	ECDICT
+break from	决裂	verb	ECDICT
+break in	训练；使经使用逐渐合用；闯入	verb	ECDICT
+break in on	打断；打扰	verb	ECDICT
+break into	破门而入；侵占	verb	ECDICT
+break off	折断；突然停止；脱落	verb	ECDICT
+break out	爆发	verb	project
+break out in	突然发出；迸发出；突发	verb	ECDICT
+break out into	长出；突然发出；迸发出	verb	ECDICT
+break over	吞没；淹没；浪潮般向…袭来	verb	ECDICT
+break the ice	打破僵局	verb	project
+break the law	违法	verb	project
+break through	突围；突破	verb	ECDICT
+break up	分手；解散	verb	project
+break up into	把…分解成	verb	ECDICT
+break with	与…绝交；摒弃	verb	ECDICT
+bring about	带来；使掉头	verb	ECDICT
+bring along	带来；随身携带	verb	ECDICT
+bring around	使信服	verb	ECDICT
+bring back	带回；使想起	split	project
+bring down	打倒；击落；击败	verb	ECDICT
+bring down on	招致	verb	ECDICT
+bring forward	提出；提前	verb	ECDICT
+bring in	提出；挣得；引进	verb	ECDICT
+bring into play	使运转；启用	verb	ECDICT
+bring off	救出；完成	verb	ECDICT
+bring on	引起；导致；使发展	verb	ECDICT
+bring out	使显示；出版；说出	verb	ECDICT
+bring over	使转变；把…带来	verb	ECDICT
+bring through	救活	verb	ECDICT
+bring to mind	想起	verb	ECDICT
+bring under	制服	verb	ECDICT
+bring up	提出；抚养	split	project
+build in	嵌入；插入	verb	ECDICT
+build into	使成为…的一部分	verb	ECDICT
+build on	在原有的建筑物上增建；以…为基础；依赖	verb	ECDICT
+build up	树立；增进；增大	verb	ECDICT
+burn away	继续燃烧；烧掉	verb	ECDICT
+burn down	烧成平地；火力减弱	verb	ECDICT
+burn in	留下不可磨灭的印象	verb	ECDICT
+burn into	侵蚀；使深印于	verb	ECDICT
+burn out	烧坏；烧掉；烧尽	verb	ECDICT
+burn up	烧起来；烧掉；发怒	verb	ECDICT
+bus stop	公交车站	plural	project
+business card	名片	plural	project
+buy in	买进	verb	ECDICT
+buy off	收买	verb	ECDICT
+buy out	出钱使放弃地位	verb	ECDICT
+buy over	收买；贿赂	verb	ECDICT
+buy up	全买	verb	ECDICT
+by accident	偶然	fixed	project
+by and by	不久以后	fixed	ECDICT
+by and large	大体上；基本上	fixed	ECDICT
+by car	乘汽车	fixed	ECDICT
+by chance	偶然；也许	fixed	ECDICT
+by day	在白天	fixed	ECDICT
+by far	显然	fixed	ECDICT
+by hand	用手	fixed	ECDICT
+by law	根据法律	fixed	ECDICT
+by means of	依靠	fixed	ECDICT
+by mistake	由于差错	fixed	ECDICT
+by name	名叫…；用名字；凭名字	fixed	ECDICT
+by night	在夜里	fixed	ECDICT
+by now	到目前为止	fixed	ECDICT
+by reason of	由于；因为	fixed	ECDICT
+by right	按理说；正当地；公正地	fixed	ECDICT
+by right of	由于；凭借	fixed	ECDICT
+by the agency of	由于…的作用	fixed	ECDICT
+by the back door	用隐蔽或不正当的方法；走后门	fixed	ECDICT
+by the book	按常规	fixed	ECDICT
+by the day	按日	fixed	ECDICT
+by the end of	到…结束的时候；到…末	fixed	ECDICT
+by the hour	按钟点	fixed	ECDICT
+by the job	计件	fixed	ECDICT
+by the look of it	看样子	fixed	ECDICT
+by the name of	名叫…	fixed	ECDICT
+by the side of	在…附近；和…一起比较	fixed	ECDICT
+by the time	到…的时候；截至	fixed	ECDICT
+by the way	顺便说一下	fixed	project
+by then	到那时	fixed	ECDICT
+by this time	到现在	fixed	ECDICT
+by use of	通过使用；採用	fixed	ECDICT
+by way of	经由；作为；为了	fixed	ECDICT
+call about	来打听…；打电话询问	verb	ECDICT
+call away	叫走；转移	verb	ECDICT
+call back	回电话	split	project
+call by	顺路拜访	verb	ECDICT
+call down	叫…下来；祈求到；招致	verb	ECDICT
+call for	要求；需要	verb	project
+call in	召集；召来；来访	verb	ECDICT
+call off	取消	split	project
+call on	号召；呼吁；约请	verb	ECDICT
+call out	召唤…行动；唤起；大声叫唤	verb	ECDICT
+call over	点名	verb	ECDICT
+call together	召集	verb	ECDICT
+call up	召集；使想起；提出	verb	ECDICT
+calm down	平静下来；镇定下来	split	ECDICT
+care about	担心	verb	ECDICT
+care for	喜欢；照顾；为…操心	verb	ECDICT
+care of	由…转交	verb	ECDICT
+carry along	说服；鼓励；支持	verb	ECDICT
+carry away	运走；使失去自制力	verb	ECDICT
+carry back	运回；拿回；使回忆起	verb	ECDICT
+carry forward	推进；结转	verb	ECDICT
+carry off	夺去…的生命；获得；成功对付	verb	ECDICT
+carry on	继续	verb	project
+carry on with	继续	verb	project
+carry out	执行；完成	split	project
+carry over	继续；结转次页；把…留到以后处理	verb	ECDICT
+carry through	实现；使度过困难；坚持下去	verb	ECDICT
+catch at	试图抓住；死命抓住	verb	ECDICT
+catch on	变得流行；理解；明白	verb	ECDICT
+catch on to	理解	verb	ECDICT
+catch up	把…很快拾起；把…缠住	verb	ECDICT
+catch up with	赶上	verb	project
+cell phone	手机	plural	project
+center around	集中围绕	verb	ECDICT
+center on	以…为中心；重点在于…；主要与…有关	verb	ECDICT
+change about	见异思迁	verb	ECDICT
+change back	恢复到原来的样子；特性等；换上原来的衣服	verb	ECDICT
+change down	放慢车速	verb	ECDICT
+change for	交换	verb	ECDICT
+change from	变化	verb	ECDICT
+change into	变成	fixed	ECDICT
+change the subject	转移话题	verb	project
+change up	加快车速	verb	ECDICT
+change with	随…变化而变化	verb	ECDICT
+check against	检查；核对	verb	ECDICT
+check in	办理入住；办理登机	verb	project
+check into	到达并在…登记；调查	verb	ECDICT
+check off	经查对无误而在…上作记号；认为…决不可能因而不再考虑	verb	ECDICT
+check on	检查；核对	verb	ECDICT
+check out	查看；退房	split	project
+check out of	出发；付清帐而离开	verb	ECDICT
+check over	核对；仔细检查	verb	ECDICT
+check through	核对；检查	verb	ECDICT
+check up	核对；检查	verb	ECDICT
+check up on	查清	verb	ECDICT
+check up with	与…相符合；向…核对	verb	ECDICT
+check with	与…相符合	verb	ECDICT
+cheer up	振作起来	split	project
+choose from	选择；从…中选择	verb	ECDICT
+choose to	喜欢；宁愿；决心…	verb	ECDICT
+clean down	刷干净	verb	ECDICT
+clean out	清除；打扫干净	verb	ECDICT
+clean up	打扫干净	split	project
+clear away	清除；消失	verb	ECDICT
+clear of	畅通的；无阻的；清除了…的	verb	ECDICT
+clear off	清除；摆脱；走开	verb	ECDICT
+clear out	离开；把…清出	verb	ECDICT
+clear up	澄清；放晴	split	project
+climb down	爬下；让步；屈服	verb	ECDICT
+climb on	爬到…上；趁势；效法他人的成功做法	verb	ECDICT
+climb up	爬上	verb	ECDICT
+close about	围住；包围	verb	ECDICT
+close behind	紧跟在…的后面	verb	ECDICT
+close by	在附近	verb	ECDICT
+close down	关闭；歇业；停止播音	verb	ECDICT
+close in on	包围；逼近	verb	ECDICT
+close off	隔绝；封锁；结帐	verb	ECDICT
+close on	接近	verb	ECDICT
+close out	抛售；停止	verb	ECDICT
+close over	淹没；封盖；遮蔽	verb	ECDICT
+close to	接近于；靠近于	verb	ECDICT
+close together	比；紧密；紧密的	verb	ECDICT
+close up	靠拢；关闭；愈合	verb	ECDICT
+close with	靠近；同意；答应	verb	ECDICT
+coffee shop	咖啡店	plural	project
+come a long way	远道而来；取得进展；明显好转	verb	ECDICT
+come about	发生；改变方向	verb	ECDICT
+come across	偶然遇见	verb	project
+come after	跟在…后面	verb	ECDICT
+come along	出现；进步	verb	ECDICT
+come along with	随同	verb	ECDICT
+come and go	来来往往	verb	ECDICT
+come apart	分开；分裂	verb	ECDICT
+come around	来；前来；过访	verb	ECDICT
+come around to	转而接受；重新着手…	verb	ECDICT
+come at	袭击；达到；得到	verb	ECDICT
+come away	脱开	verb	ECDICT
+come back	回来	verb	project
+come before	发生于…之前；在…之上	verb	ECDICT
+come by	从旁边走过；得到	verb	ECDICT
+come down	下来；下跌；落泊	verb	ECDICT
+come down in the world	落泊	verb	ECDICT
+come down on	惩罚；索取	verb	ECDICT
+come down on the side of	站在…一边；决定支持	verb	ECDICT
+come down to	流传下来；压缩为；归结为	verb	ECDICT
+come down with	被传染上；因…而病倒	verb	ECDICT
+come for	来接；来取	verb	ECDICT
+come forward	站出来；自告奋勇；主动响应	verb	ECDICT
+come from	来自；出生于	verb	ECDICT
+come home to	使感动；使留下深刻印象；使理解	verb	ECDICT
+come in	进来	verb	project
+come in for	遭到；受到	verb	ECDICT
+come in on	参加；加入	verb	ECDICT
+come in view of	看尽	verb	ECDICT
+come in with	参加；加入	verb	ECDICT
+come into	得到；继承	verb	ECDICT
+come into line	排齐；取得一致	verb	ECDICT
+come into line with	採取与…一致的意见；与…符合	verb	ECDICT
+come into play	开始活动	verb	ECDICT
+come into power	执政；掌权	verb	ECDICT
+come into question	被讨论	verb	ECDICT
+come into service	开始被使用；投入使用	verb	ECDICT
+come into the open	公开说出	verb	ECDICT
+come into the world	出生	verb	ECDICT
+come into use	开始被使用	verb	ECDICT
+come of	出身于；由…引起	verb	ECDICT
+come off	发生；举行；表现	verb	ECDICT
+come off it	不胡诌；不胡闹	verb	ECDICT
+come on	加油；快点	verb	project
+come out	到边远地区来；出现；露出	verb	ECDICT
+come out against	反对；站出来反对	verb	ECDICT
+come out first	得第一名	verb	ECDICT
+come out in	出	verb	ECDICT
+come out of	由…产生	verb	ECDICT
+come out with	发表；出版；说出	verb	ECDICT
+come over	过来	verb	ECDICT
+come through	经历…仍活着；安然度过；胜利	verb	ECDICT
+come to	谈到；被…继承；苏醒	verb	ECDICT
+come to a bad end	遭遇不测	verb	ECDICT
+come to a head	出脓；到紧急关头	verb	ECDICT
+come to a point	变尖；变细	verb	ECDICT
+come to a stand	陷于停顿	verb	ECDICT
+come to a stop	停止	verb	ECDICT
+come to an end	结束	verb	project
+come to good	有好结果	verb	ECDICT
+come to hand	到手	verb	ECDICT
+come to life	苏醒	verb	ECDICT
+come to little	没有什么结果	verb	ECDICT
+come to no good	没有好结果	verb	ECDICT
+come to nothing	终未实现	verb	ECDICT
+come to power	上台；夺取政权	verb	ECDICT
+come to the point	变尖锐；到紧要关头；说到要点	verb	ECDICT
+come to the same thing	结果相同	verb	ECDICT
+come together	聚会；相见；会面	verb	ECDICT
+come true	实现；成为事实	verb	ECDICT
+come under	归入；遭受	verb	ECDICT
+come under the rule of	受到…的统治	verb	ECDICT
+come up	走上前来；发芽；发生	verb	ECDICT
+come up against	突然碰到	verb	ECDICT
+come up to	达到；等于	verb	ECDICT
+come up with	想出；提出	verb	project
+come what may	不管如何	verb	ECDICT
+come what will	无论如何；不管怎样	verb	ECDICT
+come with	伴随…发生；与…一起供给	verb	ECDICT
+compare to	把…比作；喻为；与…相比	verb	ECDICT
+compare with	比较…；跟…相比；比得上…	verb	ECDICT
+computer game	电脑游戏	plural	project
+concentrate on	集中；全神贯注于	fixed	ECDICT
+connect with	连接；联络	fixed	ECDICT
+consist in	存在于	verb	ECDICT
+consist of	由…组成	verb	ECDICT
+consist with	与…一致	verb	ECDICT
+contribute to	捐献	verb	ECDICT
+cope with	与…竞争；应付；处理	fixed	ECDICT
+count against	对…不利	verb	ECDICT
+count as	当成；算作	verb	ECDICT
+count down	倒读数；用倒数方式计算	verb	ECDICT
+count for	有价值；起作用	verb	ECDICT
+count in	把…计算在内	verb	ECDICT
+count on	依靠；指望	verb	project
+count out	点数；拳击中判输	verb	ECDICT
+count up	把…加起来；共计	verb	ECDICT
+cover for	代替	verb	ECDICT
+cover in	封盖	verb	ECDICT
+cover over	遮没	verb	ECDICT
+cover up	掩盖	verb	ECDICT
+cover up for	包庇	verb	ECDICT
+cover with	覆盖	verb	ECDICT
+credit card	信用卡	plural	project
+credit score	信用评分	plural	project
+cross off	划掉	verb	ECDICT
+cross out	划掉	split	project
+cross up	反对；阻挠；欺骗	verb	ECDICT
+cry against	大声反对	verb	ECDICT
+cry at	因…而大叫大喊；对…大惊小怪	verb	ECDICT
+cry back	出现返祖现象	verb	ECDICT
+cry down	贬低	verb	ECDICT
+cry for	吵着要；恳求；迫切需要	verb	ECDICT
+cry off	取消前言	verb	ECDICT
+cry out	大声呼喊	verb	ECDICT
+cry up	推崇	verb	ECDICT
+cut about	乱砍；乱跑	verb	ECDICT
+cut across	抄近路通过	verb	ECDICT
+cut after	急忙跟随	verb	ECDICT
+cut at	猛砍	verb	ECDICT
+cut away	切掉；砍掉	verb	ECDICT
+cut back	修剪；削减；急转向	verb	ECDICT
+cut back on	削减	verb	ECDICT
+cut down	砍倒；胜过；削减	verb	ECDICT
+cut down on	减少	verb	project
+cut in	插嘴；插入；把…插进	verb	ECDICT
+cut in on	打断	verb	ECDICT
+cut into	打断	verb	ECDICT
+cut off	切断；中断	split	project
+cut on	很快向前走	verb	ECDICT
+cut out	切掉；删掉；裁剪出	verb	ECDICT
+cut out for	生来就合适；天生合适…	verb	ECDICT
+cut over	采伐；接入	verb	ECDICT
+cut through	抄近路走过；刺穿	verb	ECDICT
+cut to	将…减少到；彻底打败；触及痛处	verb	ECDICT
+cut under	卖得比…便宜	verb	ECDICT
+cut up	切碎；抨击；摧毁	verb	ECDICT
+day after day	日复一日	fixed	ECDICT
+deal out	分配；分给	verb	ECDICT
+deal with	处理；应对	verb	project
+debit card	借记卡	plural	project
+decide against	做出不利于…的决定；决定反对；决定不做…	verb	ECDICT
+decide for	做出有利于…的决定；赞成	verb	ECDICT
+decide on	决定；选定；确定…	verb	ECDICT
+deliver to	转交；交付；传达	verb	ECDICT
+depend on	依靠；取决于	verb	project
+describe as	描述为	verb	ECDICT
+develop into	演变成…；发展成为…	verb	ECDICT
+die away	熄灭；平息；消失	verb	ECDICT
+die down	枯萎；凋谢	verb	ECDICT
+die of	死于…；因…而死	verb	ECDICT
+die off	相继死去直至死光；消亡；逐个死亡	verb	ECDICT
+die out	熄灭；平息；消失	verb	ECDICT
+different from	异于…；不比	fixed	ECDICT
+different in	在……不同	fixed	ECDICT
+dining room	餐厅	plural	project
+divide by	用…整除；因…而发生分裂	verb	ECDICT
+divide into	把…划分成；分成	verb	ECDICT
+divide up	划分；分配；瓜分	verb	ECDICT
+do a job on	损毁；损坏	verb	ECDICT
+do a show	去看戏	verb	ECDICT
+do a study	进行研究；作调查	verb	ECDICT
+do away with	废除；弄死	verb	ECDICT
+do by	对待	verb	ECDICT
+do down	胜过；欺骗	verb	ECDICT
+do for	对…有效；代替	verb	ECDICT
+do homework	做作业	verb	project
+do in	杀害；搞垮；损坏	verb	ECDICT
+do it all	服无期徒刑	verb	ECDICT
+do out	打扫；收拾	verb	ECDICT
+do over	重做	verb	ECDICT
+do the business	起作用；奏效；可以满足要求	verb	ECDICT
+do the dishes	洗碗	verb	project
+do the same	照办；採取同样的做法	verb	ECDICT
+do the will of	服从…的意志	verb	ECDICT
+do up	修缮；包扎；整理	verb	ECDICT
+do with	与…相处；忍受；对付	verb	ECDICT
+do without	没有…也可以	verb	ECDICT
+down and out	穷困潦倒	fixed	ECDICT
+down on	瞧不起；歧视；对…有偏见	fixed	ECDICT
+down the line	到处；完全地	fixed	ECDICT
+down to	下至；以至	fixed	ECDICT
+down with	打倒；把…拿下	fixed	ECDICT
+draw ahead	赶到前面；超到前面	verb	ECDICT
+draw apart	分手；反目；不和	verb	ECDICT
+draw away	拉开；引开；离开	verb	ECDICT
+draw back	收回；退却；缩回	verb	ECDICT
+draw down	招致；惹起；挣得	verb	ECDICT
+draw in	收缩；引诱；接近黄昏	verb	ECDICT
+draw off	脱去；撤退	verb	ECDICT
+draw on	戴上；吸收；利用	verb	ECDICT
+draw out	拉长；抽出；引出	verb	ECDICT
+draw together	团结起来	verb	ECDICT
+draw up	草拟；停住；逼近	verb	ECDICT
+dream about	想见；梦见；考虑	verb	ECDICT
+dream away	醉生梦死地度过；虚度…	verb	ECDICT
+dream of	梦见；梦想；向往	verb	ECDICT
+dream on	痴心妄想	verb	ECDICT
+dream up	空想出	verb	ECDICT
+dress down	因某些场合的需要而穿得朴素些；责骂；斥责	verb	ECDICT
+dress in	穿着	verb	ECDICT
+dress out	打扮	verb	ECDICT
+dress up	打扮；装饰	verb	ECDICT
+drink down	借酒消愁；比酒量使…醉倒	verb	ECDICT
+drink in	吸收	verb	ECDICT
+drink to	为…干杯	verb	ECDICT
+drink up	痛饮；大口地喝	verb	ECDICT
+drive around	开车四处转	verb	ECDICT
+drive at	意指	verb	ECDICT
+drive away	驱车离开；把…驱开；赶走	verb	ECDICT
+drive away at	努力做	verb	ECDICT
+drive back	驾车返回；驱车返回；迫使后退	verb	ECDICT
+drive by	推动	verb	ECDICT
+drive down	压低	verb	ECDICT
+drive in	驶进；打入；强行灌输	verb	ECDICT
+drive into	开进；敲入；逼使	verb	ECDICT
+drive off	驾车离去；驶去；赶走	verb	ECDICT
+drive on	继续开车；煽动；鼓励	verb	ECDICT
+drive out	开车出去；驱逐；驱散	verb	ECDICT
+drive out of	驱逐出	verb	ECDICT
+drive up	抬高	verb	ECDICT
+drop across	偶遇；惩罚	verb	ECDICT
+drop around	顺便走访	verb	ECDICT
+drop away	离开；散去	verb	ECDICT
+drop back	退后	verb	ECDICT
+drop back into	恢复	verb	ECDICT
+drop behind	落后；落伍	verb	ECDICT
+drop by	随便访问	verb	ECDICT
+drop in	顺便走访	verb	ECDICT
+drop in on	顺道拜访	verb	ECDICT
+drop off	离开；散去；逐渐减少	split	ECDICT
+drop on	训斥；惩罚	verb	ECDICT
+drop out	掉出；退出；离队	verb	ECDICT
+drop out of	退出；辍学；脱离	verb	ECDICT
+drop over	顺便拜访	verb	ECDICT
+drop through	失败	verb	ECDICT
+due to	由于；应归于	fixed	ECDICT
+each and all	人人；大家；全部	fixed	ECDICT
+each and every	每个	fixed	ECDICT
+each other	彼此	fixed	ECDICT
+early on	在早期；前一阵子	fixed	ECDICT
+eat at	折磨	verb	ECDICT
+eat away	连续不断地吃；侵蚀；腐蚀	verb	ECDICT
+eat in	在家吃饭；在学校就餐	verb	ECDICT
+eat into	腐蚀；侵蚀	verb	ECDICT
+eat of	吃…中的一部分；吃一些…	verb	ECDICT
+eat off	吃掉	verb	ECDICT
+eat out	外出就餐	verb	project
+eat up	吃光；耗尽；吞灭	verb	ECDICT
+eat up with	使沉迷于；使纠缠于	verb	ECDICT
+either way	两者都；反正都；总之	fixed	ECDICT
+end by	结果；以…作结束	verb	ECDICT
+end in	以…为结果	verb	ECDICT
+end off	结束	verb	ECDICT
+end up	最终处于	verb	project
+end up as	以…为结局；以…告终；最终成为…	verb	ECDICT
+end up with	以…作为结局；以…而告终	verb	ECDICT
+end with	以…结束	verb	ECDICT
+engage for	保证	verb	ECDICT
+engage in	使从事于；参加	verb	ECDICT
+engage to	答应；允诺	verb	ECDICT
+engage with	交战	verb	ECDICT
+enter for	报名参加；加入…	verb	ECDICT
+enter into	进入；参加；成为…一部分	verb	ECDICT
+enter on	正式开始；着手；开始考虑	verb	ECDICT
+enter up	登记；记录	verb	ECDICT
+even as	正巧在…的时候；正如	fixed	ECDICT
+even if	即使	fixed	ECDICT
+even out	使平坦	fixed	ECDICT
+even though	虽然；尽管	fixed	ECDICT
+even with	与…一样；与…相等；同…扯平	fixed	ECDICT
+ever since	从那时到现在	fixed	ECDICT
+every day	每天；日；天天	fixed	ECDICT
+every last	每一个；全部	fixed	ECDICT
+every month	每月	fixed	ECDICT
+every night	夜夜	fixed	ECDICT
+every now and again	有时；时时；偶尔	fixed	ECDICT
+every now and then	常常；不时地	fixed	ECDICT
+every once in a while	时常；不时；偶尔	fixed	ECDICT
+every one	每一个人	fixed	ECDICT
+every other	每隔一；所有其他的	fixed	ECDICT
+every other day	每隔一天	fixed	ECDICT
+every other week	每隔一周	fixed	ECDICT
+every so often	时常；常常；不时	fixed	ECDICT
+every time	每次；每当	fixed	ECDICT
+every week	每周	fixed	ECDICT
+every which way	四面八方；非常混乱地	fixed	ECDICT
+every year	每一年	fixed	ECDICT
+exist in	存在于…中	verb	ECDICT
+expand into	扩大为	verb	ECDICT
+expand on	详述	verb	ECDICT
+expand to	扩大为	verb	ECDICT
+expect to	期许	verb	ECDICT
+explain away	通过解释消除	verb	ECDICT
+express as	表示成；以…表示	verb	ECDICT
+face about	转过身；改主意	verb	ECDICT
+face away	把脸转到一边	verb	ECDICT
+face down	压倒；降服	verb	ECDICT
+face on	俯视；俯瞰	verb	ECDICT
+face out	勇敢地应对	verb	ECDICT
+face to face	面对面	verb	ECDICT
+face up to	勇敢地面对	verb	ECDICT
+face with	使面临；把…摆在面前；用…覆盖	verb	ECDICT
+fail in	在…失败；缺乏…	verb	ECDICT
+fail of	不能获得；达不到；缺乏…	verb	ECDICT
+fail to	未能…	verb	ECDICT
+fall about	禁不住笑	verb	ECDICT
+fall across	偶然遇到	verb	ECDICT
+fall apart	崩溃；土崩瓦解	verb	ECDICT
+fall away	消瘦；背离；离开	verb	ECDICT
+fall back	后退；退却	verb	ECDICT
+fall back on	求助于；退到；回头再说	verb	ECDICT
+fall back to	落回到	verb	ECDICT
+fall behind	落在后面；拖欠	verb	ECDICT
+fall behind in	在…方面落后	verb	ECDICT
+fall down	倒塌；跌倒；失败	verb	ECDICT
+fall down on	失败	verb	ECDICT
+fall for	上当；听信；爱上	verb	ECDICT
+fall in	集合；倒塌；到期	verb	ECDICT
+fall in for	得到；受到	verb	ECDICT
+fall in love with	爱上	verb	project
+fall in with	偶遇；同意	verb	ECDICT
+fall into	落入；陷于；开始	verb	ECDICT
+fall into company with	与…结伴	verb	ECDICT
+fall into step with	与…步调一致	verb	ECDICT
+fall off	从…跌下；下降；减少	verb	ECDICT
+fall on	落在…之上；攻击；袭击	verb	ECDICT
+fall out	脱落；离队；争吵	verb	ECDICT
+fall out of	放弃；中止	verb	ECDICT
+fall out with	与…闹翻	verb	ECDICT
+fall over	被…绊倒；意外地从…上跌落；落在…之外	verb	ECDICT
+fall through	失败；失约	verb	ECDICT
+fall to	着手干；开始进食	verb	ECDICT
+fall under	受到；被归入	verb	ECDICT
+far away	遥远；迢迢；远离	fixed	ECDICT
+far from	远离；远非	fixed	ECDICT
+far off	远；在远处的	fixed	ECDICT
+far out	最新的；激进的	fixed	ECDICT
+feed back	反作用；反馈	verb	ECDICT
+feed in	插入；传回	verb	ECDICT
+feed into	送入；装进；流入	verb	ECDICT
+feed off	从…取食；以…作为食物来源	verb	ECDICT
+feed on	以…为食；以…为能源	verb	ECDICT
+feed to	供应给	verb	ECDICT
+feed up	养肥	verb	ECDICT
+feel about	到处摸索；同情；体谅	verb	ECDICT
+feel after	摸索；寻找	verb	ECDICT
+feel for	摸索；同情	verb	ECDICT
+feel like	想要；感觉像	verb	project
+feel out	试探出…的意见	verb	ECDICT
+feel up	对妇女动手动脚	verb	ECDICT
+feel up to	觉得能担当	verb	ECDICT
+feel with	同情；体谅	verb	ECDICT
+fight against	对抗	verb	ECDICT
+fight back	抵抗；回击	verb	ECDICT
+fight down	克服	verb	ECDICT
+fight off	击退；排斥；避免	verb	ECDICT
+fight on	继续战斗	verb	ECDICT
+fight out	以斗争解决	verb	ECDICT
+figure down	推算出；弄清	verb	ECDICT
+figure for	谋取；企图获得	verb	ECDICT
+figure in	包括进	verb	ECDICT
+figure on	信赖；指望；计划	verb	ECDICT
+figure out	弄明白；想出	split	project
+figure to	想象	verb	ECDICT
+figure up	把…加起来	verb	ECDICT
+fill away	乘风前进	verb	ECDICT
+fill in	填写；代替	split	project
+fill in as	作为…临时补缺；暂代	verb	ECDICT
+fill in for	临时代替	verb	ECDICT
+fill out	填写	split	project
+fill up	填补；装满；装满油	verb	ECDICT
+fill with	充满	verb	ECDICT
+find against	判决不利于…	verb	ECDICT
+find for	判决有利于…	verb	ECDICT
+find out	弄清；发现	split	project
+finish off	结束；完成；干掉	verb	ECDICT
+finish up	结束；完成；用光	verb	ECDICT
+finish up with	以…结束	verb	ECDICT
+finish with	完成；结束；与…断绝关系	verb	ECDICT
+first of all	首先	fixed	ECDICT
+first off	马上；立刻	fixed	ECDICT
+first up	首先；首要的是	fixed	ECDICT
+fit for	给…量尺寸以便做…；适于；适合	verb	ECDICT
+fit into	适合	verb	ECDICT
+fit on	装上；试穿	verb	ECDICT
+fit out	装备；配备	verb	ECDICT
+fit together	装配；协调	verb	ECDICT
+fit with	给…装配…	verb	ECDICT
+fix on	确定；决定	verb	ECDICT
+fix over	修理	verb	ECDICT
+fix to	决定；安排；准备	verb	ECDICT
+fix up	修理好；安排好	verb	ECDICT
+fly at	扑向；猛烈攻击	verb	ECDICT
+fly by	飞过；迅速过去	verb	ECDICT
+fly in	用飞机运来；乘飞机到达	verb	ECDICT
+fly in the face of	公然违抗	verb	ECDICT
+fly into	突发	verb	ECDICT
+fly off	飞出	verb	ECDICT
+fly on	猛烈袭击；向…发脾气	verb	ECDICT
+fly out	乘机离去；突然发怒	verb	ECDICT
+fly over	飘扬；飘荡	verb	ECDICT
+fly to	飞往；坐飞机前往	verb	ECDICT
+fly up	突然发怒	verb	ECDICT
+focus on	专注于	verb	project
+follow about	跟在某人身边形影不离	verb	ECDICT
+follow after	追求；追随	verb	ECDICT
+follow on	继续下去	verb	ECDICT
+follow out	把…查到底；贯彻；执行	verb	ECDICT
+follow through	坚持到底	verb	ECDICT
+follow up	跟进	verb	project
+follow up on	追踪；继续采用	verb	ECDICT
+for a change	为了改变一下；为了换换口味	fixed	ECDICT
+for a fact	确实地；肯定地	fixed	ECDICT
+for a little	一会儿	fixed	ECDICT
+for a long time	长久；且；久	fixed	ECDICT
+for a minute	一会儿；短时间	fixed	ECDICT
+for a moment	一会儿；片刻	fixed	ECDICT
+for a start	作为开始；首先；第一点	fixed	ECDICT
+for a time	暂时；一度	fixed	ECDICT
+for a while	暂时	fixed	ECDICT
+for all	尽管	fixed	ECDICT
+for all that	虽然如此	fixed	ECDICT
+for all the world	完全；无论如何	fixed	ECDICT
+for all this	尽管如此	fixed	ECDICT
+for anything	无论如何	fixed	ECDICT
+for company	作为同伴	fixed	ECDICT
+for ever	永远；老是	fixed	ECDICT
+for ever and a day	永远；老是；没完没了地	fixed	ECDICT
+for ever and ever	永远	fixed	ECDICT
+for example	例如	fixed	project
+for free	免费地	fixed	ECDICT
+for good	永久地；永远地；一劳永逸地	fixed	ECDICT
+for good and all	永久地	fixed	ECDICT
+for instance	例如	fixed	ECDICT
+for life	终身；为了保命；为逃命	fixed	ECDICT
+for long	长久	fixed	ECDICT
+for love or money	无论如何	fixed	ECDICT
+for money	现款交易的	fixed	ECDICT
+for my part	就我而言；对我来说	fixed	ECDICT
+for nothing	免费；徒然	fixed	ECDICT
+for now	现在；此时；眼下	fixed	ECDICT
+for once	就这一次	fixed	ECDICT
+for one	举个例说	fixed	ECDICT
+for one thing	首先	fixed	ECDICT
+for real	真的；实在的；可能的	fixed	ECDICT
+for show	为了炫耀；为了装门面	fixed	ECDICT
+for so much as	既然；因为；由于…	fixed	ECDICT
+for some reason	不知什么原因；不知何故	fixed	ECDICT
+for some time	一段时间	fixed	ECDICT
+for some time past	前些时候	fixed	ECDICT
+for sure	确实	fixed	ECDICT
+for the best	出于好意	fixed	ECDICT
+for the better	转好；变好；改善	fixed	ECDICT
+for the first time	第一次	fixed	ECDICT
+for the good of	为了…好；为了…的利益	fixed	ECDICT
+for the last time	最后一次	fixed	ECDICT
+for the life of me	即使要我的命；无论如何	fixed	ECDICT
+for the love of	为了…起见	fixed	ECDICT
+for the moment	暂时；目前	fixed	ECDICT
+for the most part	在极大程度上	fixed	ECDICT
+for the sake of	为…缘故；为…起见；为了某人	fixed	ECDICT
+for the time being	暂时	fixed	ECDICT
+for want of	因缺乏…；由于…不足	fixed	ECDICT
+for what	为什么；为何	fixed	ECDICT
+for your information	供参考	fixed	ECDICT
+force back	抑制；强忍	verb	ECDICT
+force out	把…赶走；挤掉；迫使离开	verb	ECDICT
+force up	迫使提高	verb	ECDICT
+foreign language	外语	plural	project
+forget about	忘记；忘却	verb	ECDICT
+free from	解除；没有…的	verb	ECDICT
+free of	无…的；在…外面	verb	ECDICT
+from a child	自幼	fixed	ECDICT
+from among	从…之中	fixed	ECDICT
+from day to day	每天；天天；从一天到另一天	fixed	ECDICT
+from door to door	挨家挨户地	fixed	ECDICT
+from end to end	从这一端到另一端；从头到尾地	fixed	ECDICT
+from every side	从各方面；到处	fixed	ECDICT
+from first to last	自始至终	fixed	ECDICT
+from hand to hand	从一人之手转到他人之手	fixed	ECDICT
+from head to foot	从头到脚；全身	fixed	ECDICT
+from here on	从此；从这里开始	fixed	ECDICT
+from house to house	挨家逐户地	fixed	ECDICT
+from long ago	从很久以前起	fixed	ECDICT
+from morning to night	从早到晚	fixed	ECDICT
+from now on	从现在开始	fixed	ECDICT
+from of old	自古以来	fixed	ECDICT
+from place to place	从一个地方到另一个地方；各地；到处	fixed	ECDICT
+from scratch	从零开始	fixed	project
+from side to side	左右摇晃	fixed	ECDICT
+from that day on	从那天起	fixed	ECDICT
+from that moment on	从那时起	fixed	ECDICT
+from the ground up	从头开始；彻底	fixed	ECDICT
+from the off	从头开始；从起点开始；从零开始	fixed	ECDICT
+from the top down	从上到下	fixed	ECDICT
+from the very first	从最初开始	fixed	ECDICT
+from the word go	从一开始	fixed	ECDICT
+from then on	从那时起	fixed	ECDICT
+from there	从那里	fixed	ECDICT
+from this point on	从这一点起；从这儿起	fixed	ECDICT
+from time to time	有时	fixed	ECDICT
+from way back	从远处；从穷乡僻壤；从很久以前	fixed	ECDICT
+from within	从内部；从里面	fixed	ECDICT
+from without	从外面；从外表来看	fixed	ECDICT
+from year to year	年年	fixed	ECDICT
+full of	充满；牣；尽是	fixed	ECDICT
+full out	全力地；最快地	fixed	ECDICT
+gain by	通过…而获得	verb	ECDICT
+gain from	从…中获得；通过…而获得	verb	ECDICT
+gain in	在…有所收获	verb	ECDICT
+gain on	逼近；超过；侵蚀	verb	ECDICT
+gain over	把…争取过来	verb	ECDICT
+game on	比赛开始信号	fixed	ECDICT
+gas station	加油站	plural	project
+gather from	从…获悉；根据…推测	verb	ECDICT
+gather in	聚拢；收；收贮	verb	ECDICT
+gather on	望见；看到；盯着	verb	ECDICT
+gather out	选出；挑出	verb	ECDICT
+gather together	收集；集合；集聚	verb	ECDICT
+gather up	收集起；蜷曲；概括	verb	ECDICT
+get a bad start	开端坏	verb	ECDICT
+get a good start	开端好	verb	ECDICT
+get a hold on	抓紧；抓牢；抓住	verb	ECDICT
+get a move on	赶紧；赶快	verb	ECDICT
+get a word in	插进来说句话	verb	ECDICT
+get about	走动；旅行；传开	verb	ECDICT
+get across	通过；被理解	verb	ECDICT
+get after	追击；追捕；攻击	verb	ECDICT
+get ahead	领先；走在前面；进步	verb	ECDICT
+get ahead of	胜过；超过	verb	ECDICT
+get along	生活；融洽相处	verb	ECDICT
+get along with	与…相处	verb	project
+get around	四处走动；传开	verb	project
+get at	得到；找到；责备	verb	ECDICT
+get away	离开；逃脱；起跑	verb	ECDICT
+get away from	离开；摆脱；脱离	verb	ECDICT
+get away with	做了坏事却未受惩罚	verb	project
+get back	回来；取回	verb	project
+get back at	报复；对…进行报复	verb	ECDICT
+get back to	回复；回到	verb	project
+get behind	落后；支持；拖欠	verb	ECDICT
+get by	通过；混过	verb	ECDICT
+get down	下来；吞下；写下	verb	ECDICT
+get down on	开始不喜欢	verb	ECDICT
+get down to	开始认真考虑	verb	ECDICT
+get down to business	开始做正经事；言归正传	verb	ECDICT
+get even with	和…算帐；向…报仇	verb	ECDICT
+get hold of	抓住；得到	verb	ECDICT
+get in	进入；到达；收获	verb	ECDICT
+get in a word	插嘴；插话	verb	ECDICT
+get in on	参加；参与；干预	verb	ECDICT
+get in the way	挡住去路；障碍；碍事	verb	ECDICT
+get in touch with	与…取得联系	verb	project
+get into	进入；陷入；穿上	verb	ECDICT
+get into touch with	与…联系	verb	ECDICT
+get it all together	头脑清醒过来；有了自制能力	verb	ECDICT
+get off	下来；脱下；出发	verb	ECDICT
+get off it	别胡扯了；别装模作样了	verb	ECDICT
+get off to a good start	一开始就顺利；出师顺利	verb	ECDICT
+get off work	下班	verb	ECDICT
+get on	生活；融洽相处；进展	verb	ECDICT
+get on for	接近	verb	ECDICT
+get on in life	发迹；飞黄腾达	verb	ECDICT
+get on the move	开始行动；动身	verb	ECDICT
+get on top of	超出；过分；过多	verb	ECDICT
+get on with	继续；与…相处	verb	project
+get out	出去；离开；逃脱	verb	ECDICT
+get out of	离开；摆脱	verb	project
+get out of hand	失去控制	verb	ECDICT
+get out of service	退役；退伍	verb	ECDICT
+get out of the way	让路；避开；除去	verb	ECDICT
+get over	克服；从…中恢复	verb	project
+get ready for	为…作准备	verb	project
+get rid of	摆脱	verb	project
+get something for nothing	不花钱白白得到某物	verb	ECDICT
+get started	开始	verb	project
+get the best of	战胜；胜过；佔了…的上风	verb	ECDICT
+get the feel of	获得感受；获得体会；熟悉	verb	ECDICT
+get the most out of	最充分地利用…	verb	ECDICT
+get the word	理解意思	verb	ECDICT
+get through	做完；通过；度过	verb	ECDICT
+get through to	打通…电话；使自己被…理解；把自己的意思对…讲明白	verb	ECDICT
+get through with	完成；做完；结束	verb	ECDICT
+get to	到达；接触到；开始	verb	ECDICT
+get to business	认真办事；言归正传	verb	ECDICT
+get to know	逐渐了解	verb	project
+get to the heart of	了解…的关键所在	verb	ECDICT
+get together	聚集；收集；积累	verb	ECDICT
+get under	抑制；控制；镇压	verb	ECDICT
+get under way	开动；开始进行	verb	ECDICT
+get up	起床；起身	verb	project
+get up to	到达；赶上；学到	verb	ECDICT
+get used to	习惯于	verb	project
+get with it	警觉；留神；赶上时髦	verb	ECDICT
+give a hand	帮助	verb	ECDICT
+give a talk on	作关于…的谈话	verb	ECDICT
+give and take	平等交换；互让；交换意见	verb	ECDICT
+give away	赠送；泄露	split	project
+give back	归还	split	project
+give good service	服务周到	verb	ECDICT
+give in	屈服；让步	verb	project
+give it a try	试一试	verb	project
+give name to	为…命名	verb	ECDICT
+give of	奉献；贡献	verb	ECDICT
+give off	发出	verb	ECDICT
+give or take	增减…而无大变化；允许有小误差	verb	ECDICT
+give out	分发；用尽	split	project
+give place to	让位于；被…所替代	verb	ECDICT
+give rise to	引起；使发生	verb	ECDICT
+give the game away	洩密；透露内幕；露出蛛丝马蹟	verb	ECDICT
+give the show away	露出马脚；泄露内情	verb	ECDICT
+give the time of day	问好	verb	ECDICT
+give the use of	给…使用权	verb	ECDICT
+give the word	下命令	verb	ECDICT
+give to the public	发表；出版；公开	verb	ECDICT
+give to the world	出版；发表	verb	ECDICT
+give up	放弃	split	project
+give up on	对…不再抱有希望	verb	project
+give up to	陷入	verb	ECDICT
+give way to	向…屈服；让位于；为…所代替	verb	ECDICT
+go a little way	不大有作用	verb	ECDICT
+go a long way	大有帮助；走了一大段路	verb	ECDICT
+go a long way with	对…有用；给…以强烈的影响	verb	ECDICT
+go about	从事；走动；传开	verb	ECDICT
+go across	穿过；横过	verb	ECDICT
+go after	追逐；追求	verb	ECDICT
+go against	反对；违反；不利于	verb	ECDICT
+go ahead	继续；请便	verb	project
+go ahead with	继续进行	verb	ECDICT
+go all out	全力以赴	verb	ECDICT
+go all the way	完全一致	verb	ECDICT
+go all the way with	完全同意…的意见	verb	ECDICT
+go along	前进；进行	verb	ECDICT
+go along with	陪…一起去；赞同；附和	verb	ECDICT
+go around	参观；转动；走访	verb	ECDICT
+go at	扑向；着手干	verb	ECDICT
+go at large	自由行动；逍遥自在	verb	ECDICT
+go away	走开	verb	ECDICT
+go away with	带走	verb	ECDICT
+go back	回去	verb	project
+go back from	不守；不履行；违背	verb	ECDICT
+go back home	回家	verb	ECDICT
+go back on	违约；背弃	verb	ECDICT
+go back to	回去	verb	ECDICT
+go before	时间上居先	verb	ECDICT
+go behind	探究；进一步斟酌	verb	ECDICT
+go by	走过；依照；顺便走访	verb	ECDICT
+go by the name of	称为	verb	ECDICT
+go down	下去；下沉；坠落	verb	ECDICT
+go down to	延续至	verb	ECDICT
+go down with	因…而病倒；患…	verb	ECDICT
+go for	去找；努力获取；被认为	verb	ECDICT
+go for a walk	散步	verb	ECDICT
+go for it	放手向前；努力争取	verb	ECDICT
+go for nothing	被认为没有用处	verb	ECDICT
+go forward	前进；发生	verb	ECDICT
+go hand in hand with	与…密切相关	verb	ECDICT
+go home to	使感动；使留下深刻印象；使理解	verb	ECDICT
+go in	走进；放得进；参加	verb	ECDICT
+go in at	痛打	verb	ECDICT
+go in for	参加；追求；从事	verb	ECDICT
+go in with	与…合伙；与…分担费用；参加	verb	ECDICT
+go into	进入；加入；探究	verb	ECDICT
+go into business	从事商业	verb	ECDICT
+go into service	去当佣工	verb	ECDICT
+go off	离开；去世；消失	verb	ECDICT
+go off into	开始；爆发出	verb	ECDICT
+go off with	拿去；抢走	verb	ECDICT
+go on	继续；发生	verb	project
+go on for	接近；快到	verb	ECDICT
+go on leave	申请给假	verb	ECDICT
+go on to	转入	verb	ECDICT
+go on with	暂时使用	verb	ECDICT
+go out	外出；熄灭	verb	project
+go out and about	外出到处走动	verb	ECDICT
+go out for	努力争取；力争	verb	ECDICT
+go out of	从…出来；离开	verb	ECDICT
+go out of business	歇业	verb	ECDICT
+go out of the way	不怕麻烦；故意	verb	ECDICT
+go out of this world	去世	verb	ECDICT
+go out of use	被废弃	verb	ECDICT
+go out to service	去当佣工	verb	ECDICT
+go over	转变；仔细检查；润色	verb	ECDICT
+go over big	十分成功；大受欢迎	verb	ECDICT
+go past	经过；路过	verb	ECDICT
+go right home	直接回家	verb	ECDICT
+go shopping	去购物	verb	project
+go the way of	走…的道路；重蹈…的覆辙	verb	ECDICT
+go through	经历；仔细检查	verb	project
+go through with	完成	verb	ECDICT
+go to a show	去看戏；去看电影	verb	ECDICT
+go to bed	上床睡觉	verb	project
+go to it	加油；大干起来	verb	ECDICT
+go to school	上学	verb	ECDICT
+go to war	当兵；开始作战	verb	ECDICT
+go to work	上班	verb	ECDICT
+go together	互相协调；相配；恋爱	verb	ECDICT
+go too far	走得太远；做的过火	verb	ECDICT
+go under	死；失败；屈服	verb	ECDICT
+go up	上升；兴建	verb	ECDICT
+go up to	入…；进…	verb	ECDICT
+go well with	在…进展顺利	verb	ECDICT
+go with	伴随；与…相配	verb	ECDICT
+go without	没有也行	verb	ECDICT
+go wrong	出错	verb	project
+good at	擅长…	fixed	ECDICT
+good for	值…的；有支付…能力的；有效的	fixed	ECDICT
+grab at	抓住；攫取；伸手去抓	verb	ECDICT
+grab off	抢得；攫取	verb	ECDICT
+great at	精于…的；…熟练的	fixed	ECDICT
+great on	很熟悉…的；热中于…的	fixed	ECDICT
+grocery store	杂货店	plural	project
+ground on	基于	fixed	ECDICT
+grow away from	脱离；与…格格不入	verb	ECDICT
+grow back	重新长出	verb	ECDICT
+grow from	从…长出；出自…；产生于…	verb	ECDICT
+grow into	长成；发展成为	verb	ECDICT
+grow on	引起…爱好；加深影响	verb	ECDICT
+grow out	长出来；向外增大；膨胀	verb	ECDICT
+grow out of	长得与…不相称；因长大而丢弃	verb	ECDICT
+grow over	覆盖…	verb	ECDICT
+grow up	长大	verb	project
+hand back	交还	verb	ECDICT
+hand down	把…往下递；传下来；宣布	verb	ECDICT
+hand in	上交	split	project
+hand off	用手推开某人	verb	ECDICT
+hand on	把…传下去；传递下去；发放	verb	ECDICT
+hand out	分发	split	project
+hand over	移交	verb	ECDICT
+hand up	上交；呈上；把…扶上去	verb	ECDICT
+hang about	闲荡	verb	ECDICT
+hang back	挂回；却步；犹豫	verb	ECDICT
+hang behind	落后；在别人离开后仍逗留着	verb	ECDICT
+hang in	不泄气；坚持下去	verb	ECDICT
+hang off	犹豫；踌躇不前；不乐意做	verb	ECDICT
+hang on	坚持；不挂断；靠着	verb	ECDICT
+hang on to	紧紧握住	verb	ECDICT
+hang out	闲逛；消磨时间	verb	project
+hang out with	和…一起消磨时间	verb	project
+hang over	挂在…上；伸出；笼罩	verb	ECDICT
+hang together	结合在一起；符合	verb	ECDICT
+hang up	挂断；拖延；把…挂起来	verb	ECDICT
+hang up on	嗜爱；迷恋上；一心想…	verb	ECDICT
+happen along	碰巧出现；正好到来	verb	ECDICT
+happen in	偶然来到；发生在…	verb	ECDICT
+happen in with	偶然遇见；和…邂逅	verb	ECDICT
+happen on	偶然遇见；碰到	verb	ECDICT
+happen to	碰巧；偶然；发生于	verb	ECDICT
+hard by	在近处	fixed	ECDICT
+hard on	对…很苛刻；对…损害得很厉害	fixed	ECDICT
+have a bad night	一夜睡得不好	verb	ECDICT
+have a chance	有机会	article	project
+have a change	换换环境；换换兴趣	verb	ECDICT
+have a feel for	有…的感受；对…很敏锐	verb	ECDICT
+have a go	企图；尝试；抱怨	verb	ECDICT
+have a go at	尝试一下；试试看	verb	ECDICT
+have a go at it	做爱	verb	ECDICT
+have a good eye for	善于辨认；善于识别	verb	ECDICT
+have a good head for	有…的才能	verb	ECDICT
+have a good lead in	遥遥领先	verb	ECDICT
+have a good night	一夜睡得好	verb	ECDICT
+have a good time	过得快乐	verb	ECDICT
+have a hand in	插手…；参加；分担	verb	ECDICT
+have a head	头痛	verb	ECDICT
+have a hold on	对…有控制能力；控制…	verb	ECDICT
+have a hold over	对…有支配力；对…有把握力	verb	ECDICT
+have a look	看一看	verb	ECDICT
+have a look at	看一看…	verb	ECDICT
+have a lot to do with	与…关系密切；与…有很大关系	verb	ECDICT
+have a meeting	开会	article	project
+have a night out	在外玩一晚上	verb	ECDICT
+have a part in	在…中扮演角色；参加	verb	ECDICT
+have a problem	遇到问题	article	project
+have a question	有疑问	article	project
+have a rest	休息一下；歇	verb	ECDICT
+have a say	有发言权；有理由说话	verb	ECDICT
+have a seat	就座；入座；请坐	verb	ECDICT
+have a show	有一个机会；有一个较渺茫的机会	verb	ECDICT
+have a small part in	在…中只有很小的一份；在…中只起很小的作用	verb	ECDICT
+have a try	尝试一下；试试看	verb	ECDICT
+have a way with	对…有办法	verb	ECDICT
+have a word with	和…说几句话	verb	ECDICT
+have at	打击；攻击	verb	ECDICT
+have breakfast	吃早餐	verb	project
+have dinner	吃晚餐	verb	project
+have fun	玩得高兴；过得快活；耍笑	verb	ECDICT
+have in mind to	心里正想着	verb	ECDICT
+have it all	拥有一切	verb	ECDICT
+have it out with	与…把事情讲明白	verb	ECDICT
+have little to do with	与…关系不大	verb	ECDICT
+have lunch	吃午餐	verb	project
+have much to do with	与…有很大的关系	verb	ECDICT
+have need of	需要	verb	ECDICT
+have no idea	不知道；不了解；没谱儿	verb	ECDICT
+have no idea of	不知道…；想象不到…	verb	ECDICT
+have no issue	没有子女；无嗣	verb	ECDICT
+have no time for	讨厌；不喜欢	verb	ECDICT
+have no use for	不需要；厌恶	verb	ECDICT
+have nothing on	未穿衣服；一丝不挂	verb	ECDICT
+have nothing to do with	与…无关	verb	ECDICT
+have nothing to show for	没有成绩	verb	ECDICT
+have on	穿着；戴着；在手头	verb	ECDICT
+have power over	对…有控制权	verb	ECDICT
+have problem with	在…方面遇到问题	verb	ECDICT
+have reason for	有理由…；有…的理由	verb	ECDICT
+have some idea of	对…有所了解	verb	ECDICT
+have something to do with	与…有点关系	verb	ECDICT
+have the best of	胜过	verb	ECDICT
+have the say	有最后决定权；有定论	verb	ECDICT
+have to	不得不；只好；只得	verb	ECDICT
+have to do with	与…有关	verb	ECDICT
+have trouble	在…麻烦	verb	ECDICT
+have use for	需要派用场	verb	ECDICT
+head back	向后前进；倒车	verb	ECDICT
+head for	出发；动身；前往	verb	ECDICT
+head off	阻止；拦截	verb	ECDICT
+head on	迎面地	verb	ECDICT
+head out	离去；出发；启程	verb	ECDICT
+head over	驶往；朝…方向前进；前往	verb	ECDICT
+head up	加盖子于	verb	ECDICT
+hear about	听说；听到过	verb	ECDICT
+hear from	接到…的信；受…批评	verb	ECDICT
+hear of	听说	verb	ECDICT
+hear out	听完	verb	ECDICT
+help forward	使人进步；促进	verb	ECDICT
+help in	搀扶着进入；帮助干…；在…方面帮助	verb	ECDICT
+help on	帮助穿上；鼓励；促进	verb	ECDICT
+help out	帮助；帮助…出来	split	ECDICT
+help to	有助于；促进	verb	ECDICT
+high on	热衷于	fixed	ECDICT
+high school	高中	plural	project
+hire out	出租；受雇；贳	verb	ECDICT
+hit at	打击；攻击；抨击	verb	ECDICT
+hit back	反击；击退	verb	ECDICT
+hit off	把…打掉；适合	verb	ECDICT
+hit on	忽然想到；碰巧遇见；到达	verb	ECDICT
+hit out	猛打	verb	ECDICT
+hit out against	向…扑去；勐烈攻击	verb	ECDICT
+hit out at	向…扑去；勐烈攻击	verb	ECDICT
+hit the road	出发	verb	project
+hit up	请求	verb	ECDICT
+hold back	踌躇；阻止；抑制	verb	ECDICT
+hold by	坚持	verb	ECDICT
+hold down	压制；抑制；缩减	verb	ECDICT
+hold for	保温时间是…；适用	verb	ECDICT
+hold in	约束；抑制	verb	ECDICT
+hold off	不接近；拖延；不使接近	verb	ECDICT
+hold on	稍等；坚持	verb	project
+hold on to	坚持	verb	ECDICT
+hold out	伸出；提出；提供	verb	ECDICT
+hold over	拖延；继任；以…威胁	verb	ECDICT
+hold to	坚持；紧握	verb	ECDICT
+hold together	使结合；团结	verb	ECDICT
+hold up	举起；支撑；继续下去	verb	ECDICT
+hold with	赞同；容忍	verb	ECDICT
+hope for	希望；期望	verb	ECDICT
+how about	…怎么样；…怎么办	fixed	ECDICT
+how come	为什么	fixed	project
+if a day	十足	fixed	ECDICT
+if and when	如果；万一	fixed	ECDICT
+if at all	如果有的话	fixed	ECDICT
+if need be	如果需要的话	fixed	ECDICT
+if one can help it	如果有办法可想的话	fixed	ECDICT
+if you like	如果你愿意；如果你愿意这样理解；如果你不想要别的	fixed	ECDICT
+if you will	如果你愿意那样说的话	fixed	ECDICT
+improve on	改进	verb	ECDICT
+in a bad way	病情严重；精神不好；受伤	fixed	ECDICT
+in a big way	大肆地；彻底地；大肆炫耀地	fixed	ECDICT
+in a body	全体	fixed	ECDICT
+in a day or two	一两天内	fixed	ECDICT
+in a family way	象一家人一样；怀孕	fixed	ECDICT
+in a group	成群结队地	fixed	ECDICT
+in a hurry	匆忙	fixed	ECDICT
+in a little while	过一会儿；不久	fixed	ECDICT
+in a million	百里挑一；极难得	fixed	ECDICT
+in a minute	马上；立刻	fixed	ECDICT
+in a moment	立刻	fixed	ECDICT
+in a position to	能够	fixed	ECDICT
+in a row	成一长行；连续；一连串	fixed	ECDICT
+in a second	一会儿；很快；马上	fixed	ECDICT
+in a sense	在某种意义上	fixed	ECDICT
+in a small way	小规模地；节俭地	fixed	ECDICT
+in a state	不整洁；邋遢；焦躁不安	fixed	ECDICT
+in a state of	处于…的状态	fixed	ECDICT
+in a way	在某种程度上；稍稍	fixed	ECDICT
+in a while	马上；不久；不一会儿	fixed	ECDICT
+in a word	总之	fixed	ECDICT
+in addition	另外	fixed	ECDICT
+in addition to	除…之外还	fixed	project
+in advance	预先	fixed	ECDICT
+in all	总共	fixed	ECDICT
+in and out	进进出出；弯弯曲曲	fixed	ECDICT
+in and out of	进进出出；时进时出；曲曲弯弯地	fixed	ECDICT
+in any case	无论如何	fixed	ECDICT
+in any way	以任何方式	fixed	ECDICT
+in as far as	在…的限度内；在…的范围内；到如此程度	fixed	ECDICT
+in as much as	既然；因为；由于…	fixed	ECDICT
+in bad	倒霉	fixed	ECDICT
+in between	在中间	fixed	ECDICT
+in black and white	用白纸黑字地写下来	fixed	ECDICT
+in business	在营业；在生产；在做生意	fixed	ECDICT
+in care of	由…转交	fixed	ECDICT
+in case	万一	fixed	ECDICT
+in case of	假设；万一	fixed	ECDICT
+in case that	万一；如果	fixed	ECDICT
+in charge of	负责	fixed	project
+in common	共有	fixed	ECDICT
+in company	一同；一起	fixed	ECDICT
+in company with	一起	fixed	ECDICT
+in conclusion	最后	fixed	ECDICT
+in contrast	比较起来；相反地；而	fixed	ECDICT
+in contrast to	与…形成对照；而…	fixed	ECDICT
+in control of	控制住	fixed	ECDICT
+in course of	正在…中	fixed	ECDICT
+in course of time	最后	fixed	ECDICT
+in danger	在危险中	fixed	ECDICT
+in detail	详细地	fixed	ECDICT
+in every sense	在各种意义上	fixed	ECDICT
+in every way	在多方面	fixed	ECDICT
+in exchange for	交换	fixed	ECDICT
+in face of	面对；在…面前；不顾	fixed	ECDICT
+in fact	事实上	fixed	project
+in favor of	赞同；有利于	fixed	ECDICT
+in for	保证得到或拥有	fixed	ECDICT
+in front of	在…前面	fixed	project
+in full view of	在…完全看得见的地方	fixed	ECDICT
+in general	大多数	fixed	ECDICT
+in good time	及时地；迅速地	fixed	ECDICT
+in great force	大规模地；大举	fixed	ECDICT
+in hand	在手头；在进行中；掌握住	fixed	ECDICT
+in health	身体健康；健康状况良好	fixed	ECDICT
+in her own right	凭借她自己的条件	fixed	ECDICT
+in here	在这里；在此处	fixed	ECDICT
+in its own right	凭借自身能力；独立地	fixed	ECDICT
+in kind	以货代款	fixed	ECDICT
+in large	大体上；一般说来；大规模地	fixed	ECDICT
+in life	一生中；世间	fixed	ECDICT
+in light of	按照；根据	fixed	ECDICT
+in line	成一直线；一致；协调	fixed	ECDICT
+in line for	即将得到	fixed	ECDICT
+in line with	符合	fixed	ECDICT
+in love with	爱上；与…相爱	fixed	ECDICT
+in name	名义上	fixed	ECDICT
+in name only	表面上；名义上；徒有其名	fixed	ECDICT
+in need	在急需时；在贫困时；在危难中	fixed	ECDICT
+in need of	需要…时；如果需要…	fixed	ECDICT
+in next to no time	立刻；马上；很快	fixed	ECDICT
+in no case	决不	fixed	ECDICT
+in no sense	决不	fixed	ECDICT
+in no time	立刻	fixed	ECDICT
+in no way	决不	fixed	ECDICT
+in number	总共；在数字上	fixed	ECDICT
+in office	执政	fixed	ECDICT
+in on	参加；参与	fixed	ECDICT
+in one	成为一体	fixed	ECDICT
+in one way	在某点上；在某种程度上；有几分	fixed	ECDICT
+in one word	简言之；总之；一句话	fixed	ECDICT
+in open	公开地	fixed	ECDICT
+in order for	为了	fixed	ECDICT
+in order of	按…的次序	fixed	ECDICT
+in order to	为了…	fixed	ECDICT
+in other words	换句话说	fixed	project
+in part	部分地	fixed	ECDICT
+in particular	特别	fixed	ECDICT
+in person	亲自；外貌上	fixed	ECDICT
+in place	在适当的位置；适当	fixed	ECDICT
+in place of	代替	fixed	ECDICT
+in play	开玩笑地；在比赛中	fixed	ECDICT
+in point	恰当；中肯	fixed	ECDICT
+in point of	关于；就…而言	fixed	ECDICT
+in point of fact	实际上	fixed	ECDICT
+in power	执政；掌权；在台上	fixed	ECDICT
+in practice	在实践中；实际上；熟练	fixed	ECDICT
+in process of time	随着时间的推移；逐渐；渐渐	fixed	ECDICT
+in public	当众	fixed	ECDICT
+in question	正被讨论；可怀疑	fixed	ECDICT
+in real time	实时的；及时的；立即	fixed	ECDICT
+in reality	实际上；事实上	fixed	ECDICT
+in reason	明智；合理	fixed	ECDICT
+in result	结果	fixed	ECDICT
+in return	作为报答	fixed	ECDICT
+in return for	作为…的报答	fixed	ECDICT
+in school	在求学	fixed	ECDICT
+in service	在使用	fixed	ECDICT
+in short	简而言之	fixed	ECDICT
+in so far as	至于；就…	fixed	ECDICT
+in so much as	因为；由于…	fixed	ECDICT
+in some sense	在某种意义上	fixed	ECDICT
+in some way	在某些方面；在某种程度上	fixed	ECDICT
+in spite of	尽管	fixed	project
+in state	正式地；庄重地	fixed	ECDICT
+in store for	等候；等待…	fixed	ECDICT
+in such a way as to	如此…以致…	fixed	ECDICT
+in such a way that	如此…以致…	fixed	ECDICT
+in support of	支持；支援	fixed	ECDICT
+in terms of	就…而言	fixed	project
+in that	既然；因为	fixed	ECDICT
+in that case	如果是那样的话	fixed	ECDICT
+in that way	那样	fixed	ECDICT
+in the air	在空中；悬而未决；在流传中	fixed	ECDICT
+in the area of	在…方面	fixed	ECDICT
+in the back of	支持；主使	fixed	ECDICT
+in the beginning	起初；首先	fixed	ECDICT
+in the black	赢利	fixed	ECDICT
+in the case of	在…的情况	fixed	ECDICT
+in the cause of	为了…	fixed	ECDICT
+in the company of	在…陪同下	fixed	ECDICT
+in the control of	由…控制；由…管理；由…负责	fixed	ECDICT
+in the country	在乡下	fixed	ECDICT
+in the course of	在…期间	fixed	ECDICT
+in the course of time	最后；经过一定的时间	fixed	ECDICT
+in the dark	在黑暗中；秘密地；不知道	fixed	ECDICT
+in the end	最后；终于	fixed	ECDICT
+in the event of	如果…发生	fixed	ECDICT
+in the eye of	在…心目中；在…看来	fixed	ECDICT
+in the face of	面对	fixed	ECDICT
+in the fall	在秋季；在秋天	fixed	ECDICT
+in the family way	怀孕	fixed	ECDICT
+in the field	在作战；参加比赛	fixed	ECDICT
+in the field of	在…方面；在…领域	fixed	ECDICT
+in the first place	首先	fixed	ECDICT
+in the form of	以…形式	fixed	ECDICT
+in the future	未来；将来；往后	fixed	ECDICT
+in the head	脑海里	fixed	ECDICT
+in the hope of	怀着希望	fixed	ECDICT
+in the interest of	为了；为了…的利益	fixed	ECDICT
+in the issue	结果	fixed	ECDICT
+in the know	知道实情；掌握内幕	fixed	ECDICT
+in the last place	最后	fixed	ECDICT
+in the lead	领先	fixed	ECDICT
+in the least	丝毫	fixed	ECDICT
+in the light of	由于；当作	fixed	ECDICT
+in the long run	长远；最后	fixed	ECDICT
+in the market	上市；待售	fixed	ECDICT
+in the matter of	就…而论	fixed	ECDICT
+in the meantime	在此期间	fixed	ECDICT
+in the middle of	在…当中；在…的中途；在…中央	fixed	ECDICT
+in the money	在富裕境遇中；资金充裕；赌胜	fixed	ECDICT
+in the name of	以…的名义	fixed	ECDICT
+in the nature of	具有…性质	fixed	ECDICT
+in the next place	其次	fixed	ECDICT
+in the night	在夜里	fixed	ECDICT
+in the open	在野外	fixed	ECDICT
+in the order of	大约；约等于	fixed	ECDICT
+in the past	在过去	fixed	ECDICT
+in the person of	代表；体现	fixed	ECDICT
+in the process of	在…的过程中	fixed	ECDICT
+in the public eye	常公开出现的；广为人知的	fixed	ECDICT
+in the result	后来；结果	fixed	ECDICT
+in the right	站在正义的一边	fixed	ECDICT
+in the same way	同样地	fixed	ECDICT
+in the same way as	如同…一样	fixed	ECDICT
+in the second place	其次；第二点	fixed	ECDICT
+in the sense of	从…意义上说	fixed	ECDICT
+in the small of the back	在腰背部	fixed	ECDICT
+in the south of	在…的南部	fixed	ECDICT
+in the space of	在…时间内	fixed	ECDICT
+in the still of night	更深夜静时	fixed	ECDICT
+in the view of	认为	fixed	ECDICT
+in the way	挡道	fixed	ECDICT
+in the way of	在…方面；在…过程中；作为…	fixed	ECDICT
+in the world	在世界上	fixed	ECDICT
+in this case	既然这样	fixed	ECDICT
+in this way	这样	fixed	ECDICT
+in time	及时	fixed	project
+in time for	及时赶上…	fixed	ECDICT
+in time of	在…时候	fixed	ECDICT
+in trouble	处于不幸中；在监禁中	fixed	ECDICT
+in turn	依次；轮流	fixed	ECDICT
+in two	分为两部分；一分为二	fixed	ECDICT
+in use	在使用着；在应用	fixed	ECDICT
+in view of	考虑到；由于	fixed	ECDICT
+in want	贫困；穷困	fixed	ECDICT
+in want of	需要；缺少	fixed	ECDICT
+in white	穿着白衣服	fixed	ECDICT
+in work	有工作；在完成之中	fixed	ECDICT
+insist on	坚持；坚决要求	verb	ECDICT
+instead of	代替；而不是	fixed	project
+into the open	公开化；出现	fixed	ECDICT
+it depends	视情况而定	fixed	project
+job application	求职申请	plural	project
+join in	参加	verb	project
+join on	联接在…；安装在…	verb	ECDICT
+join up	参军；联合起来	verb	ECDICT
+jump at	欣然接受	verb	ECDICT
+jump in	投入	verb	ECDICT
+jump off	开始	verb	ECDICT
+jump on	扑向	verb	ECDICT
+jump over	跳过	verb	ECDICT
+jump up	跳起来	verb	ECDICT
+just a minute	请等一会儿	fixed	ECDICT
+just a moment	等一会儿	fixed	ECDICT
+just about	几乎；正是	fixed	ECDICT
+just about enough	差不多够了	fixed	ECDICT
+just as	正象	fixed	ECDICT
+just as well	幸好；无妨	fixed	ECDICT
+just as you say	正象你说的那样	fixed	ECDICT
+just for once	只这一次	fixed	ECDICT
+just in case	以防万一	fixed	ECDICT
+just in time	正好；可好；分秒不差	fixed	ECDICT
+just in time for	恰好赶上…	fixed	ECDICT
+just on	差不多	fixed	ECDICT
+just the job	正是需要的东西	fixed	ECDICT
+just the same	完全一样；还是	fixed	ECDICT
+just the thing	正是想要的	fixed	ECDICT
+keep a good house	招待周到	verb	ECDICT
+keep a level head	临危不乱；保持冷静；不慌不忙	verb	ECDICT
+keep a promise	信守承诺	article	project
+keep a watch	守望；值班；放哨	verb	ECDICT
+keep a watch over	照看	verb	ECDICT
+keep after	追踪；跟踪追击	verb	ECDICT
+keep an eye on	留意；照看	verb	project
+keep at	坚持；纠缠	verb	ECDICT
+keep away	防范	verb	ECDICT
+keep away from	离开；避开；不接近	verb	ECDICT
+keep back	落在后面；阻止；隐瞒	verb	ECDICT
+keep bad time	走得不准	verb	ECDICT
+keep company with	与…结交	verb	ECDICT
+keep down	卧下；镇压；控制	verb	ECDICT
+keep from	阻止；隐瞒；抑制	verb	ECDICT
+keep good time	走得准	verb	ECDICT
+keep in	抑制；隐瞒；隐藏	verb	ECDICT
+keep in line	禁止超越	verb	ECDICT
+keep in mind	记住	verb	project
+keep in place	固定位	verb	ECDICT
+keep in touch	保持联络	verb	ECDICT
+keep in touch with	与…保持联络	verb	ECDICT
+keep in with	不断讨好	verb	ECDICT
+keep it up	继续下去；不松劲	verb	ECDICT
+keep off	让开；不接近	verb	ECDICT
+keep on	继续；穿着…不脱	verb	ECDICT
+keep on at	纠缠；使烦恼	verb	ECDICT
+keep open house	好客	verb	ECDICT
+keep out	使在外	verb	ECDICT
+keep out of	置身于外	verb	ECDICT
+keep the house	居家不外出	verb	ECDICT
+keep to	坚持；保持；固守	verb	ECDICT
+keep to the point	扣住主题	verb	ECDICT
+keep track of	了解	verb	ECDICT
+keep under	压制；控制	verb	ECDICT
+keep up	不低落；维持；继续	split	ECDICT
+keep up with	跟上	verb	project
+keep with	把…和…放在一起；陪伴…	verb	ECDICT
+key word	关键词	plural	project
+kick against	反对；抗议	verb	ECDICT
+kick at	抗议；反对；踢…	verb	ECDICT
+kick back	踢回	verb	ECDICT
+kick down	将…踢倒；换低挡	verb	ECDICT
+kick off	踢脱；中线开球	verb	ECDICT
+kick out	把球踢出界	verb	ECDICT
+kick over	发动；启动；交出	verb	ECDICT
+kick up	踢起	verb	ECDICT
+kill off	消灭	verb	ECDICT
+kind of	有点儿	fixed	project
+knock about	玩；漫游；接连打击	verb	ECDICT
+knock at	敲；击；叩	verb	ECDICT
+knock down	击倒；拆卸；拍卖出	verb	ECDICT
+knock into	撞上	verb	ECDICT
+knock off	敲掉；击倒	verb	ECDICT
+knock out	敲空；击倒；打破	verb	ECDICT
+knock over	打翻；搜查；吃掉	verb	ECDICT
+knock together	相撞	verb	ECDICT
+knock under	屈服；认输	verb	ECDICT
+knock up	往上敲	verb	ECDICT
+know about	知道；了解；听说过…	verb	ECDICT
+know from	辨别；分辨	verb	ECDICT
+know of	知道；了解；听说过…	verb	ECDICT
+last but not least	最后但同样重要的是	fixed	project
+last for	持续；维持	fixed	ECDICT
+last out	持续	fixed	ECDICT
+last through	度过；熬过	fixed	ECDICT
+late for	参加…迟到了；未赶上…	fixed	ECDICT
+laugh at	嘲笑；漠视；因…发笑	verb	ECDICT
+laugh away	谈笑中消磨时间	verb	ECDICT
+laugh down	用笑声打断	verb	ECDICT
+laugh off	用笑摆脱	verb	ECDICT
+laugh over	笑着谈论	verb	ECDICT
+lay about	流浪汉	verb	ECDICT
+lay aside	搁置；积蓄	verb	ECDICT
+lay at	攻击	verb	ECDICT
+lay away	积蓄；埋葬	verb	ECDICT
+lay back	使向后；放回；送回	verb	ECDICT
+lay down	放下	verb	ECDICT
+lay for	埋伏着等待	verb	ECDICT
+lay in	贮藏	verb	ECDICT
+lay in a stock of	储存；储备…	verb	ECDICT
+lay on	涂抹；猛攻；加…于人	verb	ECDICT
+lay out	摆开；展示；布置	verb	ECDICT
+lay over	覆盖；胜过；使延期	verb	ECDICT
+lay up	贮存；搁置；卧床	verb	ECDICT
+lead away	使盲从	verb	ECDICT
+lead in	引入线；介绍；开场白	verb	ECDICT
+lead off	开始	verb	ECDICT
+lead on	劝诱；哄骗；带领…继续前进	verb	ECDICT
+lead out	开始	verb	ECDICT
+lead to	导致；通向	verb	ECDICT
+lead up	抢先	verb	ECDICT
+lead up to	带到；导致；作为…的准备	verb	ECDICT
+lean back	仰靠着；向后靠	verb	ECDICT
+lean forward	向前倾斜；朝前探过身子	verb	ECDICT
+lean on	靠着	verb	ECDICT
+lean over	俯伏；从…上探过身子	verb	ECDICT
+lean to	倾向；偏向	verb	ECDICT
+learn a lesson	吸取教训	article	project
+learn about	学习；听说；得悉	verb	ECDICT
+learn by heart	记住	verb	ECDICT
+learn from	向…学习	verb	ECDICT
+learn of	听说…；获悉…	verb	ECDICT
+learn off	牢记；背熟	verb	ECDICT
+leave about	乱放	verb	ECDICT
+leave aside	不管；不考虑；把…搁到一边	verb	ECDICT
+leave behind	留下；忘带	split	project
+leave for	到…去	verb	ECDICT
+leave off	停止；不再穿	verb	ECDICT
+leave out	省略；遗漏	split	project
+leave over	剩下；留下	verb	ECDICT
+let down	使失望	split	project
+let go of	释放；放开	verb	ECDICT
+let in	放进；招致；嵌入	verb	ECDICT
+let into	让…进入	verb	ECDICT
+let off	放出；饶恕	verb	ECDICT
+let out	放掉；泄露；放大	verb	ECDICT
+let up	减小；停止	verb	ECDICT
+level down	拉平；降低	fixed	ECDICT
+level off	平整；变平；稳定	fixed	ECDICT
+level up	通过提高来拉平	fixed	ECDICT
+lie about	懒散；无所事事	verb	ECDICT
+lie around	到处散放；闲着不干事	verb	ECDICT
+lie back	倚靠	verb	ECDICT
+lie by	躺在…边上；近在手边；被搁置不用	verb	ECDICT
+lie down	躺下	verb	ECDICT
+lie down under	甘受	verb	ECDICT
+lie in	在于…；分娩；睡懒觉	verb	ECDICT
+lie in wait for	埋伏着等待	verb	ECDICT
+lie off	暂停工作	verb	ECDICT
+lie on	依赖；压迫；是…的责任	verb	ECDICT
+lie over	等待以后处理；逾期不付	verb	ECDICT
+lie to	顶风停住	verb	ECDICT
+lie under	蒙受	verb	ECDICT
+lie up	隐藏；卧床；停止使用	verb	ECDICT
+lift off	起飞	verb	ECDICT
+lift up	举起	verb	ECDICT
+light into	攻击…；骂	verb	ECDICT
+light on	飞临；栖息于；偶然碰见	verb	ECDICT
+light out	匆匆离去	verb	ECDICT
+light up	开始吸烟；发亮；露喜色	verb	ECDICT
+like a book	文绉绉地；准确地；完全地	verb	ECDICT
+like for like	以牙还牙	verb	ECDICT
+like it or not	不管你喜欢不喜欢	verb	ECDICT
+like to	差点儿就要；近乎	verb	ECDICT
+line out	划出；标出；排…成行	verb	ECDICT
+line through	划掉；勾销	verb	ECDICT
+line up	整队；排列起	verb	ECDICT
+listen for	倾听；注意听；等着听	verb	ECDICT
+listen in	收听；监听；偷听	verb	ECDICT
+listen to	听	verb	ECDICT
+listen up	听好了	verb	ECDICT
+live by	靠…为生	verb	ECDICT
+live down	通过行动使人们原谅	verb	ECDICT
+live for	为…而生活；以…为生活目的	verb	ECDICT
+live in	住进	verb	ECDICT
+live off	以…为食料；靠…生活	verb	ECDICT
+live on	继续生活；以…为主食；靠…生活	verb	ECDICT
+live through	度过；经受过	verb	ECDICT
+live up to	实践；做到	verb	ECDICT
+living room	客厅	plural	project
+log in	登录	verb	project
+log out	退出登录	verb	project
+long after	很久以后	fixed	ECDICT
+long before	在…以前很久	fixed	ECDICT
+long for	渴望	fixed	ECDICT
+look about	四处寻找；考虑；察看	verb	ECDICT
+look after	照顾	verb	project
+look ahead	向前看；着眼未来	verb	ECDICT
+look ahead to	向前看；展望；考虑	verb	ECDICT
+look around	环顾四周	verb	project
+look around for	到处寻找	verb	ECDICT
+look at	看；考虑；着眼于	verb	ECDICT
+look back	回顾	verb	project
+look back on	回头看；回顾；追忆	verb	ECDICT
+look down	向下看；俯视	verb	ECDICT
+look down at	向下看；俯视	verb	ECDICT
+look down on	轻视；看不起	verb	ECDICT
+look for	寻找	verb	project
+look forward to	期待	verb	project
+look in	看望	verb	ECDICT
+look into	调查	verb	project
+look like	看起来像	verb	project
+look on	观看；旁观；看待	verb	ECDICT
+look on to	向外眺望；俯视；朝向	verb	ECDICT
+look out	当心	verb	project
+look out for	当心…；留神…；提防…	verb	ECDICT
+look out of	从…向外看	verb	ECDICT
+look out on	面临	verb	ECDICT
+look out over	俯瞰	verb	ECDICT
+look over	从…上面看；察看；检查	verb	ECDICT
+look through	看穿；审核；浏览	verb	ECDICT
+look to	照看；注意；指望	verb	ECDICT
+look up	查阅；抬头看	split	project
+look up and down	上下打量	verb	ECDICT
+look up to	敬仰	verb	project
+lose sight of	不再看见；忽略；忘记	verb	ECDICT
+lose weight	减肥	verb	project
+low down	内幕；实情	fixed	ECDICT
+major in	主修；专攻	fixed	ECDICT
+make a bad start	开端坏	verb	ECDICT
+make a big find	作出重大发现	verb	ECDICT
+make a call	打电话	article	ECDICT
+make a change	对计划作一点更动	article	ECDICT
+make a choice	挑选；选择	article	ECDICT
+make a day of it	花了一整天时间做它	verb	ECDICT
+make a decision	作出决定	article	project
+make a difference	产生影响	verb	project
+make a face	做鬼脸	verb	ECDICT
+make a go of	完成；办成；搞成…	verb	ECDICT
+make a good job of	出色完成；搞好；处理好	verb	ECDICT
+make a good start	开端好	verb	ECDICT
+make a good thing of	从中获得很大好处	verb	ECDICT
+make a good thing out of	从…中获得好处	verb	ECDICT
+make a living	谋生；挣钱度日；维持生活	verb	ECDICT
+make a long face	拉下脸；扳起脸；愁眉苦脸	verb	ECDICT
+make a million	赚大钱；发大财	verb	ECDICT
+make a mistake	犯错	article	project
+make a move	走一步；朝…走去；开始行动	verb	ECDICT
+make a name	出名	verb	ECDICT
+make a night of it	痛快地玩一晚上	verb	ECDICT
+make a phone call	打电话	article	project
+make a place for	为…获得一席之地	verb	ECDICT
+make a plan	制订计划	article	project
+make a play for	挖空心思吸引某人；想尽办法获得某物	verb	ECDICT
+make a point	立论；得一分	verb	ECDICT
+make a point of	强调；重视；特意…	verb	ECDICT
+make a promise	允许	article	ECDICT
+make a request	提出请求	article	project
+make a run for it	快跑；逃之夭夭	verb	ECDICT
+make a stand	站住；对抗；全力拥护	verb	ECDICT
+make a stand for	坚决拥护；捍卫；为…辩护	verb	ECDICT
+make a stop	停下来；停靠；停泊	verb	ECDICT
+make a study of	对…加以研究；研究…	verb	ECDICT
+make a suggestion	提建议	article	project
+make a thing of	认为…不得了；对…小题大作	verb	ECDICT
+make a turn	旋转	verb	ECDICT
+make after	追随	verb	ECDICT
+make against	不利于；有害于	verb	ECDICT
+make an effort	作出努力	article	project
+make as if	假装	verb	ECDICT
+make at	扑向	verb	ECDICT
+make away	逃走；离开	verb	ECDICT
+make away with	带…而逃走；摆脱；杀死	verb	ECDICT
+make do with	设法应付	verb	ECDICT
+make down	改小	verb	ECDICT
+make for	走向；有利于；倾向于	verb	ECDICT
+make friends	交朋友	verb	project
+make friends with	与…交朋友	verb	project
+make from	由…制造	verb	ECDICT
+make game of	嘲弄；捉弄	verb	ECDICT
+make good time	进行得顺利	verb	ECDICT
+make great play with	过分强调；过分夸大	verb	ECDICT
+make into	把…制成…；使转变为	verb	ECDICT
+make it	成功；及时到达	verb	project
+make it up	和好；言归于好；赔偿某人的损失	verb	ECDICT
+make little of	不重视；不理解	verb	ECDICT
+make money	挣钱	verb	ECDICT
+make much of	重视；宠爱；奉承	verb	ECDICT
+make no question of	承认；不加怀疑	verb	ECDICT
+make nothing of	弄不懂；不以…为意	verb	ECDICT
+make of	用…制造；了解；对待	verb	ECDICT
+make off	离开	verb	ECDICT
+make off with	带…而逃	verb	ECDICT
+make out	书写；填写；拼凑	verb	ECDICT
+make out a case for	证明…有道理	verb	ECDICT
+make out of	用…制造；理解；了解	verb	ECDICT
+make over	转让；移交；改造	verb	ECDICT
+make place for	让位于；为…挪出地方	verb	ECDICT
+make progress	取得进步	verb	project
+make sense	讲得通；有道理	verb	project
+make sense of	搞清…的意思	verb	ECDICT
+make something of	利用	verb	ECDICT
+make sure	确保	verb	project
+make sure that	查明；弄确实；弄清楚	verb	ECDICT
+make the best of	充分利用	verb	ECDICT
+make the most of	尽量利用	verb	ECDICT
+make up	编造；组成；和好	split	project
+make up for	补偿；弥补	verb	ECDICT
+make up time	补足工作时间	verb	ECDICT
+make up to	接近；奉承	verb	ECDICT
+make up with	与…和好	verb	project
+make use of	利用	verb	project
+make war on	对…发动战争	verb	ECDICT
+make way for	让路给	verb	ECDICT
+make with	作出；产生	verb	ECDICT
+mean to	对…来说很重要	verb	ECDICT
+meet up	偶然地碰到	verb	ECDICT
+meet up with	偶遇	verb	ECDICT
+meet with	偶遇；遭受	verb	ECDICT
+middle school	初中	plural	project
+miss out	省掉；遗漏；漏述	verb	ECDICT
+mobile phone	手机	plural	project
+more and more	越来越多	fixed	ECDICT
+more often than not	多半；通常	fixed	ECDICT
+more or less	或多或少	fixed	ECDICT
+more than	比…多；超出预料；很	fixed	ECDICT
+more than once	不止一次	fixed	ECDICT
+most of	大多数；大部分	fixed	ECDICT
+move about	走来走去；经常搬家	verb	ECDICT
+move along	继续向前或后移动；往里走	verb	ECDICT
+move around	走来走去	verb	ECDICT
+move away from	离开	verb	ECDICT
+move back	退缩	verb	ECDICT
+move forward	前进	verb	ECDICT
+move in	生活于；迁入	verb	ECDICT
+move in to	进入；驶入；迁入	verb	ECDICT
+move into	搬进…；移入…；搬家	verb	ECDICT
+move off	离开；死；畅销	verb	ECDICT
+move on	继续前进	verb	ECDICT
+move out	搬出；出发	verb	ECDICT
+move out of	迁出；离开	verb	ECDICT
+move over	移动一下	verb	ECDICT
+move through	穿过	verb	ECDICT
+move up	向前移动；上升	verb	ECDICT
+much as	虽然；尽管	fixed	ECDICT
+much more so	更加如此；尤其这样；远不止如此	fixed	ECDICT
+much of	许多；很多	fixed	ECDICT
+name after	以…的名字起名	fixed	ECDICT
+need to	需要；需要做	verb	ECDICT
+neither of	没有一个	fixed	ECDICT
+new from	刚从…到来；来自…	fixed	ECDICT
+new to	刚知道的；刚开始做的；不熟悉的	fixed	ECDICT
+next to	几乎	fixed	ECDICT
+no better than	几乎等于	fixed	ECDICT
+no call for	不需要	fixed	ECDICT
+no doubt	无疑地	fixed	ECDICT
+no end	非常	fixed	ECDICT
+no end of	无数；非常	fixed	ECDICT
+no good	没用；毫无用处；不顶用	fixed	ECDICT
+no later than	不迟于	fixed	ECDICT
+no little	许多的；不少的	fixed	ECDICT
+no longer	不再	fixed	project
+no matter	无论；没关系	fixed	ECDICT
+no matter how	不管如何	fixed	ECDICT
+no matter what	无论如何；不管怎样	fixed	ECDICT
+no more	不再	fixed	ECDICT
+no more than	至多	fixed	ECDICT
+no nothing	什么也没有	fixed	ECDICT
+no one	没有人	fixed	ECDICT
+no one but	除了…谁也不	fixed	ECDICT
+no other than	只有；正是	fixed	ECDICT
+no place	出版处不明；无地址；地址不详	fixed	ECDICT
+no problem	不麻烦；没什么；没事儿	fixed	ECDICT
+no room to turn in	没有活动余地	fixed	ECDICT
+no such	没有这样的	fixed	ECDICT
+no use	没用；没有用	fixed	ECDICT
+no way	无论如何也不；决不	fixed	ECDICT
+not a few	不少	fixed	ECDICT
+not a little	许多	fixed	ECDICT
+not any more	不再；不比…多	fixed	ECDICT
+not any more than	不过…；仅仅…；同…一样不	fixed	ECDICT
+not at all	一点也不	fixed	ECDICT
+not begin to	毫不…	fixed	ECDICT
+not but that	虽然…；除非…	fixed	ECDICT
+not by a long way	远不是；远没有；完全不	fixed	ECDICT
+not feel like anything	感觉身体不舒服	fixed	ECDICT
+not for a minute	决不；从不；丝毫不	fixed	ECDICT
+not for a moment	从没有；从未；决不会	fixed	ECDICT
+not for the world	无论如何不；决不	fixed	ECDICT
+not hear of	拒绝考虑	fixed	ECDICT
+not in it	不足以成其为对手的；差的；不足道的	fixed	ECDICT
+not in the least	一点不怕	fixed	ECDICT
+not know the first thing about	对…一无所知	fixed	ECDICT
+not know which way to turn	不知如何是好；不知如何摆脱困境	fixed	ECDICT
+not long after	不久以后	fixed	ECDICT
+not long ago	不久前	fixed	ECDICT
+not long for the world	不久于人世；快要死	fixed	ECDICT
+not look back	勇往直前；不断前进；不断进步	fixed	ECDICT
+not more than	至多；不超过；不比…更	fixed	ECDICT
+not much of a	不善于…；不很好；不是怎么了不起的…	fixed	ECDICT
+not much to look at	不诱人的；不引人注意的	fixed	ECDICT
+not only	不但；不仅；不只	fixed	ECDICT
+not so bad	确实不错；不坏；不错	fixed	ECDICT
+not so much as	连…都不肯；甚至不；甚至于没有	fixed	ECDICT
+not the least	丝毫没有	fixed	ECDICT
+not think much of	认为…没什么了不起	fixed	ECDICT
+not to say	虽不能说…	fixed	ECDICT
+not to speak of	更不用说	fixed	ECDICT
+not too bad	不太坏	fixed	ECDICT
+not too well	不太好	fixed	ECDICT
+not up to much	没多大价值	fixed	ECDICT
+not with it	局外人；与之无关	fixed	ECDICT
+not without reason	不无理由；颇有理由	fixed	ECDICT
+now and again	时而	fixed	ECDICT
+now and then	偶尔	fixed	ECDICT
+now or never	勿失良机；机不可失；时不再来	fixed	ECDICT
+now that	既然…；由于…	fixed	ECDICT
+of a day	短命的	fixed	ECDICT
+of a kind	同一类的；蹩脚的	fixed	ECDICT
+of a morning	往往在早上	fixed	ECDICT
+of a night	经常在晚上	fixed	ECDICT
+of all people	在许多人中	fixed	ECDICT
+of all time	一直；始终；有史以来	fixed	ECDICT
+of course	当然	fixed	project
+of good family	出身门第高贵的	fixed	ECDICT
+of great moment	重要的；关系重大的	fixed	ECDICT
+of interest to	对…至关重大；引起…的关注	fixed	ECDICT
+of no force	无效；无约束力	fixed	ECDICT
+of no moment	不重要的；关系不重大的；无关紧要的	fixed	ECDICT
+of no use	无用	fixed	ECDICT
+of the day	当时的	fixed	ECDICT
+of the first water	第一流的；最好的；上等的	fixed	ECDICT
+of the moment	此刻	fixed	ECDICT
+of the name of	名叫…	fixed	ECDICT
+of the time	当时的；当代的	fixed	ECDICT
+off and on	断断续续地	fixed	ECDICT
+off hand	不假思索地；无准备地	fixed	ECDICT
+off line	断线；未连上线	fixed	ECDICT
+off of	从	fixed	ECDICT
+off the air	停止广播	fixed	ECDICT
+off the point	离题	fixed	ECDICT
+off time	不合时宜的；得罪人的	fixed	ECDICT
+off watch	不在值班	fixed	ECDICT
+off white	米白色；近于纯白的	fixed	ECDICT
+off with	去；去掉	fixed	ECDICT
+offer up	献上	verb	ECDICT
+on a level with	和…相等	fixed	ECDICT
+on a regular basis	经常；例行的；有规律的	fixed	ECDICT
+on a walk	步行；散步；在散步的时候	fixed	ECDICT
+on and after	自…起	fixed	ECDICT
+on and off	断断续续；有时	fixed	ECDICT
+on and on	继续不停地	fixed	ECDICT
+on behalf of	代表…	fixed	ECDICT
+on business	因公	fixed	ECDICT
+on call	随叫随到的；待命的；即期支付的	fixed	ECDICT
+on end	竖着；连续地	fixed	ECDICT
+on every hand	在各方面	fixed	ECDICT
+on every side	在各方面；到处	fixed	ECDICT
+on foot	步行；在进行中	fixed	ECDICT
+on hand	在手头；即将发生；待处理	fixed	ECDICT
+on high	在高处；在天堂	fixed	ECDICT
+on hold	等着通电话；暂缓；推迟	fixed	ECDICT
+on leave	休假	fixed	ECDICT
+on one hand	一方面	fixed	ECDICT
+on point	非常出色；恰到好处	fixed	ECDICT
+on purpose	故意	fixed	ECDICT
+on sale	廉售的；拍卖的	fixed	ECDICT
+on service	在服现役；在职	fixed	ECDICT
+on show	陈列着；展览着	fixed	ECDICT
+on that day	在那天	fixed	ECDICT
+on the air	在广播；在电视中	fixed	ECDICT
+on the back of	紧随着…又…	fixed	ECDICT
+on the chance of	期望	fixed	ECDICT
+on the contrary	正相反	fixed	ECDICT
+on the face of it	从表面判断；乍看起来	fixed	ECDICT
+on the fall	正在下降	fixed	ECDICT
+on the fence	犹豫不决	fixed	project
+on the go	活跃；忙个不停	fixed	ECDICT
+on the ground of	以…为理由	fixed	ECDICT
+on the high side	偏高	fixed	ECDICT
+on the hour	准点地	fixed	ECDICT
+on the house	由店家出钱；由酒馆老板付钱；免费地	fixed	ECDICT
+on the job	工作着；警惕着	fixed	ECDICT
+on the line	处于中间；立即	fixed	ECDICT
+on the low side	偏低	fixed	ECDICT
+on the make	在制作中；野心勃勃	fixed	ECDICT
+on the market	在市场上；供出售；待售	fixed	ECDICT
+on the minute	一分中不差地；准时地	fixed	ECDICT
+on the moment	立刻	fixed	ECDICT
+on the move	在活动中；在发展；活跃	fixed	ECDICT
+on the off chance of	怀着…的微弱希望	fixed	ECDICT
+on the one hand	在一方面	fixed	ECDICT
+on the order of	属于…同类的；跟…相似的	fixed	ECDICT
+on the other hand	另一方面	fixed	project
+on the other side	另一方面	fixed	ECDICT
+on the part of	就…而言；在…一边；由…表现出来的	fixed	ECDICT
+on the point of	正要…的时候	fixed	ECDICT
+on the right side of	不到；不满	fixed	ECDICT
+on the run	跑着；逃跑；急急忙忙	fixed	ECDICT
+on the side	作为兼职；另外	fixed	ECDICT
+on the side of	站在…一边；赞助	fixed	ECDICT
+on the small side	较小	fixed	ECDICT
+on the subject of	关于…	fixed	ECDICT
+on the team	是球队的队员	fixed	ECDICT
+on the top of	在…的顶部	fixed	ECDICT
+on the turn	在转变中；在变质	fixed	ECDICT
+on the up and up	诚实的；正派的；老实可靠的	fixed	ECDICT
+on the watch	警惕；提防；留神	fixed	ECDICT
+on the water	在水上；在船上	fixed	ECDICT
+on the way	在路上；即将到来	fixed	project
+on the way home	在回家途中	fixed	ECDICT
+on the way out	即将灭亡	fixed	ECDICT
+on the way to	在去…的路上	fixed	ECDICT
+on the wrong side of	已过…岁	fixed	ECDICT
+on time	准时	fixed	project
+on top of	熟练掌握；在…之上；完全控制着	fixed	ECDICT
+on watch	在值班	fixed	ECDICT
+on your life	在任何情况下；无论如何	fixed	ECDICT
+on your own	独立地；自愿地	fixed	ECDICT
+once a week	每星期一次	fixed	ECDICT
+once again	再一次	fixed	ECDICT
+once and again	一而再；再三	fixed	ECDICT
+once and for all	一次了结地；一劳永逸地；彻底地	fixed	ECDICT
+once for all	只此一次；一劳永逸地；彻底地	fixed	ECDICT
+once in a blue moon	极少	fixed	project
+once in a way	破例地；偶尔；只有一次	fixed	ECDICT
+once in a while	偶尔	fixed	ECDICT
+once more	再一次	fixed	ECDICT
+once upon a time	从前	fixed	ECDICT
+one after another	接连地	fixed	ECDICT
+one after the other	相继地	fixed	ECDICT
+one and all	个个都；全都	fixed	ECDICT
+one and only	唯一的	fixed	ECDICT
+one and the same	同一个；完全一样	fixed	ECDICT
+one another	彼此	fixed	ECDICT
+one at a time	一次一个人	fixed	ECDICT
+one by one	一个接一个	fixed	ECDICT
+one in a million	百万分之一；极渺茫	fixed	ECDICT
+one last time	最后一次	fixed	ECDICT
+one night stand	一夜情	fixed	ECDICT
+one of	…之一	fixed	project
+one or other	或者这个；或者别个	fixed	ECDICT
+one or two	一；二个；很少的	fixed	ECDICT
+one too many	多余的一个	fixed	ECDICT
+one too many for	对…来说是多余的；超过了…的能力	fixed	ECDICT
+one up on	胜过；超过；优于	fixed	ECDICT
+one way and another	千方百计；以种种方法	fixed	ECDICT
+one way or another	无论如何	fixed	ECDICT
+only for	要是没有…；要是不…	fixed	ECDICT
+open into	通往…	verb	ECDICT
+open on	通往…	verb	ECDICT
+open out	展开；开发；改善	verb	ECDICT
+open up	展开；给…开刀；打开	verb	ECDICT
+out and about	能够外出走动	fixed	ECDICT
+out and away	远远地；大大地	fixed	ECDICT
+out and home	往返；来回	fixed	ECDICT
+out and out	彻底地；不折不扣地	fixed	ECDICT
+out from under	脱离危难	fixed	ECDICT
+out of	在…外；缺少；出于	fixed	project
+out of all reason	全然无理的	fixed	ECDICT
+out of class	在课外	fixed	ECDICT
+out of control	不受控制；失去控制	fixed	ECDICT
+out of date	过时的；废弃的	fixed	ECDICT
+out of hand	无法控制；脱手；告终	fixed	ECDICT
+out of health	身体不好；健康状况不佳	fixed	ECDICT
+out of it	不加入；不在内；没有份	fixed	ECDICT
+out of line	不成直线；不一直；不协调	fixed	ECDICT
+out of line with	与…不一致；不符合	fixed	ECDICT
+out of office	离职；不当权；不执政	fixed	ECDICT
+out of order	次序颠倒；不整齐	fixed	ECDICT
+out of place	不在合适位置；不合适	fixed	ECDICT
+out of play	死球	fixed	ECDICT
+out of power	超出能力；力所不及；下台	fixed	ECDICT
+out of reach	手够不着；达不到	fixed	ECDICT
+out of step with	与…不协调	fixed	ECDICT
+out of stock	已脱销	fixed	ECDICT
+out of the blue	出乎意料地	fixed	project
+out of the money	赌输	fixed	ECDICT
+out of the question	不知底细	fixed	ECDICT
+out of the way	不挡道；不恰当；异常	fixed	ECDICT
+out of the world	十全十美的；极其动人的；无比优秀的	fixed	ECDICT
+out of this world	十全十美的；极其动人的；无比优秀的	fixed	ECDICT
+out of time	不合时宜；不是时候	fixed	ECDICT
+out of turn	不按顺序地；不合时宜地	fixed	ECDICT
+out of use	不被使用；废弃	fixed	ECDICT
+out of work	失业；机器有毛病	fixed	ECDICT
+out to	试图	fixed	ECDICT
+out with	说出；拿出；赶出	fixed	ECDICT
+over again	再一次；重新；重复	fixed	ECDICT
+over against	在…对面；与…相反	fixed	ECDICT
+over and again	反复；再三	fixed	ECDICT
+over and over	反复；再三	fixed	ECDICT
+over and over again	一再地	fixed	ECDICT
+over here	在这里	fixed	ECDICT
+over the air	用无线电	fixed	ECDICT
+over the course of	在…过程中	fixed	ECDICT
+over the side	上船	fixed	ECDICT
+over the way	在路对面	fixed	ECDICT
+over there	在那边	fixed	ECDICT
+owing to	由于…；因为…	fixed	ECDICT
+own to	承认	verb	ECDICT
+own up	坦白	verb	ECDICT
+paper over	用纸覆盖；弥补；掩盖	fixed	ECDICT
+part of	部分	fixed	ECDICT
+participate in	参加；参与；分享	verb	ECDICT
+participate with	和某人共享；分担某人…	verb	ECDICT
+pass along	沿…向前走；传送；传递	verb	ECDICT
+pass around	分；分发；传送	verb	ECDICT
+pass as	被看作；被认为；冒充	verb	ECDICT
+pass away	去世	verb	project
+pass by	经过；掠过；忽视	verb	ECDICT
+pass by the name of	用…的名字冒充	verb	ECDICT
+pass down	把…一代传一代；使流传	verb	ECDICT
+pass for	被认为…；被当作…；被误作…	verb	ECDICT
+pass into	进入	verb	ECDICT
+pass off	逐渐消失；终止；停止	verb	ECDICT
+pass on	传授；传递	verb	ECDICT
+pass out	分发；昏倒；死	verb	ECDICT
+pass over	忽略；省略；不加考虑	verb	ECDICT
+pass through	通过…；透过…；穿过…	verb	ECDICT
+pass to	传给；转到；通到	verb	ECDICT
+pass up	拒绝；把…向上递	verb	ECDICT
+pay a call	进行访问	verb	ECDICT
+pay a visit	拜访	article	project
+pay as you go	帐单到期即付；现购现付；量入为出	verb	ECDICT
+pay attention to	注意	verb	project
+pay back	偿付；报答；报复	verb	ECDICT
+pay back in kind	照样回敬；以牙还牙；即以其人之道	verb	ECDICT
+pay down	当场支付；用现金支付	verb	ECDICT
+pay for	为…付款	verb	project
+pay into	付给银行存入帐中	verb	ECDICT
+pay money down	付现款	verb	ECDICT
+pay off	付清；报复；付清工资解雇	verb	ECDICT
+pay out	付出；报复；放出	verb	ECDICT
+phone call	电话	plural	project
+phone number	电话号码	plural	project
+pick apart	把…撕碎；把…驳得体无完肤；严厉批评	verb	ECDICT
+pick at	扯拉；抓弄；少量地吃	verb	ECDICT
+pick off	摘掉；拔去；截取	verb	ECDICT
+pick on	作弄；惹恼；找…的岔子	verb	ECDICT
+pick out	挑选	verb	ECDICT
+pick over	分档挑选	verb	ECDICT
+pick up	捡起；接人；学会	split	project
+pick up on	注意到；接近；理解	verb	ECDICT
+pick up with	结识；认识…	verb	ECDICT
+plan ahead	提前计划	verb	ECDICT
+plan for	为…作计划	verb	ECDICT
+plan on	打算	verb	ECDICT
+plan out	提出；规划出；设计出	verb	ECDICT
+play a role in	在…中发挥作用	verb	project
+play about	随便摆弄；到处乱搞	verb	ECDICT
+play along with	参与；对…假表同意	verb	ECDICT
+play an important role in	在…中起重要作用	verb	project
+play around	玩耍	verb	ECDICT
+play down	对…不重视；降低；贬低	verb	ECDICT
+play on	继续比赛；利用	verb	ECDICT
+play out	把戏演完；使耗尽；使筋疲力尽	verb	ECDICT
+play up to	支持；给…当配角；配合好	verb	ECDICT
+play with	和…一起玩耍；漫不经心地摆弄；玩弄	verb	ECDICT
+point of view	观点	fixed	project
+point out	指出	verb	ECDICT
+point to	指向	verb	ECDICT
+post away	调离岗位；调职；调走	fixed	ECDICT
+post code	邮政编码	plural	project
+post off	匆匆出发	fixed	ECDICT
+post office	邮局	plural	project
+post up	张贴；提供最新动向	fixed	ECDICT
+prefer to	较喜欢；宁愿；提升某人为	fixed	ECDICT
+prepare against	为对付…做好准备；防备…	verb	ECDICT
+prepare for	准备	verb	ECDICT
+press about	拥挤	verb	ECDICT
+press ahead	推进；挺进；勇勐前进	verb	ECDICT
+press down	把…按下去；捺；镇	verb	ECDICT
+press for	迫切要求	verb	ECDICT
+press forward	奋力向前	verb	ECDICT
+press on	强加于	verb	ECDICT
+press on with	加紧；决心继续	verb	ECDICT
+prevent from	阻止；妨碍	verb	ECDICT
+primary school	小学	plural	project
+protect against	保护；保卫	verb	ECDICT
+protect from	保护	verb	ECDICT
+prove out	结果证明属实	verb	ECDICT
+prove up	提出证明；证明已具备受领资格	verb	ECDICT
+provide against	预防；规定禁止	verb	ECDICT
+provide for	作准备；供养；规定	verb	ECDICT
+provide with	给…提供；以…装备	verb	ECDICT
+public school	公立学校	plural	project
+pull about	把…拖来拖去；粗暴对待	verb	ECDICT
+pull along	沿…拉	verb	ECDICT
+pull apart	把…撕开；批评	verb	ECDICT
+pull at	用力拉；从…中喝；从…中抽烟	verb	ECDICT
+pull away	脱身；离开	verb	ECDICT
+pull away from	从…挣脱；从…开出	verb	ECDICT
+pull down	摧毁；推翻；使降低	verb	ECDICT
+pull in	进站；靠岸	verb	ECDICT
+pull off	脱；努力实现；赢得	verb	ECDICT
+pull on	穿；戴；用力拉	verb	ECDICT
+pull out	拔出；退出	verb	project
+pull over	靠岸；开到路边	verb	ECDICT
+pull together	齐心协力	verb	ECDICT
+pull up	拔起；停下；阻止	verb	ECDICT
+push about	驱使；摆布	verb	ECDICT
+push ahead	推进；挺进；勇勐前进	verb	ECDICT
+push ahead with	推动；推进	verb	ECDICT
+push along	离去；离开	verb	ECDICT
+push around	把…推来推去；摆布	verb	ECDICT
+push aside	把…向旁边推	verb	ECDICT
+push away	继续推；推开	verb	ECDICT
+push back	向后推；吞下	verb	ECDICT
+push down	把…向下推	verb	ECDICT
+push for	奋力争取	verb	ECDICT
+push in	粗鲁地打断	verb	ECDICT
+push off	离开	verb	ECDICT
+push on	推动；推进；匆匆向前	verb	ECDICT
+push out	推出；长出；开除	verb	ECDICT
+push over	把…推倒	verb	ECDICT
+push through	挤过去；完成	verb	ECDICT
+push up	把…向上推	verb	ECDICT
+put a name to	叫出…的名字；给…命名	verb	ECDICT
+put a new face on	使…改变面貌	verb	ECDICT
+put a stop to	完成；结束	verb	ECDICT
+put about	转向；散布；使烦恼	verb	ECDICT
+put across	做成；使被接受；欺骗	verb	ECDICT
+put apart	留开；拨开	verb	ECDICT
+put aside	撇开；储存…备用	verb	ECDICT
+put away	收好	split	project
+put back	放回原处；向后移；推迟	verb	ECDICT
+put behind	推迟	verb	ECDICT
+put by	放在一边；储存…备用；回避	verb	ECDICT
+put down	放下；写下	split	project
+put down as	估计；认为	verb	ECDICT
+put down to	归因于	verb	ECDICT
+put forward	放出；拿出；提出	verb	ECDICT
+put in	放进；提出；提交	verb	ECDICT
+put in a good word for	替某人说情；为某人说好话	verb	ECDICT
+put in for	申请	verb	ECDICT
+put in place	实施；实现；做到	verb	ECDICT
+put into	流入；驶入	verb	ECDICT
+put money into	投资于	verb	ECDICT
+put money on	在…上下赌注	verb	ECDICT
+put off	推迟	split	project
+put on	穿上；上演	split	project
+put on a long face	拉下脸；扳起脸；愁眉苦脸	verb	ECDICT
+put on hold	搁置；延期；暂停	verb	ECDICT
+put on show	作样子	verb	ECDICT
+put on the line	冒险	verb	ECDICT
+put out	放出；伸出；生产	split	ECDICT
+put over	使转向；推迟；拖延	verb	ECDICT
+put this and that together	把各种事实凑合起来	verb	ECDICT
+put through	搞成；接通	verb	ECDICT
+put to	靠岸	verb	ECDICT
+put to it	使处于困境	verb	ECDICT
+put to use	使用；利用	verb	ECDICT
+put to work	应用	verb	ECDICT
+put together	把…加起来；装配；整理	verb	ECDICT
+put two and two together	根据事实推理	verb	ECDICT
+put under	杀死；埋葬	verb	ECDICT
+put up	举起；抬起；进行	split	ECDICT
+put up a good show	表现得好	verb	ECDICT
+put up for the night	投宿；过夜；留过夜	verb	ECDICT
+put up with	忍受	verb	project
+raise up	举起	verb	ECDICT
+rather than	与其…不如…	fixed	ECDICT
+reach after	伸手去拿…；追求…；企图得到…	verb	ECDICT
+reach down	伸手取下…	verb	ECDICT
+reach for	伸手去拿…	verb	ECDICT
+reach out	伸出手；主动联系	verb	project
+reach out for	伸手去拿…	verb	ECDICT
+reach out to	主动联系；向…伸出援手	verb	project
+reach to	传到；达到	verb	ECDICT
+reach up	举手；伸脖子	verb	ECDICT
+read a book	读书	article	project
+read about	阅读有关…的细节	verb	ECDICT
+read back	重复	verb	ECDICT
+read on	继续读	verb	ECDICT
+read out	宣告开除；把…读出	verb	ECDICT
+read over	把…读一遍	verb	ECDICT
+read through	把…从头看到尾	verb	ECDICT
+read up	攻读	verb	ECDICT
+read up on	研究；专攻…	verb	ECDICT
+receive into	接受；接纳；接收…	verb	ECDICT
+recover from	恢复知觉；恢复	verb	ECDICT
+refer back	把…转回；重提	verb	ECDICT
+refer back to	重新提及…；把…交还给…	verb	ECDICT
+refer to	查阅；提到；谈到	verb	ECDICT
+refer to as	被称为；被认为	verb	ECDICT
+regardless of	不注意；不关心	fixed	ECDICT
+related to	与…有关	fixed	ECDICT
+rely on	依赖；依靠	verb	ECDICT
+remain of	由…遗留下来	verb	ECDICT
+remain on	停留在…之上	verb	ECDICT
+remain up	一直不睡；熬夜	verb	ECDICT
+remain with	属于；取决于	verb	ECDICT
+remember as	记得…是	verb	ECDICT
+remember to	向…问好	verb	ECDICT
+remind of	提醒；使记起	verb	ECDICT
+respond to	答复；响应；对…作出反应	verb	ECDICT
+respond with	用…回答；报之以…	verb	ECDICT
+result from	由…产生	verb	ECDICT
+result in	导致	verb	ECDICT
+return to	回复到…	verb	ECDICT
+ride down	践踏；克服；骑马赶上	verb	ECDICT
+ride off	岔开	verb	ECDICT
+ride on	乘；骑；依靠	verb	ECDICT
+ride out	长途骑行；安然渡过；经受得住	verb	ECDICT
+ride over	骑马来；从容胜过；压制	verb	ECDICT
+ride up	缩上去	verb	ECDICT
+right along	继续地	fixed	ECDICT
+right away	立刻	fixed	ECDICT
+right back	右后卫	fixed	ECDICT
+right down	非常；无比；十足地	fixed	ECDICT
+right now	就在此时	fixed	ECDICT
+right off	立刻	fixed	ECDICT
+right out	坦率地；明白地；彻底地	fixed	ECDICT
+rise against	起义反抗	verb	ECDICT
+rise from	从…站起身来；从…兴起	verb	ECDICT
+rise to	上升到	verb	ECDICT
+rise up	起义	verb	ECDICT
+roll about	打滚	verb	ECDICT
+roll across	滚过…；滚得…遍地都是	verb	ECDICT
+roll around	周而复始	verb	ECDICT
+roll back	击退；把…压低到标准水平	verb	ECDICT
+roll by	平稳地过去；流逝	verb	ECDICT
+roll down	滚下；滚下来	verb	ECDICT
+roll in	蜂拥而来	verb	ECDICT
+roll into	滚进；卷成；使合为一体	verb	ECDICT
+roll off	印出；复印出；从…复印出	verb	ECDICT
+roll out	铺开；洪亮地讲出	verb	ECDICT
+roll up	滚滚上升；卷起；到达	verb	ECDICT
+run about	跑来跑去；到处乱跑	verb	ECDICT
+run across	偶然遇到	verb	project
+run after	追捕；追求；照顾	verb	ECDICT
+run against	撞上；偶遇；违反	verb	ECDICT
+run along	离开	verb	ECDICT
+run around	和…一起走动	verb	ECDICT
+run around with	与…一起到处乱跑；与…一起鬼混作乐	verb	ECDICT
+run at	冲过去袭击	verb	ECDICT
+run away	潜逃	verb	ECDICT
+run away from	逃避	verb	ECDICT
+run away with	带…潜逃；轻易获得；消耗	verb	ECDICT
+run back	倒回；流回；赶回	verb	ECDICT
+run back over	回顾	verb	ECDICT
+run down	跑下；用完；停止	verb	ECDICT
+run for	竞选	verb	ECDICT
+run in	跑进；顺便探访；插入	verb	ECDICT
+run into	偶遇；碰到	verb	project
+run off	逃跑；流掉；进行决赛	verb	ECDICT
+run on	连续；连写；流逝	verb	ECDICT
+run out	用尽	verb	project
+run out of	用完	verb	ECDICT
+run out on	抛弃；遗弃；不再支持	verb	ECDICT
+run over	跑过去；溢出；超过限度	verb	ECDICT
+run over with	充满；洋溢着	verb	ECDICT
+run through	跑着穿过；刺；戳	verb	ECDICT
+run to	跑向；达到；发展到	verb	ECDICT
+run up	向上跑；赶制；迅速积累	verb	ECDICT
+run up against	意外地碰到；偶遇；撞上	verb	ECDICT
+run up to	跑到；达到；积累到	verb	ECDICT
+run with	收为自己的；采用	verb	ECDICT
+rush at	冲向	verb	ECDICT
+rush in	跑进；流进；冲进	verb	ECDICT
+rush into	仓促行动	verb	ECDICT
+rush off	仓促跑掉	verb	ECDICT
+rush out	仓促地跑出；赶着生产出；冲出	verb	ECDICT
+rush through	匆忙做完；草草完成；掠过	verb	ECDICT
+save for	存钱作…之用	verb	ECDICT
+save from	从…中救出	verb	ECDICT
+save on	节省；节约	verb	ECDICT
+save time	节省时间	verb	project
+save up	储蓄；贮存	verb	ECDICT
+say of	说到；谈及	verb	ECDICT
+say over	背诵	verb	ECDICT
+search after	探索；寻找	verb	ECDICT
+search for	搜查	verb	ECDICT
+search in	在…搜索	verb	ECDICT
+search into	调查	verb	ECDICT
+search out	寻找到	verb	ECDICT
+search through	把…仔细搜寻一遍	verb	ECDICT
+second to	次于；不如	fixed	ECDICT
+see about	查询；留意于；料理	verb	ECDICT
+see after	照顾	verb	ECDICT
+see into	调查	verb	ECDICT
+see out	送某人出门；看完；坚持到底	verb	ECDICT
+see over	察看	verb	ECDICT
+see through	看穿；识破	verb	ECDICT
+see to	负责；注意	verb	ECDICT
+see with	同意	verb	ECDICT
+seek after	寻找；追求；探索	verb	ECDICT
+seek for	寻找；追求；探索	verb	ECDICT
+seek out	搜出；挑出	verb	ECDICT
+seek through	搜遍	verb	ECDICT
+seem to	似乎；好象；看起来	verb	ECDICT
+sell off	廉价卖清	verb	ECDICT
+sell on	使人想买	verb	ECDICT
+sell out	卖完；出卖；背叛	verb	ECDICT
+sell up	卖完；为还债而变卖	verb	ECDICT
+send a message	发消息	article	project
+send along	发送；派遣	verb	ECDICT
+send away	发送；打发走；解雇	verb	ECDICT
+send away for	函购某物	verb	ECDICT
+send back	退还	split	ECDICT
+send down	使下降；把…向下发送	verb	ECDICT
+send for	召唤；派人去拿	verb	ECDICT
+send forward	派遣	verb	ECDICT
+send off	寄出；派遣；给…送行	verb	ECDICT
+send off for	函购某物	verb	ECDICT
+send on	先送；先遣；转送	verb	ECDICT
+send out	发送；派遣；放出	verb	ECDICT
+send over	发送	verb	ECDICT
+send through	送过去；传送；报告	verb	ECDICT
+send to	发送到；发送给；发往	verb	ECDICT
+send up	发出；射出；呈交	verb	ECDICT
+serve as	被用作…；充当…；起…的作用	verb	ECDICT
+serve for	充当	verb	ECDICT
+serve on	为成员	verb	ECDICT
+serve out	分发；分配	verb	ECDICT
+serve to	用来	verb	ECDICT
+serve under	在手下任职	verb	ECDICT
+serve up	端上桌；上菜；提供	verb	ECDICT
+serve with	向…提供	verb	ECDICT
+set a goal	设定目标	article	project
+set about	开始；散布	verb	ECDICT
+set against	用…抵消；使对立；反对	verb	ECDICT
+set ahead	提前；拨快	verb	ECDICT
+set apart	使分离；留出	verb	ECDICT
+set aside	留出；不顾；取消	verb	ECDICT
+set at	袭击	verb	ECDICT
+set back	阻碍；使受挫折；往回拨	verb	ECDICT
+set before	放在…面前	verb	ECDICT
+set by	把…留开	verb	ECDICT
+set down	放下；使下车；使着陆	verb	ECDICT
+set forward	促进；提出；拨快	verb	ECDICT
+set in	开始；到来；上涨	verb	ECDICT
+set off	出发；开始；引起	verb	ECDICT
+set off for	动身前往；朝…出发	verb	ECDICT
+set on	攻击；前进；怂恿	verb	ECDICT
+set out	出发；开始；陈列	verb	ECDICT
+set out to	着手做	verb	project
+set over	置于…上；指派…管理；移交	verb	ECDICT
+set to	开始认真干；开始大吃；争吵起来	verb	ECDICT
+set up	建立；设置	split	project
+set up for	自以为	verb	ECDICT
+set up with	向…提供	verb	ECDICT
+settle down	使舒服地坐下；定居；平静下来	verb	ECDICT
+settle for	满足于	verb	ECDICT
+settle in	在新居安顿下来	verb	ECDICT
+settle into	有头绪；上正轨	verb	ECDICT
+settle on	决定；选定；看中	verb	ECDICT
+settle up	付清；了结	verb	ECDICT
+settle with	与…清算；和…和解	verb	ECDICT
+share in	分享；分担	verb	ECDICT
+share out	分给	verb	ECDICT
+share with	与…合用	verb	ECDICT
+shoot ahead	飞速向前	verb	ECDICT
+shoot at	向…射击；力争	verb	ECDICT
+shoot away	继续射击；射完	verb	ECDICT
+shoot down	击落	verb	ECDICT
+shoot for	争取	verb	ECDICT
+shoot from	从…开枪；从…冲出来	verb	ECDICT
+shoot off	发射；击落；打掉	verb	ECDICT
+shoot out	射出；伸出；抽出	verb	ECDICT
+shoot out of	喷出	verb	ECDICT
+shoot up	射出；发芽；暴涨	verb	ECDICT
+shopping bag	购物袋	plural	project
+show around	到处看看	verb	ECDICT
+show in	领进来；引进	verb	ECDICT
+show off	炫耀；卖弄；使显眼	split	ECDICT
+show through	显现；显露；透露	verb	ECDICT
+show up	出现	verb	project
+shut away	关起来	verb	ECDICT
+shut down	关闭	split	ECDICT
+shut in	关进；禁闭；降临	verb	ECDICT
+shut off	关掉；切断	verb	ECDICT
+shut out	关在外面；遮住；防止	verb	ECDICT
+shut to	关上	verb	ECDICT
+shut up	关闭；监禁；住口	verb	ECDICT
+side against	联合反对…	fixed	ECDICT
+side by side	并排；并肩	fixed	ECDICT
+side with	同意；站在…的一边	fixed	ECDICT
+sign away	签字放弃	verb	ECDICT
+sign for	签领	verb	ECDICT
+sign in	签到；签收	verb	ECDICT
+sign off	停止广播；停止活动	verb	ECDICT
+sign on	签约雇用；开始广播	verb	ECDICT
+sign out	签名登记离开	verb	ECDICT
+sign over	签字移交	verb	ECDICT
+sign up	注册；报名	verb	project
+sign up for	报名参加	verb	project
+sing away	不停地唱；以唱歌来消除	verb	ECDICT
+sing of	歌颂	verb	ECDICT
+sing on	唱下去	verb	ECDICT
+sing up	更用力地唱	verb	ECDICT
+sit about	坐着不干；袖手旁观	verb	ECDICT
+sit around	坐着不干；袖手旁观	verb	ECDICT
+sit back	不采取行动；向后靠着坐	verb	ECDICT
+sit by	坐在旁边；守护照料；无动于衷	verb	ECDICT
+sit down	坐下	verb	project
+sit down to	坐下来做…	verb	ECDICT
+sit down under	逆来顺受	verb	ECDICT
+sit for	参加；应；代表…担任议员	verb	ECDICT
+sit in	代人暂时照料；参加静坐罢工	verb	ECDICT
+sit in on	列席；旁听	verb	ECDICT
+sit on	为…的一员；开会讨论；审理	verb	ECDICT
+sit out	袖手旁观；比…坐得久；坐到结束	verb	ECDICT
+sit over	坐在…左手；靠边坐让出地盘	verb	ECDICT
+sit through	坐着捱到结束；耐着性子看完	verb	ECDICT
+sit under	听…讲授	verb	ECDICT
+sit up	坐起；端坐；熬夜	verb	ECDICT
+sit with	临时替人照看	verb	ECDICT
+sleep around	到处乱搞男女关系	verb	ECDICT
+sleep away	以睡眠消除	verb	ECDICT
+sleep in	住在工作地方；迟起床；睡过头	verb	ECDICT
+sleep off	用睡觉消除	verb	ECDICT
+sleep on	继续睡；暂且搁置；推迟	verb	ECDICT
+sleep out	睡在露天；不住在工作处	verb	ECDICT
+sleep over	不在家过夜	verb	ECDICT
+sleep through	睡过头	verb	ECDICT
+sleep together	同床；发生性关系；性交	verb	ECDICT
+sleep with	与…发生性关系	verb	ECDICT
+slow down	放慢	split	project
+smile at	对…微笑；对…一笑置之	verb	ECDICT
+smile away	以笑容解除	verb	ECDICT
+smile on	对…赞许	verb	ECDICT
+so as	只要	fixed	ECDICT
+so as to	使得；以致	fixed	ECDICT
+so be it	诚心所愿	fixed	ECDICT
+so far	迄今为止	fixed	ECDICT
+so far as	远至…；就…来说；在…范围内	fixed	ECDICT
+so far from	非但不…	fixed	ECDICT
+so help me	我敢断言；千真万确	fixed	ECDICT
+so long	再见	fixed	ECDICT
+so long as	只要	fixed	ECDICT
+so many	那么多的；同数目的	fixed	ECDICT
+so much	那么多；全是	fixed	ECDICT
+so much as	甚至于	fixed	ECDICT
+so much for	到此为止；结束；完了	fixed	ECDICT
+so much so that	到这样程度以致…	fixed	ECDICT
+so much the better	那就更好了	fixed	ECDICT
+so so	勉强过得去；一般	fixed	ECDICT
+so that	所以	fixed	ECDICT
+so to say	可以这么说；打个譬喻说	fixed	ECDICT
+so to speak	可以这么说；打个譬喻说	fixed	ECDICT
+solve a problem	解决问题	article	project
+some day or other	迟早	fixed	ECDICT
+some time or other	迟早	fixed	ECDICT
+sort from	把…从…挑出来	verb	ECDICT
+sort of	有几分地	fixed	ECDICT
+sort out	挑选出	split	ECDICT
+speak about	谈论；讲起；说到	verb	ECDICT
+speak against	表示反对	verb	ECDICT
+speak for	代表…讲话；要求得到；订购	verb	ECDICT
+speak of	谈到…；论及…	verb	ECDICT
+speak on	说下去	verb	ECDICT
+speak out	大胆地说；大声地说	verb	ECDICT
+speak out against	公开反对；大声疾唿地反对	verb	ECDICT
+speak to	对…说话；说到；责备	verb	ECDICT
+speak up	更大声地说；大胆说出；无保留地说出	verb	ECDICT
+speak with	和…说话	verb	ECDICT
+speed up	加速	verb	ECDICT
+spend time	花时间	verb	project
+stand about	闲站着	verb	ECDICT
+stand against	反对；经受住	verb	ECDICT
+stand aside	站开；躲开；避开	verb	ECDICT
+stand at	犹豫不决；踌躇	verb	ECDICT
+stand back	退后	verb	ECDICT
+stand behind	支持；作后盾	verb	ECDICT
+stand by	支持；遵守；袖手旁观	verb	ECDICT
+stand down	离开证人席；退出；顺潮航行	verb	ECDICT
+stand for	代表	verb	project
+stand in	代演员站位；使花费	verb	ECDICT
+stand in for	替代；暂代；代理	verb	ECDICT
+stand in need of	需要；急需…	verb	ECDICT
+stand in the way of	阻碍；阻拦；妨碍	verb	ECDICT
+stand in with	与…分担；与…联合	verb	ECDICT
+stand off	疏远；离岸；避开	verb	ECDICT
+stand on	站立在…上	verb	ECDICT
+stand out	突出；坚持抵抗	verb	ECDICT
+stand out against	在…的衬託下显得很突出	verb	ECDICT
+stand over	延期；监督	verb	ECDICT
+stand to	遵守；坚持；固执	verb	ECDICT
+stand up	站起来	verb	project
+stand up for	支持	verb	ECDICT
+stand up to	经得起…；勇敢地面对；抵抗	verb	ECDICT
+stand up with	给…当傧相	verb	ECDICT
+stand with	与…一致；和…站在一起	verb	ECDICT
+start aside	跳开	verb	ECDICT
+start back	畏缩	verb	ECDICT
+start for	动身前往	verb	ECDICT
+start from	从…开始；出发；出于	verb	ECDICT
+start in	开始	verb	ECDICT
+start off	出发；开始	verb	ECDICT
+start on	开始	verb	ECDICT
+start out	出发；动身	verb	ECDICT
+start over	重新开始	verb	project
+start up	突然站起；突然出现；发动	verb	ECDICT
+start with	从…开始	verb	ECDICT
+stay ahead of	领先	verb	ECDICT
+stay at	停留在…	verb	ECDICT
+stay away	外出	verb	ECDICT
+stay away from	离开；不接近…	verb	ECDICT
+stay down	停留在下面；卧倒	verb	ECDICT
+stay in	在家；不外出	verb	ECDICT
+stay in touch	保持联系	verb	project
+stay on	继续停留	verb	ECDICT
+stay out	呆在户外	verb	ECDICT
+stay over	过夜	verb	ECDICT
+stay up	不睡觉	verb	ECDICT
+stay with	与…并驾齐驱	verb	ECDICT
+step along	走开	verb	ECDICT
+step aside	避开	verb	ECDICT
+step back	后退；退居不重要的部位；退坡儿	verb	ECDICT
+step by step	逐步地	fixed	ECDICT
+step down	走下；逐步减低；辞职	verb	ECDICT
+step forward	向前走；站出来；迈步	verb	ECDICT
+step in	走进；干涉；作短时间的非正式访问	verb	ECDICT
+step off	结婚；死	verb	ECDICT
+step on	踩上…；踏上…	verb	ECDICT
+step out	以步测量	verb	ECDICT
+step out on	不忠实于	verb	ECDICT
+step up	走近；逐步增加；提升	verb	ECDICT
+stick around	逗留	verb	ECDICT
+stick at	迟疑；犹豫；坚持	verb	ECDICT
+stick by	忠于	verb	ECDICT
+stick down	放下；写下；粘住	verb	ECDICT
+stick in	坚持；把…放入…；将…刺入…	verb	ECDICT
+stick on	保持在…之上；贴上	verb	ECDICT
+stick out for	坚持索取	verb	ECDICT
+stick to	粘住	verb	ECDICT
+stick together	团结友爱；互相支持	verb	ECDICT
+stick up	竖起	verb	ECDICT
+stick up for	支持；维护	verb	ECDICT
+stick up to	抵抗；抵制	verb	ECDICT
+stick with	继续做；跟着…；插满	verb	ECDICT
+stop away from	离开；走出；退出	verb	ECDICT
+stop by	顺便访问	verb	ECDICT
+stop down	不增加；缩小光圈	verb	ECDICT
+stop for	留下吃	verb	ECDICT
+stop in	顺便访问	verb	ECDICT
+stop off	中途停留	verb	ECDICT
+stop out	覆盖…使其不受腐蚀	verb	ECDICT
+stop to	停下来要做	verb	ECDICT
+stop up	塞住	verb	ECDICT
+struggle against	与…进行斗争	verb	ECDICT
+struggle along	沿着…挣扎；艰难行进	verb	ECDICT
+struggle for	为…而斗争	verb	ECDICT
+struggle on	斗争下去	verb	ECDICT
+struggle together	一起挣扎	verb	ECDICT
+struggle with	向…作斗争；同…搏斗	verb	ECDICT
+study out	解决；设计；拟定	verb	ECDICT
+study up	钻研	verb	ECDICT
+study up on	对…进行仔细的研究	verb	ECDICT
+succeed in	在…方面成功	verb	ECDICT
+succeed to	继承…	verb	ECDICT
+succeed with	在…获得成功；受到…欢迎	verb	ECDICT
+such and such	某某	fixed	ECDICT
+such as	例如…；像这种的	fixed	ECDICT
+such as to	是这样以致	fixed	ECDICT
+suffer from	忍受；遭受	verb	ECDICT
+suffer through	受尽；遭受…	verb	ECDICT
+support in	在…方面支持	verb	ECDICT
+switch off	关闭	split	project
+switch on	打开	split	project
+take a break	休息一下	article	project
+take a bus	乘公共汽车	article	project
+take a chance	冒险	verb	ECDICT
+take a day off	请一天假	verb	ECDICT
+take a hand in	参与；介入	verb	ECDICT
+take a look	看一看	verb	ECDICT
+take a look at	看一看	verb	project
+take a note	记一条笔记	verb	project
+take a photo	拍照	article	project
+take a picture	拍照	article	project
+take a right	向右转；向右拐	verb	ECDICT
+take a risk	冒险	article	project
+take a run	跑步	verb	ECDICT
+take a seat	坐下	verb	ECDICT
+take a shower	洗淋浴	verb	ECDICT
+take a stand	採取某种立场	verb	ECDICT
+take a stand against	反对；对…持不赞成的立场	verb	ECDICT
+take a step	迈出一步	article	project
+take a test	参加考试	article	project
+take a turn	发生某种变化	verb	ECDICT
+take a walk	散步	verb	project
+take action	采取行动；提出诉讼	verb	ECDICT
+take advantage of	利用	verb	project
+take after	像；学样	verb	ECDICT
+take against	反对	verb	ECDICT
+take along	随身携带；带去	verb	ECDICT
+take an exam	参加考试	article	project
+take apart	拆开	verb	ECDICT
+take as	把…看作是…；把…当作是…	verb	ECDICT
+take away	取走	split	ECDICT
+take back	送还	split	ECDICT
+take by	握住；拉住	verb	ECDICT
+take care	当心；保重	verb	project
+take care of	照顾；处理	verb	project
+take down	拿下；记下；拆卸	verb	ECDICT
+take first place	居首位；得第一	verb	ECDICT
+take for	认为；以为	verb	ECDICT
+take for a walk	去散步	verb	ECDICT
+take for granted	认为理所当然	verb	project
+take from	减少；降低	verb	ECDICT
+take hold of	握住	verb	ECDICT
+take in	接受；接待；吸收	verb	ECDICT
+take in hand	承担；处理；尝试	verb	ECDICT
+take in water	装水；进水	verb	ECDICT
+take into account	重视；考虑	verb	ECDICT
+take issue with	提出异议	verb	ECDICT
+take it easy	放轻松	verb	project
+take it from me	相信我的话	verb	ECDICT
+take it or leave it	要就要；不要拉倒；要么接受要么放弃	verb	ECDICT
+take it out of	向…报复；使…疲乏	verb	ECDICT
+take leave of	向…告别；从…离去	verb	ECDICT
+take leave to	冒昧…	verb	ECDICT
+take my word for it	相信我的话	verb	ECDICT
+take notes	做笔记	verb	project
+take nothing for	不在乎…；对…不在意	verb	ECDICT
+take off	起飞；脱下	split	project
+take on	呈现；具有；雇用	verb	ECDICT
+take on a new look	呈现新面貌	verb	ECDICT
+take on the role of	扮演…的角色	verb	ECDICT
+take out	取出；带出去	split	project
+take out a policy on	办理…保险	verb	ECDICT
+take over	接管	verb	project
+take over the management of	接管…	verb	ECDICT
+take part in	参加	verb	project
+take place	发生；举行	verb	project
+take something as read	接受某事物的真实性；对某事物表示满意	verb	ECDICT
+take the first place	居首位；得第一	verb	ECDICT
+take the lead	为首；带头	verb	ECDICT
+take the part of	与…站在一边；袒护；支持	verb	ECDICT
+take the place of	代替	verb	ECDICT
+take the stand	站在证人席上作证	verb	ECDICT
+take time out to	暂停下来	verb	ECDICT
+take to	开始；喜欢；沉溺于	verb	ECDICT
+take to be	把…看作是…；把…当作是…	verb	ECDICT
+take turns	轮流	verb	project
+take up	开始从事；占用	verb	project
+take up the matter with	向…提出问题	verb	ECDICT
+take up with	与…亲密交往；致力于	verb	ECDICT
+talk against	讲某人的坏话	verb	ECDICT
+talk away	不断地谈；在谈话中度过	verb	ECDICT
+talk back	顶嘴；反驳	verb	ECDICT
+talk out	把…谈透；通过商谈消除分歧；响亮地说	verb	ECDICT
+talk over	商量；讨论；说服	verb	ECDICT
+talk up	大声讲；大胆讲；赞扬	verb	ECDICT
+talk with	与…交谈；想说服	verb	ECDICT
+tear apart	扯开；把…弄乱；使心碎	verb	ECDICT
+tear around	到处奔忙；过放纵的生活	verb	ECDICT
+tear at	撕扯	verb	ECDICT
+tear away	勉强使离开；硬行拉走	verb	ECDICT
+tear down	扯下；拆卸；逐条驳斥	verb	ECDICT
+tear into	洞穿；猛攻	verb	ECDICT
+tear off	扯掉；跑掉；匆匆写成	verb	ECDICT
+tell a joke	讲笑话	article	project
+tell a story	讲故事	article	project
+tell apart	分辨	verb	ECDICT
+tell from	辨别	verb	ECDICT
+tell of	讲述	verb	ECDICT
+tell off	分派出；责备	verb	ECDICT
+tell the truth	说实话	verb	project
+thanks to	由于	fixed	ECDICT
+that is to say	也就是说	fixed	project
+the best part	最大的部分	fixed	ECDICT
+the best policy	上策	fixed	ECDICT
+the first of its kind	破天荒；首创	fixed	ECDICT
+the first thing	首先；在尽可能早的时刻	fixed	ECDICT
+the how and the why	方法和理由	fixed	ECDICT
+the last thing	就寝前的最后一件事；最不愿做的事；万万想不到的事	fixed	ECDICT
+the last word	最后一句话；定论；最后决定权	fixed	ECDICT
+the month after next	再下一个月	fixed	ECDICT
+the month before last	再上一个月	fixed	ECDICT
+the name of the game	问题的关键；事情的实质；事物的本质	fixed	ECDICT
+the next best	仅次于最好的	fixed	ECDICT
+the next best thing	次上策；次最好的办法；不得已而为之的办法	fixed	ECDICT
+the next but one	下下一个	fixed	ECDICT
+the next year	翌年；第二年	fixed	ECDICT
+the night before last	前晚	fixed	ECDICT
+the number of	…的数目	fixed	ECDICT
+the other day	不久前某一天	fixed	ECDICT
+the other life	来生	fixed	ECDICT
+the other night	不久前的一个夜晚	fixed	ECDICT
+the other one	另一个	fixed	ECDICT
+the other way around	从相反方向	fixed	ECDICT
+the real thing	货真价实	fixed	ECDICT
+the rest of	其余的；剩下的	fixed	ECDICT
+the right way	正路；真相；最正确的方法	fixed	ECDICT
+the same as	与…相同；与…一致	fixed	ECDICT
+the same to you	同样也祝你…	fixed	ECDICT
+the same with	与……相同	fixed	ECDICT
+the school year	学年	fixed	ECDICT
+the small of the back	腰背部	fixed	ECDICT
+the time of day	时刻	fixed	ECDICT
+the very same	正是这个；完全相同的	fixed	ECDICT
+the way of the world	人情世故	fixed	ECDICT
+the week after next	下下星期	fixed	ECDICT
+the world over	全世界；遍及全球	fixed	ECDICT
+the year after next	后年	fixed	ECDICT
+the year before last	前年	fixed	ECDICT
+there and back	到那里再回来	fixed	ECDICT
+there and then	当时当地；当场就	fixed	ECDICT
+there you go	这边请；这下你会懂了；你又来这一套	fixed	ECDICT
+these days	这些天；如今	fixed	project
+think about	考虑；回想	verb	ECDICT
+think back	回想	verb	ECDICT
+think of	考虑；关心；想起	verb	ECDICT
+think of as	把…看作	verb	ECDICT
+think on	考虑	verb	ECDICT
+think out	彻底思考；设计出	verb	ECDICT
+think over	仔细考虑	verb	ECDICT
+think through	彻底地全面考虑	verb	ECDICT
+think up	想出；发明	verb	ECDICT
+think with	和…意见一致	verb	ECDICT
+this and that	又是这个…又是那个；各种各样的东西	fixed	ECDICT
+this day last year	去年今日	fixed	ECDICT
+this many a day	很久以来	fixed	ECDICT
+this side of	在…以前；在…以下；不超过	fixed	ECDICT
+this that and the other	形形色色；诸如此类	fixed	ECDICT
+this that or the other	形形色色；诸如此类	fixed	ECDICT
+this time next year	明年今日	fixed	ECDICT
+this time of the day	每天的这个时候	fixed	ECDICT
+this way and that	这边那边；四面八方	fixed	ECDICT
+through to	直到	fixed	ECDICT
+through with	完成	fixed	ECDICT
+throw about	到处扔；舞动	verb	ECDICT
+throw aside	扔到一边；丢弃	verb	ECDICT
+throw away	扔掉	split	project
+throw back	扔回；阻止；被迫依靠	verb	ECDICT
+throw by	扔掉	verb	ECDICT
+throw down	扔下；使卧倒	verb	ECDICT
+throw in	扔进；接合；啮合	verb	ECDICT
+throw off	扔开；摆脱；匆匆脱下	verb	ECDICT
+throw on	匆匆穿上	verb	ECDICT
+throw out	伸出；扔掉；说出	verb	ECDICT
+throw over	抛弃；使覆盖	verb	ECDICT
+throw together	匆匆拼凑	verb	ECDICT
+throw up	呕吐；猛地举起；放弃	verb	ECDICT
+tie down	束缚	verb	ECDICT
+tie in	结合成一体；相配；有联系	verb	ECDICT
+tie into	猛烈进攻；大吃；猛击	verb	ECDICT
+tie to	依靠；依赖	verb	ECDICT
+tie up	绑好；缚牢；包扎	verb	ECDICT
+time after time	多次；反复；不断地	fixed	ECDICT
+to a day	一天也不差	fixed	ECDICT
+to a man	无一例外地	fixed	ECDICT
+to a moment	准时地；一刻不差地	fixed	ECDICT
+to a point	在每一点上	fixed	ECDICT
+to a point where	在…的程度上；达到…的程度	fixed	ECDICT
+to a turn	恰好	fixed	ECDICT
+to and from	来往于；往返于	fixed	ECDICT
+to be honest	老实说；说实在的	fixed	ECDICT
+to be sure	诚然；固然；哎呀	fixed	ECDICT
+to begin with	首先	fixed	ECDICT
+to come into force	开始实施	fixed	ECDICT
+to hand	在手头	fixed	ECDICT
+to have and to hold	永远保有	fixed	ECDICT
+to no effect	无效	fixed	ECDICT
+to no end	无益地	fixed	ECDICT
+to say nothing of	更不待言；以及	fixed	ECDICT
+to say the least	退一步说	fixed	ECDICT
+to speak of	值得一提的	fixed	ECDICT
+to start with	作为开始；首先	fixed	ECDICT
+to that end	为了那个目的	fixed	ECDICT
+to the death	到底	fixed	ECDICT
+to the effect that	大意是；以便	fixed	ECDICT
+to the end of time	永远	fixed	ECDICT
+to the end that	为…起见；以便	fixed	ECDICT
+to the eye	从表面上看来	fixed	ECDICT
+to the feel	在触角上；摸起来	fixed	ECDICT
+to the good	有好处；净赚	fixed	ECDICT
+to the last	到底；至终	fixed	ECDICT
+to the last minute	直至最后一分钟	fixed	ECDICT
+to the life	逼真地	fixed	ECDICT
+to the minute	一分不差	fixed	ECDICT
+to the moment	分秒不差地	fixed	ECDICT
+to the music of	伴随着…音乐	fixed	ECDICT
+to the number of	达到…的数目	fixed	ECDICT
+to the point	中肯；扼要	fixed	ECDICT
+to the point of	达到…的成度	fixed	ECDICT
+to the question	针对所讨论的题目；对题	fixed	ECDICT
+to the very last	直至最后；至死；战斗到底	fixed	ECDICT
+to the west of	在…以西	fixed	ECDICT
+to the world	极度地；完全地	fixed	ECDICT
+to this day	至今	fixed	ECDICT
+to this end	为了这个目的；为此	fixed	ECDICT
+to your health	祝你健康；为您的健康干杯	fixed	ECDICT
+too much	太多；太高	fixed	ECDICT
+too much for	太多；太难	fixed	ECDICT
+touch at	短暂停靠	verb	ECDICT
+touch off	触发；使炸裂；激起	verb	ECDICT
+touch on	与…有关；涉及…；提到…	verb	ECDICT
+touch up	润色；唤起	verb	ECDICT
+traffic light	交通信号灯	plural	project
+train down	从事锻炼使体重减轻	verb	ECDICT
+train off	转向	verb	ECDICT
+train on	锻炼得有所改善	verb	ECDICT
+train station	火车站	plural	project
+train ticket	火车票	plural	project
+train up	培养；训练	verb	ECDICT
+train with	与…有往来	verb	ECDICT
+travel along	步行；快步行走	verb	ECDICT
+travel around	环游	verb	ECDICT
+travel by	乘…旅行；坐	verb	ECDICT
+travel for	为…到各处推销商品	verb	ECDICT
+travel in	在…旅行；旅行推销…	verb	ECDICT
+travel over	週游；漫游	verb	ECDICT
+travel to	朝…方向旅行	verb	ECDICT
+true to	忠于	fixed	ECDICT
+true up	校准；装准	fixed	ECDICT
+try back	重新回到	verb	ECDICT
+try for	争取；谋求	verb	ECDICT
+try on	试穿	split	project
+try out	试用	split	project
+try up	校准；为…最后加工	verb	ECDICT
+turn about	转身；反复思考	verb	ECDICT
+turn aside	避开；转过脸；挡开	verb	ECDICT
+turn away	不准…入内；走开；转过脸	verb	ECDICT
+turn away from	厌恶	verb	ECDICT
+turn back	往回走；翻回到；重新翻到	verb	ECDICT
+turn back to	翻回到；重新提到	verb	ECDICT
+turn down	拒绝；调低	split	project
+turn from	对…感到厌恶	verb	ECDICT
+turn into	变成	verb	project
+turn of	从…撵出去	verb	ECDICT
+turn off	关闭	split	project
+turn on	打开	split	project
+turn out	结果是；证明是	verb	project
+turn out of	把…逐出…	verb	ECDICT
+turn out to be	结果是	verb	project
+turn over	打翻；营业额达到；周转	verb	ECDICT
+turn to	求助于；转向	verb	project
+turn up	出现；调高	split	project
+under color of	在…的幌子下	fixed	ECDICT
+under cover of	隐藏在…下；躲避在…下	fixed	ECDICT
+under its own power	靠自身的动力	fixed	ECDICT
+under question	在受盘问时	fixed	ECDICT
+under study	在研究中	fixed	ECDICT
+under the administration of	在…管理下；归…管理	fixed	ECDICT
+under the care of	在…的照顾下	fixed	ECDICT
+under the control of	受…的控制	fixed	ECDICT
+under the cover of	趁着；以…为幌子	fixed	ECDICT
+under the lead of	在…的领导下	fixed	ECDICT
+under the name of	名叫…	fixed	ECDICT
+under the rule of	在…统治下	fixed	ECDICT
+under the weather	身体不适	fixed	project
+under way	进行中；在行进	fixed	ECDICT
+understand about	懂得；了解	fixed	ECDICT
+up against	面临	fixed	ECDICT
+up and down	上下地；到处	fixed	ECDICT
+up for	在选举中被提名供考虑；在法庭受审	fixed	ECDICT
+up in the air	悬而未决	fixed	ECDICT
+up on	熟悉；精通	fixed	ECDICT
+up to	多达；由…决定	fixed	project
+up to date	最近的；最新的	fixed	ECDICT
+up to here	直到此处；至此	fixed	ECDICT
+up to no good	不怀好意	fixed	ECDICT
+up to now	到目前为止	fixed	ECDICT
+up to the minute	最新的	fixed	ECDICT
+up to then	直到那时	fixed	ECDICT
+up to this time	到这时；到现在；到此刻为止	fixed	ECDICT
+use for	作…用	verb	ECDICT
+use up	用完；耗尽	verb	ECDICT
+used to	过去常常	fixed	project
+video game	电子游戏	plural	project
+wait about	等在附近	verb	ECDICT
+wait around	在附近等候	verb	ECDICT
+wait behind	在其他人走后留下来	verb	ECDICT
+wait for	等待	verb	ECDICT
+wait in	在家里等	verb	ECDICT
+wait on	服侍；招待；拜访	verb	ECDICT
+wait out	等到…结束	verb	ECDICT
+wait up for	等候着不睡	verb	ECDICT
+wake from	从…中醒来	verb	ECDICT
+wake to	认识到	verb	ECDICT
+wake up	醒来；叫醒	split	project
+walk about	踱来踱去；散步	verb	ECDICT
+walk around	绕…而走	verb	ECDICT
+walk away	走开	verb	ECDICT
+walk away from	从…旁边走开；轻易地胜过	verb	ECDICT
+walk away with	轻易取得	verb	ECDICT
+walk down	通过散步消除	verb	ECDICT
+walk into	痛斥；不慎陷入	verb	ECDICT
+walk off	不通知就离开；用散步消除	verb	ECDICT
+walk off with	轻易赢得；偷走	verb	ECDICT
+walk out of	从……走出	verb	ECDICT
+walk out with	追求…；和某人一起出去幽会	verb	ECDICT
+walk up	沿…走；走上	verb	ECDICT
+walk up to	走近；走向	verb	ECDICT
+walk {person} through	带某人逐步了解	verb	project
+wall in	筑墙围住	fixed	ECDICT
+wall off	杜绝；隔开	fixed	ECDICT
+wall up	堵塞	fixed	ECDICT
+want for	缺少；短缺；需要	verb	ECDICT
+want in	想要进来	verb	ECDICT
+want off	想要走掉	verb	ECDICT
+want out	想要出去	verb	ECDICT
+want out of	想从…离出去；想摆脱…	verb	ECDICT
+warn against	警告不要…	verb	ECDICT
+warn of	警告…；有…危险	verb	ECDICT
+warn off	让不去；让别做	verb	ECDICT
+wash against	拍击；冲刷	verb	ECDICT
+wash away	冲走；清洗；消除	verb	ECDICT
+wash off	洗刷掉	verb	ECDICT
+wash out	洗净；被洗去；洗得退色	verb	ECDICT
+wash over	涂色；冲过	verb	ECDICT
+wash up	洗手洗脸；洗餐具	verb	ECDICT
+washing machine	洗衣机	plural	project
+watch for	守候；注意；监视	verb	ECDICT
+watch out	密切注意；当心；戒备	verb	ECDICT
+watch out for	戒备；提防；密切注意	verb	ECDICT
+watch over	监督；保护；照管	verb	ECDICT
+water back	贮水器；加热水池；加热管道	fixed	ECDICT
+water down	掺水于；用水把…冲淡；削弱	fixed	ECDICT
+wear away	磨损；流逝；消磨	verb	ECDICT
+wear down	磨损；损耗；使疲劳	verb	ECDICT
+wear off	逐渐减弱；消失；磨损	verb	ECDICT
+wear on	缓缓消逝；时间消逝；消磨	verb	ECDICT
+wear out	穿破；用坏；疲劳	verb	ECDICT
+wear through	穿破；用坏；用旧	verb	ECDICT
+wear to	磨成	verb	ECDICT
+web page	网页	plural	project
+well as	不仅；除…外	fixed	ECDICT
+well away	进展顺利；已有了好的开端；微醉	fixed	ECDICT
+well off	富裕的；处境好的	fixed	ECDICT
+well over	溢出；泛滥	fixed	ECDICT
+well up	涌出	fixed	ECDICT
+what have you	诸如此类；等等	fixed	ECDICT
+what of	…的情况怎样；…有什么重要性	fixed	ECDICT
+what with	由于；因为	fixed	ECDICT
+whether or not	无论…与否；不管是不是	fixed	ECDICT
+while away the time	消磨时光；把时间白白浪费掉	fixed	ECDICT
+win at	在…取胜	verb	ECDICT
+win back	重新获得；夺回	verb	ECDICT
+win on	影响	verb	ECDICT
+win out	获胜；完成；摆脱	verb	ECDICT
+win through	历尽千辛万苦获得成功；终于获胜	verb	ECDICT
+win up	上马；攀登	verb	ECDICT
+wish away	希望消失	verb	ECDICT
+wish for	盼望；企求	verb	ECDICT
+wish on	把…强加于	verb	ECDICT
+with a high hand	用高压手段	fixed	ECDICT
+with a view of	以…为目标	fixed	ECDICT
+with a view to	以…为目标	fixed	ECDICT
+with a will	努力	fixed	ECDICT
+with child	怀孕	fixed	ECDICT
+with great care	小心翼翼地	fixed	ECDICT
+with no need for	不需要…	fixed	ECDICT
+with reason	有道理；合理	fixed	ECDICT
+with regard to	关于	fixed	ECDICT
+with that	接着就	fixed	ECDICT
+with the best	跟任何人一样好；不比任何人差	fixed	ECDICT
+with the development of	随着…的发展	fixed	ECDICT
+with the help of	借助于…；在…的帮助下	fixed	ECDICT
+with the result that	其结果是…	fixed	ECDICT
+with the view of	以…为目的	fixed	ECDICT
+with time	随着时间的推移；渐渐	fixed	ECDICT
+without a name	无名	fixed	ECDICT
+without doubt	毫无疑问地	fixed	ECDICT
+without end	无穷	fixed	ECDICT
+without number	数不胜数	fixed	ECDICT
+without question	毫无疑问	fixed	ECDICT
+without reason	没道理；不合理	fixed	ECDICT
+without so much as	甚至于不…	fixed	ECDICT
+work against	对…不利	verb	ECDICT
+work as	担任；从事	verb	ECDICT
+work away	不停地连续工作	verb	ECDICT
+work for	为…工作；致力于…	verb	ECDICT
+work in with	与…相配合	verb	ECDICT
+work off	消除；完成；印出	verb	ECDICT
+work on	继续工作；设法说服；影响	verb	ECDICT
+work out	解决；算出；锻炼	split	project
+work over	彻底检查；研究；重做	verb	ECDICT
+work together	同…在同一处工作；同事；搭档	verb	ECDICT
+work up	逐步建立；逐步引起；整理	verb	ECDICT
+work up to	逐步发展；逐渐形成	verb	ECDICT
+work with	与…共事；与…协作	verb	ECDICT
+worry about	担心	verb	project
+worry along	熬过	verb	ECDICT
+worry down	好容易吞下	verb	ECDICT
+worry out	绞尽脑汁解决	verb	ECDICT
+worry through	不顾困难设法前进；熬过	verb	ECDICT
+would like to	想…	fixed	ECDICT
+write a letter	写信	article	project
+write away for	函购；写信索取…	verb	ECDICT
+write down	写下	split	project
+write for	为…而写作	verb	ECDICT
+write of	写	verb	ECDICT
+write off	一口气写成；写信索取；注销	verb	ECDICT
+write off as	一口气写成	verb	ECDICT
+write on	写；记述	verb	ECDICT
+write out	写出	verb	ECDICT
+write to	给…写信	verb	ECDICT
+write up	详细记叙；补写…到最近日期；写文章赞扬	verb	ECDICT

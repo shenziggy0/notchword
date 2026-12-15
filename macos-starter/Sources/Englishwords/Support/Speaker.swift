@@ -99,6 +99,19 @@ final class Speaker: NSObject, ObservableObject, AVAudioPlayerDelegate, AVSpeech
         }
     }
 
+    // 短语包含多个词，只把实际命中的短语交给系统语音，不向录音站点发送原句。
+    func speakPhrase(_ phrase: String, owner: UUID?) {
+        let toggleOff = isPlaying(phrase, owner: owner)
+        stop()
+        guard !toggleOff, !phrase.isEmpty else { return }
+        self.owner = owner
+        statusWord = phrase
+        playingWord = phrase
+        source = nil
+        failure = nil
+        synthesize(phrase, ipa: nil)
+    }
+
     func stop(owner: UUID? = nil) {
         if let owner, self.owner != owner { return }
         self.owner = nil

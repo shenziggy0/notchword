@@ -107,8 +107,8 @@ final class ManualSearchWindow: NSWindowController, NSWindowDelegate, NSTextFiel
         window.onFocusChange = { [weak self] in self?.updateSearchFocus() }
 
         input.delegate = self
-        input.placeholderString = "英文单词或中文释义"
-        input.setAccessibilityLabel("英文单词或中文释义")
+        input.placeholderString = "英文单词、短语或中文释义"
+        input.setAccessibilityLabel("英文单词、短语或中文释义")
         input.setAccessibilityHelp("回车查询，按向下键选择英文建议")
         input.isBordered = false
         input.drawsBackground = false
