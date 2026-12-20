@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.0.0.0" name="Englishwords.Win.app" />
+  <assemblyIdentity version="1.0.1.0" name="Englishwords.Win.app" />
   <application xmlns="urn:schemas-microsoft-com:asm.v3">
     <windowsSettings>
       <!-- WPF 需在进程启动前声明 PerMonitorV2；区域取词按物理像素换算依赖此模式。 -->
