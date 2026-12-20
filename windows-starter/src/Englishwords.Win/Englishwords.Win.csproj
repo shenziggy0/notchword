@@ -5,6 +5,17 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WinForms 组件与现有清单保持同一 PerMonitorV2 模式。 -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!--
+      本项目是 WPF 应用，同时启用 WinForms（托盘图标、多屏枚举）。
+      WPF 的 PerMonitorV2 必须在 app.manifest 中声明，进程启动时由系统读取；
+      默认 exe 清单不含 DPI 设置。WinForms 分析器会因此报告 WFAC010。
+      本仓库没有 WinForms 的 Program.cs，ApplicationHighDpiMode 也不会改写 WPF 清单。
+      若按 WinForms 建议删掉清单中的 DPI，发布后的 exe 会失去 PerMonitorV2。
+      因此保留清单中的高 DPI 配置，并关闭该警告。
+    -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <RootNamespace>Englishwords.Win</RootNamespace>
     <AssemblyName>Englishwords.Win</AssemblyName>

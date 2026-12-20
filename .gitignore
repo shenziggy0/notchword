@@ -11,6 +11,29 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 
+# 运行/构建日志与本地临时产物
+*.log
+logs-*.log
+logs-dotnet.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# .NET / Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+[Tt]est[Rr]esult*/
+*.coverage
+*.coveragexml
+project.lock.json
+artifacts/
+
 # SwiftPM
 .swiftpm/
 Package.resolved.bak
