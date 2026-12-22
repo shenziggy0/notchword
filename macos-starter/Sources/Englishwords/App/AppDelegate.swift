@@ -29,6 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var selection: SelectionMonitor?
     private var settings: SettingsWindowController?
     private var manualSearch: ManualSearchWindow?
+    private lazy var article = ArticleWindow()
     private var manualSearchGeneration = 0
     private var installationPermissionMessage: String?
     private lazy var onboarding: OnboardingWindow = {
@@ -136,6 +137,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - 装配
 
     private func setupLookup() {
+        coordinator.onArticle = { [weak self] text in
+            self?.showArticle(text, translate: true)
+        }
         panels.translator = translator
         notebookModel.onRestored = { [weak self] in self?.panels.hide() }
         notebookModel.dictionary = store
@@ -209,7 +213,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if preferences.selectionEnabled { selection?.start() } else { selection?.stop() }
         bindHotKeys()
         let searchShortcut = activeHotKeys[\.manualSearchHotKey]?.spec.display ?? "快捷键不可用"
-        manualSearchMenuItem?.title = "搜索单词…（\(searchShortcut)）"
+        manualSearchMenuItem?.title = "查词与翻译…（\(searchShortcut)）"
         if !preferences.regionLookupEnabled, regionPicker.isPicking || regionTask != nil {
             cancelRegionLookup()
             panels.hide()
@@ -309,9 +313,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(versionItem)
         menu.addItem(.separator())
 
-        manualSearchMenuItem = NSMenuItem(title: "搜索单词…", action: #selector(openManualSearch), keyEquivalent: "")
+        manualSearchMenuItem = NSMenuItem(title: "查词与翻译…", action: #selector(openManualSearch), keyEquivalent: "")
         manualSearchMenuItem.target = self
         menu.addItem(manualSearchMenuItem)
+        let articleItem = NSMenuItem(title: "文章翻译…", action: #selector(menuArticle), keyEquivalent: "")
+        articleItem.target = self
+        menu.addItem(articleItem)
 
         lookupMenuItem = NSMenuItem(title: "查询选中的文字", action: #selector(menuLookup), keyEquivalent: "")
         lookupMenuItem.target = self
@@ -412,18 +419,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return updates.item
     }
 
+    @objc private func menuArticle() { showArticle("", translate: false) }
+
+    private func showArticle(_ text: String, translate: Bool) {
+        manualSearchGeneration &+= 1
+        cancelActiveLookup()
+        panels.hide()
+        article.show(text, target: preferences.targetLanguage, translate: translate)
+    }
+
     @objc private func openManualSearch() {
         if manualSearch == nil {
             manualSearch = ManualSearchWindow(
+                preferences: preferences,
                 builtinSearchEnabled: { [preferences] in
                     preferences.dictionarySources.contains { $0.kind == .builtin && $0.enabled }
                 },
-                suggestEnglish: { [store] text in try await store.suggestEnglish(text) },
+                suggestEnglish: { [coordinator] text in try await coordinator.suggestions(text) },
                 searchChinese: { [store] keyword in try await store.searchChineseAsync(keyword) },
                 submit: { [weak self] text, screen in
                     self?.submitLookup(LookupRequest(text: text, trigger: .manualSearch, screen: screen))
                 }
             )
+            manualSearch?.openArticle = { [weak self] text in self?.showArticle(text, translate: false) }
         }
         if manualSearch?.window?.isVisible != true {
             manualSearchGeneration &+= 1

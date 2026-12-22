@@ -122,6 +122,11 @@ final class NotebookModel: ObservableObject {
         }
     }
 
+    func entry(for word: String, retry: Bool) async throws -> Entry? {
+        if let saved = try await store.definition(for: word) { return saved }
+        return try await dictionary?.notebookEntry(word, retry: retry).get()
+    }
+
     func startReview() async {
         reviewStarted = false
         do {
@@ -131,10 +136,10 @@ final class NotebookModel: ObservableObject {
                 if let example = try await store.examples(word: word).first {
                     cards.append(ReviewCard(word: word, prompt: example.prompt, meaning: example.meaning,
                                             selected: example.context.selected))
-                } else if let dictionary, let entry = try await dictionary.notebookEntry(word, retry: true).get() {
+                } else if let entry = try await entry(for: word, retry: true) {
                     let meaning = entry.translation.trimmingCharacters(in: .whitespacesAndNewlines)
                     if !meaning.isEmpty && meaning.caseInsensitiveCompare(word) != .orderedSame {
-                        cards.append(ReviewCard(word: word, prompt: meaning, meaning: ""))
+                        cards.append(ReviewCard(word: word, prompt: meaning, meaning: "", source: entry.dictionary))
                     }
                 }
             }
@@ -144,11 +149,11 @@ final class NotebookModel: ObservableObject {
         } catch { self.error = error.localizedDescription }
     }
 
-    func setFavorite(_ word: String, on: Bool) async {
+    func setFavorite(_ word: String, on: Bool, entry: Entry? = nil) async {
         guard updating.insert(word).inserted else { return }
         defer { updating.remove(word) }
         do {
-            try await store.setFavorite(word: word, on: on)
+            try await store.setFavorite(word: word, on: on, entry: entry)
             if !on {
                 examples[word] = nil
             }
@@ -166,6 +171,7 @@ struct ReviewCard: Identifiable {
     let prompt: String
     let meaning: String
     var selected: String? = nil
+    var source: String = ""
     var answer: String {
         if word.contains(" "), let selected, selected.caseInsensitiveCompare(word) != .orderedSame {
             return "\(selected) · \(word)"
@@ -440,7 +446,10 @@ struct NotebookView: View {
                         ForEach(model.review) { card in
                             if card.word != model.review.first?.word { Divider() }
                             VStack(alignment: .leading, spacing: 10) {
-                                Text(card.prompt).font(.system(size: 16))
+                                if !card.source.isEmpty {
+                                    Text(verbatim: card.source).font(.caption).foregroundStyle(Lexicon.secondary)
+                                }
+                                Text(verbatim: card.prompt).font(.system(size: 16))
                                     .fixedSize(horizontal: false, vertical: true)
                                 if revealed.contains(card.word) {
                                     Text(verbatim: card.answer).font(.headline).foregroundStyle(Lexicon.link)
@@ -894,7 +903,10 @@ private struct NotebookWordDetail<Examples: View>: View {
                 }
                 Divider()
                 if let entry, !entry.translation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    Text(entry.translation).font(.system(size: 15))
+                    if !entry.dictionary.isEmpty {
+                        Text(verbatim: entry.dictionary).font(.callout).foregroundStyle(Lexicon.secondary)
+                    }
+                    Text(verbatim: entry.translation).font(.system(size: 15))
                         .lineSpacing(4)
                         .textSelection(.enabled)
                 } else if loading {
@@ -923,13 +935,13 @@ private struct NotebookWordDetail<Examples: View>: View {
         .onAppear { backFocused = back != nil }
         .task(id: attempt) {
             loading = true
-            let result = await model.dictionary?.notebookEntry(word, retry: attempt > 0)
-            guard !Task.isCancelled else { return }
-            switch result {
-            case .success(let value):
+            do {
+                let value = try await model.entry(for: word, retry: attempt > 0)
+                guard !Task.isCancelled else { return }
                 entry = value
                 lookupFailed = false
-            case .failure, nil:
+            } catch {
+                guard !Task.isCancelled else { return }
                 entry = nil
                 lookupFailed = true
             }
@@ -942,6 +954,7 @@ private struct NotebookWordDetail<Examples: View>: View {
 struct NotebookStar: View {
     @ObservedObject var model: NotebookModel
     let word: String
+    var entry: Entry? = nil
 
     var body: some View {
         let isFavorite = model.favorites.contains(word)
@@ -960,7 +973,7 @@ struct NotebookStar: View {
                         guard alert.runModal() == .alertFirstButtonReturn else { return }
                     }
                 }
-                await model.setFavorite(word, on: !isFavorite)
+                await model.setFavorite(word, on: !isFavorite, entry: entry)
             }
         } label: {
             LexiconIcon(isFavorite ? .bookmarked : .bookmark, size: 16)

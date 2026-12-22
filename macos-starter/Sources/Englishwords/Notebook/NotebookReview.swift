@@ -41,11 +41,14 @@ extension NotebookStore {
 
     @discardableResult
     func review(word: String, action: ReviewAction, now: Date = .now,
-                calendar: Calendar = .current) async throws -> Date? {
+                calendar: Calendar = .current, entry: Entry? = nil) async throws -> Date? {
         guard !word.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw CocoaError(.validationMissingMandatoryProperty)
         }
-        return try await perform { db in
+        return try await write { db in
+            if let entry, action == .focus {
+                try Self.saveDefinition(db, word: word, entry: entry, replace: false)
+            }
             let previous = try Self.reminder(db, word: word)
             var focused = previous.focused
             var level = 0

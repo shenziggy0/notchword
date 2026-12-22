@@ -110,9 +110,13 @@ final class DictionaryStore: @unchecked Sendable {
         let summary: String
     }
 
-    /// 只给单个英文词提供拼写建议，其他输入保留原有查词入口。
+    /// 单词保留拼写纠错，含空格时按词组前缀查询（包括刚输入的空格）。
     static func englishSuggestionKey(_ text: String) -> String? {
         let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if text.contains(where: \.isNewline) { return nil }
+        if text.drop(while: \.isWhitespace).contains(where: \.isWhitespace) {
+            return PhraseQuery.searchKey(text[...], isPrefix: true)
+        }
         guard (1...32).contains(input.utf8.count),
               input.utf8.allSatisfy({ (65...90).contains($0) || (97...122).contains($0) }) else { return nil }
         return input.lowercased()
@@ -211,11 +215,32 @@ final class DictionaryStore: @unchecked Sendable {
         }
     }
 
+    private func phraseSuggestions(_ prefix: String, db: OpaquePointer) throws -> [EnglishSuggestion] {
+        let stmt = try SQLite.prepare(db, """
+            SELECT f.form, p.canonical, p.gloss FROM phrase_forms f JOIN phrases p ON p.pattern = f.pattern
+            WHERE f.form >= ?1 AND f.form < ?2
+            ORDER BY f.form LIMIT 8
+            """)
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, prefix, -1, SQLITE_TRANSIENT)
+        sqlite3_bind_text(stmt, 2, prefix + "\u{10FFFF}", -1, SQLITE_TRANSIENT)
+        var rows: [EnglishSuggestion] = []
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            let form = String(cString: sqlite3_column_text(stmt, 0))
+            let base = String(cString: sqlite3_column_text(stmt, 1))
+            let gloss = String(cString: sqlite3_column_text(stmt, 2))
+            let original = form == base ? "" : "\(base) · "
+            rows.append(EnglishSuggestion(word: form, summary: "内置短语 · \(original)\(gloss)"))
+        }
+        return rows
+    }
+
     private func englishSuggestions(for word: String, cancelled: OSAllocatedUnfairLock<Bool>)
         throws -> [EnglishSuggestion] {
         if cancelled.withLock({ $0 }) { throw CancellationError() }
         if let openError { throw openError }
         guard let db else { throw DictionaryError.unavailable("词库未打开") }
+        if word.contains(" ") { return try phraseSuggestions(word, db: db) }
         let limit = 8
         let bytes = Array(word.utf8)
         // 最后一个 ASCII 字节加一，得到所有以该输入开头的词头的查询上界。

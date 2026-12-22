@@ -19,6 +19,11 @@ struct SystemDictionaryBridge: SystemDictionaryLooking {
         else { return nil }
 
         let text = raw.takeRetainedValue() as String
+        // Dictionary Services 有时只返回短语中的一个单词（如 give up → give）。
+        if word.contains(" ") {
+            let head = text.prefix { $0 != "|" && !$0.isNewline }.trimmingCharacters(in: .whitespaces)
+            guard head.caseInsensitiveCompare(word) == .orderedSame else { return nil }
+        }
         let cleaned = Self.clean(text, headword: word)
         guard !cleaned.isEmpty else { return nil }
 

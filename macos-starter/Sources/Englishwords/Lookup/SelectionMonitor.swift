@@ -2,12 +2,8 @@ import AppKit
 
 /// 划词查询。
 ///
-/// 两条路：
-///   1. 轮询焦点元素的选区（`AXSelectedText`）——原生文本控件最好用
-///   2. 拖选结束后读不到选区时，模拟一次 ⌘C 取词并**还原剪贴板**——
-///      很多 Electron / 画布类应用只支持 ⌘C，不暴露 AX 选区
-///
-/// 两条路都不抢焦点；同一段文字短时间内只弹一次。
+/// 轮询和拖选结束都只读取 AX 选区，在裁剪空白前排除含换行的原文。
+/// 同一段文字短时间内只弹一次。
 @MainActor
 final class SelectionMonitor {
 
@@ -80,8 +76,7 @@ final class SelectionMonitor {
         // 拖拽未松手时不提前查半截选区
         guard NSEvent.pressedMouseButtons == 0 else { return }
 
-        let selection = AXPicker.selectedText()?
-            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let selection = AXPicker.selectedText(passive: true) ?? ""
 
         if selection.isEmpty {
             observedSelection = ""
@@ -102,7 +97,7 @@ final class SelectionMonitor {
 
     private func fire(_ selection: String) {
         guard preferences.selectionEnabled, AppRules.allowsPassiveLookup(),
-              AXPicker.selectedText()?.trimmingCharacters(in: .whitespacesAndNewlines) == selection else { return }
+              AXPicker.selectedText(passive: true) == selection else { return }
         submit(selection)
     }
 
@@ -132,24 +127,21 @@ final class SelectionMonitor {
         guard preferences.selectionEnabled, AppRules.allowsPassiveLookup() else { return }
 
         // 被动划词只走只读 AX，不模拟 ⌘C（避免污染剪贴板）
-        guard let text = AXPicker.selectedText() else { return }
+        guard let text = AXPicker.selectedText(passive: true) else { return }
         observedSelection = text
         submit(text)
     }
 
     private func submit(_ text: String) {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-
-        if trimmed == lastEmittedSelection, Date().timeIntervalSince(lastEmitTime) < 4 { return }
-        lastEmittedSelection = trimmed
+        if text == lastEmittedSelection, Date().timeIntervalSince(lastEmitTime) < 4 { return }
+        lastEmittedSelection = text
         lastEmitTime = Date()
 
         onSubmit?(LookupRequest(
-            text: trimmed,
+            text: text,
             trigger: .selection,
             screen: Screens.screen(containing: NSEvent.mouseLocation),
-            context: AXPicker.selectedContext(matching: trimmed)
+            context: AXPicker.selectedContext(matching: text)
         ))
     }
 }

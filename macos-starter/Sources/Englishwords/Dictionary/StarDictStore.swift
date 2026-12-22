@@ -76,7 +76,7 @@ private struct StarDictStore {
             guard offset <= UInt64(data.count), length <= UInt64(data.count) - offset else {
                 throw StarDictError.invalid("释义偏移超出正文")
             }
-            index.append(IndexEntry(word: word, folded: word.lowercased(),
+            index.append(IndexEntry(word: word, folded: TextFilter.dictionaryKey(word),
                                     bytes: Int(offset)..<Int(offset + length)))
         }
         guard index.count == words else { throw StarDictError.invalid("词条数与 .ifo 不一致") }
@@ -87,14 +87,35 @@ private struct StarDictStore {
         self.index = index.sorted { $0.folded != $1.folded ? $0.folded < $1.folded : $0.word < $1.word }
     }
 
-    func lookup(_ word: String) throws -> Entry? {
-        let query = word.lowercased()
+    private func lowerBound(_ query: String) -> Int {
         var low = 0
         var high = index.count
         while low < high {
             let middle = (low + high) / 2
             if index[middle].folded < query { low = middle + 1 } else { high = middle }
         }
+        return low
+    }
+
+    func suggestions(_ input: String) throws -> [Entry] {
+        let prefix = TextFilter.dictionaryKey(input)
+        var result: [Entry] = []
+        for hit in index[lowerBound(prefix)...].prefix(while: { $0.folded.hasPrefix(prefix) }) {
+            try Task.checkCancellation()
+            // 提交时查的是规范键。多余空格或尾部标点可能使原索引命中而规范键未命中。
+            // 只计入能按同一词头回查的项，避免别名重复占用名额。
+            guard result.last.map({ TextFilter.dictionaryKey($0.word) }) != hit.folded,
+                  let query = PhraseQuery.candidate(hit.word), query.key == hit.folded,
+                  let entry = try lookup(query.key) else { continue }
+            result.append(entry)
+            if result.count == 8 { break }
+        }
+        return result
+    }
+
+    func lookup(_ word: String) throws -> Entry? {
+        let query = TextFilter.dictionaryKey(word)
+        let low = lowerBound(query)
         guard low < index.count, index[low].folded == query else { return nil }
 
         let first = index[low]
@@ -258,11 +279,19 @@ actor StarDictLibrary {
     }
 
     func lookup(_ word: String, source: DictionarySource) throws -> Entry? {
-        if let cached = loaded[source.id] { return try cached.lookup(word) }
+        try dictionary(source).lookup(word)
+    }
+
+    func suggestions(_ prefix: String, source: DictionarySource) throws -> [Entry] {
+        try dictionary(source).suggestions(prefix)
+    }
+
+    private func dictionary(_ source: DictionarySource) throws -> StarDictStore {
+        if let cached = loaded[source.id] { return cached }
         let url = try sourceDirectory(source)
         let store = try StarDictStore(ifo: infoFile(url))
         loaded[source.id] = store
-        return try store.lookup(word)
+        return store
     }
 
     func remove(_ source: DictionarySource) throws {

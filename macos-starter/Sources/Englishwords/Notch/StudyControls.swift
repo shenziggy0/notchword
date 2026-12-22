@@ -15,14 +15,14 @@ final class StudySession: ObservableObject {
     private var task: Task<Void, Never>?
     var busyChanged: (() -> Void)?
 
-    func mark(_ action: ReviewAction, word: String, store: NotebookStore) {
+    func mark(_ action: ReviewAction, word: String, store: NotebookStore, entry: Entry? = nil) {
         guard !saving else { return }
         saving = true
         saveError = false
         Task {
             defer { saving = false }
             do {
-                try await store.review(word: word, action: action)
+                try await store.review(word: word, action: action, entry: entry)
                 progress = action
             } catch { saveError = true }
         }
@@ -107,7 +107,7 @@ struct StudyControls: View {
                         session.mark(.mastered, word: word, store: notebook.store)
                     }.disabled(mastered || session.saving)
                     Button(focused ? "已加入重点" : "加入重点复习") {
-                        session.mark(.focus, word: word, store: notebook.store)
+                        session.mark(.focus, word: word, store: notebook.store, entry: result?.notebookEntry)
                     }.disabled(focused || session.saving)
                 }
                 Button(session.preview ? "收起讲解" : "AI 讲解") { session.preview.toggle() }

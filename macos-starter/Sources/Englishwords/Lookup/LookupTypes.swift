@@ -1,4 +1,5 @@
 import AppKit
+import NaturalLanguage
 
 enum LookupTrigger: String, Sendable {
     case hotkey
@@ -78,14 +79,21 @@ struct LookupContext: Sendable {
 
     static func sentence(in text: String, selection: NSRange,
                          beginsAtBoundary: Bool = true, endsAtBoundary: Bool = true) -> LookupContext? {
-        guard let slice = Range(selection, in: text) else { return nil }
-        let stops: Set<Character> = [".", "!", "?", "。", "！", "？", "\n"]
-        let before = text[..<slice.lowerBound].lastIndex { stops.contains($0) }
-        let after = text[slice.upperBound...].firstIndex { stops.contains($0) }
-        guard before != nil || beginsAtBoundary, after != nil || endsAtBoundary else { return nil }
-        var start = before.map { text.index(after: $0) } ?? text.startIndex
+        guard selection.length > 0, let slice = Range(selection, in: text) else { return nil }
+        // 只在当前行分句。保留 Mr.、p.m. 和小数中的点，并沿用 AX 截取窗口的边界保护。
+        let lineStart = text[..<slice.lowerBound].lastIndex(where: \.isNewline).map { text.index(after: $0) } ?? text.startIndex
+        let lineEnd = text[slice.upperBound...].firstIndex(where: \.isNewline) ?? text.endIndex
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.setLanguage(.english)
+        tokenizer.string = text
+        let token = tokenizer.tokenRange(at: slice.lowerBound)
+        var start = max(lineStart, token.lowerBound)
+        var end = min(lineEnd, token.upperBound)
         while start < slice.lowerBound && text[start].isWhitespace { start = text.index(after: start) }
-        let end = after.map { text.index(after: $0) } ?? text.endIndex
+        while end > slice.upperBound && text[text.index(before: end)].isWhitespace { end = text.index(before: end) }
+        guard start <= slice.lowerBound, end >= slice.upperBound,
+              beginsAtBoundary || start > text.startIndex,
+              endsAtBoundary || end < text.endIndex || ".!?。！？".contains(text[text.index(before: end)]) else { return nil }
         let sentence = String(text[start..<end])
         let offset = text[start..<slice.lowerBound].utf16.count
         let context = LookupContext(sentence: sentence, range: NSRange(location: offset, length: selection.length))
@@ -160,9 +168,17 @@ struct LookupResult {
     var phrase: String? { title == phraseMatch?.canonical ? nil : phraseMatch?.display }
     var phraseMatch: PhraseMatch? = nil
 
+    var notebookEntry: Entry? {
+        guard let word = notebookWord else { return nil }
+        return Entry(word: word, phonetic: phonetic, translation: body, dictionary: source)
+    }
+
     var notebookWord: String? {
         guard kind == .word else { return nil }
         if let phraseMatch, title == phraseMatch.canonical { return title }
+        // 已命中的缩写不能再当所有格剥去 's。其他词仍沿用原来的大小写和撇号规范。
+        let headword = title.lowercased()
+        if headword.hasSuffix("'s") || headword.hasSuffix("’s") { return headword }
         let word = TextFilter.normalizeWord(title.isEmpty ? input : title)
         return word.isEmpty ? nil : word
     }

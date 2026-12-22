@@ -33,7 +33,7 @@ enum TranslationError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .emptyText:             return "没有可翻译的内容。"
-        case .languageUnavailable:   return "这台 Mac 不支持英译中本地翻译。"
+        case .languageUnavailable:   return "Apple 本地翻译不支持当前语言组合。"
         case .languagePackRequired:  return "需要先下载语言包：设置 → 翻译 → 准备语言包。"
         case .onlineDisabled:        return "未启用联网翻译。请前往「设置 → 翻译」开启并配置服务。"
         case .configurationMissing:  return "联网翻译未配置完整的服务地址、模型或密钥。"

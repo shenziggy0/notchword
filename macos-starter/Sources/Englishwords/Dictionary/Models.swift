@@ -12,7 +12,7 @@ struct Segment: Hashable {
 }
 
 /// 一条词典释义。
-struct Entry {
+struct Entry: Codable, Sendable {
     let word: String
     var phonetic: String = ""
     var pos: String = ""

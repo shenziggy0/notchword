@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 enum PrefKey {
     static let hoverEnabled      = "trigger.pointerLookupEnabled"
@@ -123,10 +124,16 @@ final class Preferences: ObservableObject {
         didSet { persist(sawOnboarding, "firstRun.sawOnboarding", oldValue) }
     }
 
+    // 主线程同步通知。独立偏好域不共享订阅，普通搜索窗使用默认偏好域。
+    static let standardDictionaryChanges = PassthroughSubject<Void, Never>()
+    let dictionaryChanges: PassthroughSubject<Void, Never>
+    private(set) var dictionaryRevision: UInt64 = 0
     var dictionarySources: [DictionarySource] = DictionarySource.defaults {
         didSet {
             guard dictionarySources != oldValue, let encoded = try? JSONEncoder().encode(dictionarySources) else { return }
+            dictionaryRevision &+= 1
             defaults.set(encoded, forKey: PrefKey.dictionarySources)
+            dictionaryChanges.send()
             objectWillChange.send()
             onChange?()
         }
@@ -138,6 +145,7 @@ final class Preferences: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        dictionaryChanges = defaults === UserDefaults.standard ? Self.standardDictionaryChanges : PassthroughSubject()
         defaults.register(defaults: [
             PrefKey.hoverEnabled: true,
             PrefKey.selectionEnabled: true,

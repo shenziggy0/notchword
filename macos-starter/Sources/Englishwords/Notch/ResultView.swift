@@ -330,7 +330,10 @@ struct ResultView: View {
                 Text(verbatim: phrase.text).font(.headline).foregroundStyle(Lexicon.link)
                 pronunciationButton(phrase.text)
                 Spacer(minLength: 0)
-                if let notebook { NotebookStar(model: notebook, word: phrase.canonical) }
+                if let notebook {
+                    NotebookStar(model: notebook, word: phrase.canonical,
+                                 entry: Entry(word: phrase.canonical, translation: phrase.gloss, dictionary: "内置短语"))
+                }
             }
             if phrase.text.lowercased() != phrase.canonical {
                 Text("原形 \(phrase.canonical)").font(.callout).foregroundStyle(Lexicon.secondary)
@@ -442,7 +445,7 @@ struct ResultView: View {
                 if let word = pronunciationWord { pronunciationButton(word) }
                 Spacer(minLength: 0)
                 if state.request.trigger != .example, let notebook, let word = result.notebookWord {
-                    NotebookStar(model: notebook, word: word)
+                    NotebookStar(model: notebook, word: word, entry: result.notebookEntry)
                         .accessibilityFocused($accessibilityFocus, equals: .favorite)
                 }
             }

@@ -29,6 +29,8 @@ struct NotebookBackup: Codable, Sendable {
     let lookups: [Lookup]
     let examples: [Example]
     let reviews: [Review]
+    // 旧 JSON 没有这个字段，恢复后继续用内置词典回查。
+    let definitions: [Entry]?
 
     var summary: String {
         "收藏 \(favorites.count) 项、原句 \(examples.count) 条、查词 \(lookups.count) 次、复习进度 \(reviews.count) 项"
@@ -65,6 +67,12 @@ struct NotebookBackup: Codable, Sendable {
               reviews.allSatisfy({ valid($0.word) && (0...4).contains($0.level) && (0...1).contains($0.focused)
                   && (dates.contains($0.dueAt) || ($0.dueAt == -1 && $0.focused == 0)) })
         else { throw BackupError.invalid }
+        if let definitions {
+            let words = saved.union(reviews.map(\.word))
+            guard Set(definitions.map(\.word)).count == definitions.count,
+                  definitions.allSatisfy({ words.contains($0.word) && valid($0.translation)
+                      && valid($0.dictionary) && !$0.phonetic.contains("\0") }) else { throw BackupError.invalid }
+        }
         for item in examples {
             guard saved.contains(item.word), valid(item.sentence), valid(item.meaning), dates.contains(item.savedAt),
                   item.start >= 0, item.length > 0, item.length <= 800, item.start <= 800 - item.length
@@ -131,7 +139,7 @@ extension NotebookStore {
                 let rollback = old.isEmpty ? nil : self.url.deletingLastPathComponent()
                     .appendingPathComponent("Englishwords-before-restore-\(UUID()).json")
                 if let rollback { try old.write(to: rollback) }
-                try Self.check(sqlite3_exec(db, "DELETE FROM favorites; DELETE FROM lookups; DELETE FROM reviews",
+                try Self.check(sqlite3_exec(db, "DELETE FROM study_entries; DELETE FROM favorites; DELETE FROM lookups; DELETE FROM reviews",
                                             nil, nil, nil), db)
                 try Self.insert(db, backup)
                 try Self.check(sqlite3_exec(db, "COMMIT", nil, nil, nil), db)
@@ -163,11 +171,18 @@ extension NotebookStore {
             NotebookBackup.Review(word: text($0, 0), level: Int(sqlite3_column_int($0, 1)),
                                   focused: Int(sqlite3_column_int($0, 2)), dueAt: sqlite3_column_int64($0, 3))
         }
+        let definitions = try rows(db, """
+            SELECT word, meaning, source, phonetic FROM study_entries
+            WHERE word IN (SELECT word FROM favorites UNION SELECT word FROM reviews)
+            """, read: definitionRow)
         return NotebookBackup(format: "Englishwords", version: 1, favorites: favorites, lookups: lookups,
-                              examples: examples, reviews: reviews)
+                              examples: examples, reviews: reviews, definitions: definitions)
     }
 
     private static func insert(_ db: OpaquePointer, _ backup: NotebookBackup) throws {
+        for entry in backup.definitions ?? [] {
+            try saveDefinition(db, word: entry.word, entry: entry)
+        }
         for f in backup.favorites {
             try execute(db, "INSERT INTO favorites VALUES (?,?)") {
                 try bind(f.word, at: 1, to: $0)

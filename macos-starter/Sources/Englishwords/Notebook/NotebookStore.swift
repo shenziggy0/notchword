@@ -53,12 +53,18 @@ final class NotebookStore: @unchecked Sendable {
         }
     }
 
-    func setFavorite(word: String, on: Bool) async throws {
-        try await perform { db in
+    func setFavorite(word: String, on: Bool, entry: Entry? = nil) async throws {
+        try await write { db in
             let sql = on
                 ? "INSERT OR IGNORE INTO favorites(word, created_at) VALUES (?, unixepoch())"
                 : "DELETE FROM favorites WHERE word = ?"
             try Self.execute(db, sql) { stmt in try Self.bind(word, at: 1, to: stmt) }
+            if on, let entry { try Self.saveDefinition(db, word: word, entry: entry) }
+            if !on {
+                try Self.execute(db, "DELETE FROM study_entries WHERE word = ?1 AND NOT EXISTS (SELECT 1 FROM reviews WHERE word = ?1)") {
+                    try Self.bind(word, at: 1, to: $0)
+                }
+            }
         }
     }
 
@@ -229,6 +235,42 @@ final class NotebookStore: @unchecked Sendable {
         }
     }
 
+    func write<T: Sendable>(_ operation: @escaping @Sendable (OpaquePointer) throws -> T) async throws -> T {
+        try await perform { db in
+            try Self.check(sqlite3_exec(db, "BEGIN IMMEDIATE", nil, nil, nil), db)
+            do {
+                let value = try operation(db)
+                try Self.check(sqlite3_exec(db, "COMMIT", nil, nil, nil), db)
+                return value
+            } catch {
+                sqlite3_exec(db, "ROLLBACK", nil, nil, nil)
+                throw error
+            }
+        }
+    }
+
+    /// 只在主动收藏或加入复习时固定释义。切换词典或移除导入文件不改变已保存的卡片。
+    static func saveDefinition(_ db: OpaquePointer, word: String, entry: Entry, replace: Bool = true) throws {
+        let sql = replace ? "INSERT OR REPLACE" : "INSERT OR IGNORE"
+        try execute(db, sql + " INTO study_entries(word, meaning, source, phonetic) VALUES (?, ?, ?, ?)") {
+            try bind(word, at: 1, to: $0)
+            try bind(entry.translation, at: 2, to: $0)
+            try bind(entry.dictionary, at: 3, to: $0)
+            try bind(entry.phonetic, at: 4, to: $0)
+        }
+    }
+
+    static func definitionRow(_ stmt: OpaquePointer) -> Entry {
+        Entry(word: text(stmt, 0), phonetic: text(stmt, 3), translation: text(stmt, 1), dictionary: text(stmt, 2))
+    }
+
+    func definition(for word: String) async throws -> Entry? {
+        try await perform { db in
+            try Self.rows(db, "SELECT word, meaning, source, phonetic FROM study_entries WHERE word = ?",
+                          bind: { try Self.bind(word, at: 1, to: $0) }, read: Self.definitionRow).first
+        }
+    }
+
     private func open() throws -> OpaquePointer {
         if let database { return database }
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -294,6 +336,12 @@ final class NotebookStore: @unchecked Sendable {
                 """
                 try Self.check(sqlite3_exec(handle, migration, nil, nil, nil), handle)
             }
+            // 独立表不改变旧版 3 的表结构，兼容原笔记本。
+            try Self.check(sqlite3_exec(handle, """
+                CREATE TABLE IF NOT EXISTS study_entries (
+                    word TEXT PRIMARY KEY, meaning TEXT NOT NULL, source TEXT NOT NULL, phonetic TEXT NOT NULL
+                ) WITHOUT ROWID
+                """, nil, nil, nil), handle)
             try Self.check(sqlite3_exec(handle, "COMMIT", nil, nil, nil), handle)
             database = handle
             return handle

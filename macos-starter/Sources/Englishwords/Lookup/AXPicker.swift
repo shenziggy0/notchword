@@ -19,18 +19,25 @@ enum AXPicker {
     /// 不同应用暴露选区的方式不一样：有的给 `AXSelectedText`，有的只给
     /// `AXSelectedTextRange` + `AXStringForRange`，还有的把选区挂在父节点上。
     /// 这里逐级兜底，避免「明明选中了却读不到」。
-    static func selectedText() -> String? {
+    static func selectedText(passive: Bool = false) -> String? {
         guard Permissions.isAccessibilityTrusted, let focused = focusedElement() else { return nil }
 
-        if let text = selectionText(of: focused) { return text }
-
         var element: AXUIElement? = focused
-        for _ in 0..<3 {
-            guard let current = element, let parent = parent(of: current) else { break }
-            if let text = selectionText(of: parent) { return text }
-            element = parent
+        for _ in 0..<4 {
+            guard let current = element else { break }
+            if let raw = rawSelectionText(of: current) {
+                // 已取得选区但被策略拒绝时，不再从父节点查找可能已裁剪的副本。
+                return selectionValue(raw, passive: passive)
+            }
+            element = parent(of: current)
         }
         return nil
+    }
+
+    static func selectionValue(_ raw: String, passive: Bool) -> String? {
+        if passive && raw.contains(where: \.isNewline) { return nil }
+        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return text.isEmpty ? nil : text
     }
 
     static func selectedContext(matching word: String) -> LookupContext? {
@@ -61,14 +68,12 @@ enum AXPicker {
         return (value as? NSNumber)?.intValue
     }
 
-    private static func selectionText(of element: AXUIElement) -> String? {
-        if let text = stringAttribute(element, "AXSelectedText")?
-            .trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+    private static func rawSelectionText(of element: AXUIElement) -> String? {
+        if let text = stringAttribute(element, "AXSelectedText"), !text.isEmpty {
             return text
         }
         if let range = selectedRange(of: element), range.length > 0,
-           let text = string(for: range, in: element)?
-            .trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+           let text = string(for: range, in: element), !text.isEmpty {
             return text
         }
         return nil
@@ -140,8 +145,8 @@ enum AXPicker {
         }
 
         // 元素本身就是一小段文本（按钮标题、链接文字等）时直接使用
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmed.count <= 48, !trimmed.contains("\n"), TextFilter.isSingleWord(trimmed) {
+        if let trimmed = selectionValue(text, passive: passive),
+           trimmed.count <= 48, TextFilter.isSingleWord(trimmed) {
             return (trimmed, nil)
         }
         return nil

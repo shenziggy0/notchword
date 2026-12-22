@@ -49,6 +49,11 @@ enum TextFilter {
     static let maxSentenceLength = 300
     static let maxPassiveLength = 300
 
+    /// 索引、前缀和精确查询统一使用小写 NFC，原词头和用户输入另行保留。
+    static func dictionaryKey(_ text: String) -> String {
+        text.lowercased().precomposedStringWithCanonicalMapping
+    }
+
     private static let wordScalars = CharacterSet.letters
         .union(CharacterSet.nonBaseCharacters)
         .union(CharacterSet(charactersIn: "-'’"))
@@ -128,9 +133,7 @@ enum TextFilter {
         return core.unicodeScalars.allSatisfy { wordScalars.contains($0) }
     }
 
-    /// 只做「单词」规范化：小写、去掉所有格、去掉两端标点。
-    /// 句子不要走这里。
-    static func normalizeWord(_ raw: String) -> String {
+    private static func bestWordToken(_ raw: String) -> String {
         var best = ""
         var current = ""
 
@@ -147,8 +150,13 @@ enum TextFilter {
             }
         }
         consider(current)
+        return best
+    }
 
-        var word = best.lowercased()
+    /// 只做「单词」规范化：小写、去掉所有格、去掉两端标点。
+    /// 句子不要走这里。
+    static func normalizeWord(_ raw: String) -> String {
+        var word = bestWordToken(raw).lowercased()
         for suffix in ["'s", "’s"] where word.hasSuffix(suffix) {
             word.removeLast(suffix.count)
         }
@@ -157,14 +165,42 @@ enum TextFilter {
         return word.replacingOccurrences(of: "’", with: "'")
     }
 
-    // MARK: - 私有
+    /// 词典查询键：保留词头里的特殊撇号，先查原写法及另一种撇号，再回退普通所有格规范化。
+    static func wordLookupKeys(_ raw: String) -> [String] {
+        var keys: [String] = []
 
-    private static func containsLatinLetter(_ text: String) -> Bool {
-        text.unicodeScalars.contains { (0x41...0x5A).contains($0.value) || (0x61...0x7A).contains($0.value) }
+        func append(_ key: String) {
+            var trimmed = key
+            while trimmed.hasPrefix("'") || trimmed.hasPrefix("’") || trimmed.hasPrefix("-") { trimmed.removeFirst() }
+            while trimmed.hasSuffix("'") || trimmed.hasSuffix("’") || trimmed.hasSuffix("-") { trimmed.removeLast() }
+            guard !trimmed.isEmpty, containsLatinLetter(trimmed), !keys.contains(trimmed) else { return }
+            keys.append(trimmed)
+        }
+
+        let token = bestWordToken(raw).lowercased()
+        if !token.isEmpty {
+            append(token)
+            if token.contains("’") {
+                append(token.replacingOccurrences(of: "’", with: "'"))
+            } else if token.contains("'") {
+                append(token.replacingOccurrences(of: "'", with: "’"))
+            }
+        }
+        append(normalizeWord(raw))
+        return keys
+    }
+
+    /// 只在识别时做规范分解，让 á 和 a + 组合重音走同一路径。原文和 UTF-16 位置保持不变。
+    static func containsLatinLetter(_ text: some StringProtocol) -> Bool {
+        func isBasicLatin(_ scalar: Unicode.Scalar) -> Bool {
+            (0x41...0x5A).contains(scalar.value) || (0x61...0x7A).contains(scalar.value)
+        }
+        if text.unicodeScalars.contains(where: isBasicLatin) { return true }
+        return String(text).decomposedStringWithCanonicalMapping.unicodeScalars.contains(where: isBasicLatin)
     }
 
     /// 中日韩文字、假名、注音符号：当前只做英译中，遇到就不处理。
-    private static func containsUnsupportedScript(_ text: String) -> Bool {
+    static func containsUnsupportedScript(_ text: some StringProtocol) -> Bool {
         text.unicodeScalars.contains { scalar in
             // 跳过 U+3000...U+303F（CJK 标点区），「」《》等标点不应阻断取词
             (0x2E80...0x2FFF).contains(scalar.value)
