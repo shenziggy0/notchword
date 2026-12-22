@@ -5,6 +5,29 @@
 格式依据 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] - 2026-12-22
+
+本次仅更新 **macOS**。Windows 用户请继续使用 [v1.0.1](https://github.com/shenziggy0/notchword/releases/tag/v1.0.1)。
+
+### 新增
+
+- 按 `⌥⇧D` 打开「查词与翻译…」，输入 `look f` 可选择 `look forward to`。短语按启用顺序查询内置、StarDict 和系统词典，显示来源。未收录的短语可用 Apple 本地翻译生成词卡。
+- 点击「文章」或粘贴多行、超过 300 字符的英文，可编辑原文并逐段对照翻译。文章只使用已安装的 Apple 语言包，支持取消、继续和重试失败段。替换文章前会提示，关闭窗口后不保留文章。
+- 收藏和加入重点复习时保存当时的释义与来源。新版本可以恢复旧备份。旧客户端和 Windows 重新导出时可能丢失新增的释义字段，换机前请保留原始备份。
+
+### 修复
+
+- 单词和短语候选遵循词典优先级，保留拼写纠错和词形排序。调整顺序、启停或移除词典时会刷新候选，避免误提交旧选项。
+- 修复数字、重音字母、撇号缩写和长组合字符的查询差异，以及缩写收藏与原词混淆的问题。
+- 修复称谓、缩写、小数导致的原句截断，保留长文分片边界的连续数字和空白。
+- 自动划词忽略含换行的选区，包括只在首尾出现换行的文本，避免进入普通翻译的联网降级流程。
+
+### 下载与安装
+
+- 支持 macOS 15 及以上的 Apple 芯片和 Intel Mac。下载 `Englishwords-1.1.0-universal.dmg` 或 `Englishwords-1.1.0-universal.pkg`，两者使用同一安装器，均附带 SHA-256 校验文件。
+- 安装包采用临时签名，未经 Apple 公证。安装前请退出旧版，建议先备份笔记本。安装后首次启动会重置应用的隐私权限，请按需重新授权。
+- 自有代码继续适用非商业使用许可，第三方组件和素材保留各自许可。
+
 ## [1.0.1] - 2026-12-20
 
 ### Added
@@ -231,7 +254,10 @@ macOS 应用首次发布。
 - 修复取词、翻译取消与密钥保存缺陷
 - 修正自动化权限状态码类型，消除 `AXPicker.describe` 中 bounds 命名歧义
 
-[Unreleased]: https://github.com/shenziggy0/notchword/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/shenziggy0/notchword/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/shenziggy0/notchword/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/shenziggy0/notchword/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/shenziggy0/notchword/compare/v0.9.1...v1.0.0
 [0.9.1]: https://github.com/shenziggy0/notchword/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/shenziggy0/notchword/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/shenziggy0/notchword/compare/v0.7.1...v0.8.0
