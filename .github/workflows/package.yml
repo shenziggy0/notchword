@@ -126,6 +126,10 @@ jobs:
         working-directory: macos-starter
         run: bash ./test.sh
 
+      - name: Run Data Script Tests
+        working-directory: macos-starter
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
+
       - name: Build Universal App
         working-directory: macos-starter
         env:

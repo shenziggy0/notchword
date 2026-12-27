@@ -5,11 +5,11 @@
 
 | 项 | 值 |
 |---|---|
-| 文档版本 | v1.1（第 14 节补全功能归属与里程碑范围） |
-| 日期 | 2026-11-04 |
+| 文档版本 | v1.2（补正本项目当前实现与数据规模；§1–§12 仍保留 Dipword 0.8.3 参照分析） |
+| 日期 | 2026-11-04（2026-12-28 按 v1.1.0 核对） |
 | 参照产物 SHA-256 | `10a41b0fd25a1a1d0ff0d64888ad774e92965f955242ffd71742b21b1532d40b` |
 | 参照版本 | Dipword 0.8.3 (build 92) |
-| 目标平台 | macOS 15.0+ (Sequoia)，Universal (arm64 + x86_64) |
+| 目标平台 | macOS 15.0+（Universal：arm64 + x86_64）与 Windows x64（.NET 8） |
 
 **证据分级**（全文遵守）：
 
@@ -175,13 +175,14 @@ CREATE TABLE forms (
 ) WITHOUT ROWID;
 ```
 
-**规模**：`words` 57,426 行；`forms` 32,629 行。
+**规模（Dipword 0.8.3 参照）**：`words` 57,426 行；`forms` 32,629 行。
 
 `tag` 取值集合：`zk gk cet4 cet6 ky toefl ielts gre`，可组合（如 `cet6 ky toefl ielts gre`）。
 
-`frq` 分布：1 – 50,000，56,992 行有值（占 99.2%）。
+`frq` 分布（参照）：1 – 50,000，56,992 行有值（占 99.2%）。
 
-> **建议** `[设计]`：给 `words(frq)` 和 `forms(lemma)` 建索引，支持"按词频排序"和"反查原形下所有变体"。
+> **本项目当前随包数据**（2026-12-28 实测 `macos-starter/Sources/Englishwords/Resources/dictionary.sqlite`，51,671,040 B，macOS 与 Windows 共用）：
+> `words` **401,613** 行（其中 `frq > 0` 共 42,231 行，范围 1–47,062）、`forms` **51,985** 行、`form_readings` **30,115** 行、`zh_glosses` **712,421** 行、`phrases` **3,400** 行、`phrase_forms` **13,386** 行。重建与校验见 `macos-starter/data/SOURCES.md`。
 
 ### 5.2 词素库 `wordparts.sqlite` `[观测]`
 
@@ -202,7 +203,11 @@ CREATE TABLE words (
 ) WITHOUT ROWID;
 ```
 
-**规模**：`parts` 13,515（root 13,096 / suffix 274 / prefix 145）；`words` 23,525；`meta` 5 行。
+**规模（Dipword 0.8.3 参照）**：`parts` 13,515（root 13,096 / suffix 274 / prefix 145）；`words` 23,525；`meta` 5 行。
+
+> **本项目当前随包数据**（2026-12-28 实测 `macos-starter/Sources/Englishwords/Resources/wordparts.sqlite`，1,425,408 B，version `2026-11-24`）：
+> `parts` **4,550**（root 3,894 / suffix 414 / prefix 242）、`words` **7,757**（`manual=147 wiktionary=1832 ai=5778`）、`part_words` **17,852**、`meta` **12** 行；覆盖 `zk gk cet4 cet6 ky ielts toefl` 与小学补充目标共 **11,444** 词（含单纯词清单 3,698 词）。
+> 另有随包美式单词发音 `Pronunciations/` 共 **1,101** 条（详见 `macos-starter/data/SOURCES.md`）。
 
 **关键设计：`segments` 的紧凑编码**
 
@@ -795,67 +800,45 @@ enum PrefKey {
 
 ---
 
-## 13. 工程结构建议 `[设计]`
+## 13. 实际工程结构（2026-12-28 核对）
 
-```
+```text
 Englishwords/
-├── Package.swift 或 Englishwords.xcodeproj
-├── Sources/Englishwords/
-│   ├── App/
-│   │   ├── EnglishwordsApp.swift       @main
-│   │   ├── AppDelegate.swift           状态栏、启动流程
-│   │   ├── AppCore.swift               状态中枢 (ObservableObject)
-│   │   └── AppDataLocation.swift       路径与迁移
-│   ├── Notch/
-│   │   ├── NotchGeometry.swift         刘海尺寸探测/模拟
-│   │   ├── NotchShape.swift            自定义 Shape
-│   │   ├── NotchPanel.swift            NSPanel 子类
-│   │   ├── NotchPresenter.swift        展开/收起/自动隐藏
-│   │   └── NotchResultView.swift       结果渲染
-│   ├── Lookup/
-│   │   ├── LookupEngine.swift          入口编排
-│   │   ├── AXPicker.swift              AX 取词
-│   │   ├── HoverMonitor.swift          悬停与停留
-│   │   ├── SelectionMonitor.swift      划词
-│   │   ├── RegionPicker.swift          框选 + OCR
-│   │   └── TextFilter.swift            候选词过滤
-│   ├── Dictionary/
-│   │   ├── DictionaryLookup.swift      多源降级
-│   │   ├── BuiltinDictionary.swift     SQLite
-│   │   ├── MorphologyStore.swift       词素拆解
-│   │   ├── StarDictReader.swift
-│   │   └── SystemDictionaryBridge.swift
-│   ├── Translate/
-│   │   ├── TranslationProvider.swift   协议
-│   │   ├── AppleTranslate.swift        本地
-│   │   ├── OpenAICompatProvider.swift  兼容层（覆盖 8 家）
-│   │   ├── AnthropicProvider.swift
-│   │   └── TranslationCoordinator.swift 限流/缓存/超时
-│   ├── Subtitle/
-│   │   ├── BrowserBridge.swift         AppleScript + JS 注入
-│   │   ├── SiteScripts.swift           站点选择器表
-│   │   ├── SubtitleTracker.swift       轮询与状态
-│   │   ├── SentenceAligner.swift       断句 + 并查集对齐
-│   │   └── ScreenOCR.swift             ScreenCaptureKit + Vision
-│   ├── Settings/
-│   │   ├── Preferences.swift
-│   │   ├── SettingsWindow.swift
-│   │   └── PermissionCenter.swift
-│   └── Support/
-│       ├── HotKeyCenter.swift
-│       ├── SecretStore.swift           钥匙串
-│       └── EventLog.swift
-├── Resources/
-│   ├── dictionary.sqlite               ← 由 ECDICT 生成（MIT）
-│   └── wordparts.sqlite                ← 由公开词源数据生成（CC BY-SA）
-└── Tests/
+├── macos-starter/                      macOS 端（SwiftPM，macOS 15+，Universal）
+│   ├── Package.swift
+│   ├── build.sh / release.sh / test.sh
+│   ├── data/                           SOURCES.md、phrases.tsv、morphemes.tsv、wordparts.tsv、simplex.txt 等
+│   ├── scripts/                        build_dictionary.py、build_wordparts.py、draft_morphology.py、tests/
+│   ├── Sources/Englishwords/
+│   │   ├── main.swift / PreviewRenderer.swift
+│   │   ├── App/                        AppDelegate、AppResources、ReleaseUpdateMenu
+│   │   ├── Capture/                    RegionPicker、ScreenText
+│   │   ├── Dictionary/                 DictionaryStore、Models、StarDictStore、SystemDictionaryBridge
+│   │   ├── Lookup/                     AXPicker、HoverMonitor、LookupCoordinator、ManualSearch*、PhraseQuery、Selection*、TextFilter
+│   │   ├── Notch/                      NotchGeometry、PanelController、ResultView、StudyControls、SubtitleView
+│   │   ├── Notebook/                   FavoriteWordbook、NotebookBackup、NotebookReview、NotebookStore、NotebookWindow
+│   │   ├── Onboarding/                 OnboardingWindow
+│   │   ├── Settings/                   HotKeyRecorder、HotKeySpec、Preferences、SettingsWindow
+│   │   ├── Subtitle/                   BrowserBridge、SentenceMerger、SubtitleAligner、SubtitleTracker
+│   │   ├── Support/                    Diagnostics、FileLog、HotKey、LexiconStyle、Permissions、PronunciationAudio、ReleaseUpdates、SQLite、SecretStore、Speaker
+│   │   ├── Translate/                  AnthropicProvider、AppleTranslate、Article*、OnlineMessage、OpenAICompatProvider、ProviderPresets、Translation*
+│   │   └── Resources/                  dictionary.sqlite、wordparts.sqlite、Pronunciations/、subtitle.js、lucide.ttf、THIRD-PARTY-NOTICES.md
+│   └── Tests/EnglishwordsTests/
+├── windows-starter/                    Windows x64 端（.NET 8）
+│   ├── Englishwords.sln / build.ps1
+│   ├── src/
+│   │   ├── Englishwords.Core/          Audio、Config、Dictionary、Lookup、Notebook、ReleaseUpdates、Translate
+│   │   └── Englishwords.Win/           App*、Interop/（DPAPI、HotKey、Pronunciation、Selection、OCR）、Views/（ManualSearch、NotchPanel、Notebook、RegionPicker、Settings）
+│   └── tests/Englishwords.Core.Tests/
+├── tests/release-acceptance/           发布与安装器 GitHub Actions 验收脚本
+└── docs/                               ARCHITECTURE.md、design/、review/、acceptance/、images/
 ```
 
 ---
 
 ## 14. 里程碑
 
-| 阶段 | 交付物 | 验收标准 | 估时 | 状态（2026-11-22） |
+| 阶段 | 交付物 | 验收标准 | 估时 | 状态（2026-12-28） |
 |---|---|---|---|---|
 | **M0** | 数据准备 | `dictionary.sqlite` 可从 ECDICT 一键生成；词根表可构建 | 1 天 | 代码完成 |
 | **M1** | 取词 + 弹窗 | 热键 → 选中词 → 显示释义 | 2 天 | 代码完成 |
@@ -865,67 +848,67 @@ Englishwords/
 | **M5** | 翻译 | Apple 本地 + 1 个联网 provider | 2 天 | 代码完成 |
 | **M5.5** | 内置词根词缀词典 | 中考—托福约 1.1 万词全部判定为拆分或单纯词；见 [0003](design/0003-内置词根词缀词典.md) | 3–4 天 | 代码完成（待实机补验项见 0007） |
 | **M6** | 字幕 + 区域取词 | 字幕：原生轨 → 站点 → OCR 三级降级 + 双语对齐；区域取词：框选 → OCR → 查词 | 7 天 | 代码完成（真实站点与多屏待实机补验） |
-| **M7** | 设置/引导/笔记本/扩展 + 首个公开版本 | 见 14.2 的 M7 清单，全部完整可用；零付费方式对外发布（[0004](design/0004-M5.5至M7-macOS实施方案.md)） | 9 天 | 代码完成（正式签名与双版本升级待补验） |
+| **M7** | 设置/引导/笔记本/扩展 + 首个公开版本 | 见 14.2 的 M7 清单，全部完整可用；通过 GitHub Releases 发布（[0004](design/0004-M5.5至M7-macOS实施方案.md)） | 9 天 | 已发布（正式签名与双版本升级待补验） |
 | **M1—M7 统一验收** | 全部功能实机验收后对外发布 | 合并 0001 §6、[0003](design/0003-内置词根词缀词典.md) §6、[0004](design/0004-M5.5至M7-macOS实施方案.md) §6 逐条通过或记录问题 | 2 天 | 部分（自动化项已过，GUI/外部条件项待补验） |
-| **M8** | **商业化与授权（最后做）** | 三项 Pro：字幕 / 词根词缀 / 接入自己的 AI 翻译；无试用期；卡密兑换 + 一次性核销；免费用户只给演示预览 | 1–2 周（服务端只做核销） | ⬜ |
 
 **M1 + M2 约一周就能有能用的东西**，字幕留到最后。
 
 > 「代码完成」指功能已实现、单元测试通过，**不等于实机验收通过**。
 > 2026-11-04 决定：不做分阶段验收，M1—M7 全部实现后**统一验收**；实施任务拆分见
-> [0005 实施任务书](design/0005-M5.5至M7实施任务书.md)。代价是底座问题会晚暴露，统一验收时需按模块分别定位。
+> [0005 实施任务书](design/0005-M5.5至M7实施任务书.md)。
 > 2026-11-22 起：自动化可验证项（Python/Swift 单测、双架构构建、随包自检、签名验证）已通过；
 > 需 GUI 交互或外部条件的项在 [0006](design/0006-完整功能收尾与缺陷修复方案.md) §6 与
 > [0007](design/0007-词素终审落盘与实机验收收尾方案.md) §6 中如实标注为待补验。
-
-**规则：M8 不新增任何用户功能**，只给已有功能加授权判断、付费墙和兑换流程。
-因此 M8 要锁定或预览的每一项能力，必须在 M7 结束前已经存在（见 14.1 「Pro」列）。
+> 本项目**不计划商业化**（原 M8 / 0002 方案已于 2026-12-28 移除），全部功能开放使用，自有代码自 v0.9.1 起采用非商业使用许可（见 [LICENSE](../LICENSE)）。
 
 ### 14.1 功能清单与归属
 
-本表是**功能范围的唯一定义**：每项都有归属里程碑和免费 / Pro 归类，与
-[0002](design/0002-商业化与授权实施方案.md) 第 1.2 节的能力矩阵一致。新增功能先改本表。
+本表记录项目当前全部功能的归属阶段与状态。新增功能先改本表。
 
-| 分组 | 功能 | 里程碑 | 免费 / Pro | 状态 |
-|---|---|---|---|---|
-| **取词入口** | 快捷键查词 `⌥D`（词典优先） | M1 | 免费 | ✅ 代码完成 |
-| | 快捷键翻译 `⌥T`（直接翻译选中内容） | M5 | 免费 | ✅ 代码完成 |
-| | 悬停取词（停留约 0.35s 出结果） | M4 | 免费 | ✅ 代码完成 |
-| | 划词取词（被动只读 AX；读不到时用 `⌥D`/`⌥T` 安全模拟 ⌘C 并还原剪贴板） | M4 | 免费 | ✅ 代码完成 |
-| | 区域取词（框选屏幕区域 → Vision OCR → 查词/翻译） | **M6** | 免费 | ✅ 代码完成（多屏待实机补验） |
-| | 字幕查询（浏览器视频字幕取词） | M6 | **Pro** | ✅ 代码完成（真实站点待补验） |
-| | 候选过滤（URL/邮箱/代码不触发）、去重、节流、按应用排除 | M4（应用排除规则 UI 在 M7） | 免费 | ✅ 代码完成 |
-| **词典** | 内置词库（ECDICT 裁剪，约 4.3 万词）+ 屈折还原 | M0—M2 | 免费 | ✅ 代码完成 |
-| | macOS 系统词典回落 | M2 | 免费 | ✅ 代码完成 |
-| | 导入 StarDict 词典 | **M7** | 免费 | ✅ 代码完成 |
-| | 词典启用 / 停用与排序 | **M7** | 免费 | ✅ 代码完成 |
-| **词根词缀** | 词素拆解 + 词源 + 三色渲染 | M2 | **Pro** | ✅ 代码完成（7,757 词拆分，11,444 目标全覆盖） |
-| | 词素数据覆盖中考—托福约 1.1 万词（[0003](design/0003-内置词根词缀词典.md)） | **M5.5** | **Pro** | ✅ 代码完成 |
-| **翻译** | Apple 本地翻译（含语言包准备入口） | M5 | 免费 | ✅ 代码完成 |
-| | 联网翻译：单个 OpenAI 兼容端点（手填 URL / 模型 / 密钥） | M5 | **Pro** | ✅ 代码完成 |
-| | 联网翻译：服务预设列表（OpenAI、DeepSeek、Moonshot、SiliconFlow、DashScope、MiniMax、Gemini 兼容层）+ 拉取模型列表（剥离 `<think>` 已在 M5 实现） | **M7** | **Pro** | ✅ 代码完成 |
-| | 联网翻译：Anthropic 原生协议 | **M7** | **Pro** | ✅ 代码完成 |
-| | 翻译缓存、取消过期请求、超时 | M5 | 免费 | ✅ 代码完成 |
-| **刘海面板** | 紧凑态、悬停展开、离开收起、Esc 关闭、不抢焦点 | M3 | 免费 | ✅ 代码完成 |
-| | 无刘海屏 / 外接屏模拟刘海 | M3 | 免费 | ✅ 代码完成（待实机） |
-| | 朗读（AVSpeech） | M2 | 免费 | ✅ 代码完成 |
-| | 面板收藏星标 | **M7** | 免费 | ⬜（面板未提供星标，收藏在笔记本窗口内完成） |
-| | 展开触觉反馈 | **M7** | 免费 | ✅ 代码完成 |
-| **笔记本** | 收藏单词 | M7 | 免费 | ✅ 代码完成 |
-| | 查询历史 | M7 | 免费 | ✅ 代码完成 |
-| | 使用统计 | M7 | 免费 | ✅ 代码完成 |
-| **设置与系统** | 菜单栏常驻、无 Dock 图标 | M1 | 免费 | ✅ 代码完成 |
-| | 设置窗口（开关、时长、翻译与密钥） | M5 | 免费 | ✅ 代码完成（最小版） |
-| | 完整分页设置（通用 / 词典 / 翻译 / 字幕 / 朗读 / 应用规则 / 关于） | **M7** | 免费 | ✅ 代码完成 |
-| | 热键自定义录制 | **M7** | 免费 | ✅ 代码完成 |
-| | 开机启动 | **M7** | 免费 | ✅ 代码完成（`SMAppService`） |
-| | 首次运行引导 + 权限中心（辅助功能 / 屏幕录制 / Apple Events） | **M7** | 免费 | ✅ 代码完成 |
-| | 诊断导出（日志不含查询正文） | **M7** | 免费 | ✅ 代码完成 |
-| **发布** | 自签名证书（稳定签名身份）+ DMG + GitHub Releases；不做 Developer ID / 公证（[0004](design/0004-M5.5至M7-macOS实施方案.md)） | **M7** | — | ✅ 代码完成（本机为 ad-hoc，正式证书待补验） |
-| | Sparkle 自动更新 | **M7** | — | ✅ 代码完成（双版本升级链待实机验证） |
-| | 关于页预告「目前免费、正式版将收费」 | **M7** | — | 本期不做（0006 决定商业化暂缓，不做收费预告） |
-| **商业化** | 授权判断缝 `Entitlements.allows(_:)` | M8 | — | ✅ 已落地，调用点未接 |
-| | 卡密兑换、核销服务端、付费墙与三项预览 | M8 | — | ⬜ |
+| 分组 | 功能 | 里程碑 | 状态 |
+|---|---|---|---|
+| **取词入口** | 快捷键查词 `⌥D`（词典优先） | M1 | ✅ 已发布 |
+| | 快捷键翻译 `⌥T`（直接翻译选中内容） | M5 | ✅ 已发布 |
+| | 悬停取词（停留约 0.35s 出结果） | M4 | ✅ 已发布 |
+| | 划词取词（被动只读 AX；读不到时用 `⌥D`/`⌥T` 安全模拟 ⌘C 并还原剪贴板） | M4 | ✅ 已发布 |
+| | 区域取词（框选屏幕区域 → Vision OCR → 查词/翻译） | **M6** | ✅ 已发布（多屏待实机补验） |
+| | 字幕查询（浏览器视频字幕取词） | M6 | ✅ 代码完成（真实站点待补验） |
+| | 候选过滤（URL/邮箱/代码不触发）、去重、节流、按应用排除 | M4（应用排除规则 UI 在 M7） | ✅ 已发布 |
+| **词典** | 内置词库（ECDICT 全量，401,613 词）+ 屈折还原（51,985 条）+ 中文义项索引（712,421 条） | M0—M2 | ✅ 已发布（双端共用） |
+| | 离线短语库（3,400 短语 / 13,386 写法，支持变形匹配与原形收藏） | v1.0.0–v1.1.0 | ✅ 已发布（Mac 支持多词典与本地翻译兜底） |
+| | macOS 系统词典回落（目标中文且仅英文释义时用 Apple 本地补译） | M2 / v0.9.1 | ✅ 已发布 |
+| | 导入 StarDict 词典 | **M7** | ✅ 已发布 |
+| | 词典启用 / 停用与排序 | **M7** | ✅ 已发布 |
+| **词根词缀** | 词素拆解 + 词源 + 三色渲染 | M2 | ✅ 已发布（7,757 词拆分，11,444 目标全覆盖） |
+| | 词素数据覆盖中考—托福约 1.1 万词（[0003](design/0003-内置词根词缀词典.md)） | **M5.5** | ✅ 已发布 |
+| **翻译与讲解** | Apple 本地翻译（含语言包准备入口） | M5 | ✅ 已发布 |
+| | 文章对照翻译（Mac 本地 Apple 语言包，支持逐段、取消与重试） | v1.1.0 | ✅ 已发布（仅 macOS） |
+| | AI 讲解（先预览原文，确认后发往已配置联网服务） | v1.0.0 | ✅ 已发布 |
+| | 联网翻译：单个 OpenAI 兼容端点（手填 URL / 模型 / 密钥） | M5 | ✅ 已发布 |
+| | 联网翻译：服务预设列表（OpenAI、DeepSeek、Moonshot、SiliconFlow、DashScope、MiniMax、Gemini 兼容层）+ 拉取模型列表（剥离 `<think>` 已在 M5 实现） | **M7** | ✅ 已发布 |
+| | 联网翻译：Anthropic 原生协议 | **M7** | ✅ 已发布 |
+| | 翻译缓存、取消过期请求、超时 | M5 | ✅ 已发布 |
+| **搜索与发音** | 手动搜索单词 `⌥⇧D` / `Alt+Shift+D`（拼写纠错、模糊/前缀候选、Mac 中文搜词） | v0.9.0–v1.1.0 | ✅ 已发布 |
+| | 真人发音（随包 1,101 条美式录音 + Wikimedia Commons 按需缓存 + 多读音选择 + 系统语音回落） | v0.9.0 | ✅ 已发布 |
+| **刘海面板** | 紧凑态、悬停展开、离开收起、Esc 关闭、不抢焦点 | M3 | ✅ 已发布 |
+| | 无刘海屏 / 外接屏模拟刘海 | M3 | ✅ 代码完成（待实机） |
+| | 朗读（AVSpeech / 录音播放） | M2 | ✅ 已发布 |
+| | 面板收藏（连同原句收藏 / 收藏短语和原句） | **M7** / v1.0.0 | ✅ 已发布（`ResultView.swift` + 笔记本窗口） |
+| | 展开触觉反馈 | **M7** | ✅ 已发布 |
+| **笔记本** | 收藏单词与短语、原句挖空复习、重点复习与进度 | M7 / v1.0.0 | ✅ 已发布（Mac v1.1.0 起保存释义与来源快照） |
+| | 查询历史与使用统计 | M7 | ✅ 已发布 |
+| | 导出收藏 TXT 词书（不背单词格式）与跨平台 JSON 备份/恢复 | v0.9.1–v1.0.0 | ✅ 已发布 |
+| **Windows 端** | Windows x64 客户端（`Englishwords.Core` + `Englishwords.Win`，.NET 8，自包含 ZIP） | v0.6–v1.0.1 | ✅ 已发布（v1.0.1，待更多实机验收） |
+| **发布与更新** | GitHub Releases 自动检查更新（24 小时周期） | v0.6.2+ | ✅ 已发布 |
+| **设置与系统** | 菜单栏常驻、无 Dock 图标 | M1 | ✅ 已发布 |
+| | 设置窗口（开关、时长、翻译与密钥） | M5 | ✅ 已发布 |
+| | 完整分页设置（通用 / 词典 / 翻译 / 字幕 / 朗读 / 应用规则 / 关于） | **M7** | ✅ 已发布 |
+| | 热键自定义录制 | **M7** | ✅ 已发布 |
+| | 开机启动 | **M7** | ✅ 已发布（`SMAppService`） |
+| | 首次运行引导 + 权限中心（辅助功能 / 屏幕录制 / Apple Events） | **M7** | ✅ 已发布 |
+| | 诊断导出（日志不含查询正文） | **M7** | ✅ 已发布 |
+| **发布** | 临时签名 + DMG / PKG + GitHub Releases；不做 Developer ID / 公证（[0004](design/0004-M5.5至M7-macOS实施方案.md)） | **M7** | ✅ 已发布（正式证书与公证暂不做） |
+| | Sparkle 自动更新 | **M7** | ✅ 代码完成（双版本升级链待实机验证） |
 
 ### 14.2 各里程碑范围补充
 
@@ -933,10 +916,8 @@ Englishwords/
 
 - 区域取词与字幕 OCR 共用 ScreenCaptureKit + Vision 管线、共用屏幕录制权限，放在同一里程碑只建一次。
 - 字幕范围按第 10 节：原生字幕轨 → 七站点 DOM 直读 → 屏幕 OCR，双语断句对齐，上/下一句热键，查看时暂停视频。
-- 开工前先出设计文档 0004（第 10 节是参考产品分析，不是实施方案）。
-- 字幕入口预留 `allows(.subtitles)` 调用位置，但 M8 前恒为放行。
 
-**M7 设置 / 引导 / 笔记本 / 扩展 + 首个公开版本**（估时 4 天 → 9 天；词素数据已移至 M5.5；实施方案见 [0004](design/0004-M5.5至M7-macOS实施方案.md)）
+**M7 设置 / 引导 / 笔记本 / 扩展 + 首个公开版本**（实施方案见 [0004](design/0004-M5.5至M7-macOS实施方案.md)）
 
 | 子项 | 估时 |
 |---|---|
@@ -945,30 +926,18 @@ Englishwords/
 | 首次运行引导 + 权限中心 | 1 天 |
 | StarDict 导入 + 词典启用 / 排序 | 1.5 天 |
 | 翻译服务预设列表 + 模型列表 + Anthropic 协议 | 1 天 |
-| 自签名、Sparkle、关于页收费预告 → 发布首个公开版本（零付费，见 0004） | 1.5 天 |
+| 签名打包与 Sparkle 更新 → 发布公开版本 | 1.5 天 |
 
-**M8**：只做 [0002](design/0002-商业化与授权实施方案.md) 第 5.1 节列出的内容，不再承接功能缺口。
-
-### 14.3 明确不做（全部里程碑）
+### 14.3 明确不做
 
 | 功能 | 原因 |
 |---|---|
 | MDict（`.mdx`）导入 | 需自实现 LZO1X / RIPEMD128，成本高；StarDict 覆盖主要需求。如有需求另立里程碑 |
 | 多语种语言包 `DWDICT1` | 参考产品的私有格式，头部语义未确认（15.3 第 1 条） |
 | 传统机翻 API（DeepL、Azure、百度、有道、彩云、Google） | 各家专有协议，每家单独适配；AI 翻译已覆盖需求 |
-| `dipword://` 式 URL Scheme、更新日志窗口 | 非核心，首版不需要 |
-| Mac App Store 版本 | 见 [0002](design/0002-商业化与授权实施方案.md) 7.3 |
-
-商业授权排在 **M8**，等 M6/M7 全部完成后再接；详细设计见
-[0002 商业化与授权实施方案](design/0002-商业化与授权实施方案.md)。
-
-> 与参考产品的差异：Dipword 的 Pro 只有两项（词根词缀、自己的 AI 翻译），**字幕是免费的**；
-> 本项目把**字幕也划入 Pro**，并**取消试用期**（免费用户只得到演示预览）。
-> 售卖用**卡密**：发卡平台收款并自动发货，自建服务端只负责「一次性核销 + 绑定设备 + 签激活凭证」，
-> 不处理支付。「只能激活一次」本身要求一份全局记录，纯离线的卡密做不到，所以服务端不可省。
-> 分发方式只走官网 DMG，**不上架 Mac App Store**（审核指南 3.1.1 不允许引导站外购买/兑换，
-> 上架就必须改用 StoreKit，等于重做授权层）。
-> 首个公开版本**不预锁**这三项，收费开关到 M8 才生效；需在关于页与官网预告「目前免费、正式版将收费」。
+| `dipword://` 式 URL Scheme、更新日志窗口 | 非核心，不需要 |
+| Mac App Store 版本 | 不上架 App Store，仅通过 GitHub Releases 分发 DMG/PKG 与 Windows ZIP |
+| 商业化与付费授权（原 M8 / 0002） | 已放弃商业化计划，相关文档与预留代码已删除 |
 
 ---
 
@@ -976,12 +945,14 @@ Englishwords/
 
 ### 15.1 合规
 
-| 对象 | 许可 | 能否复用 |
+| 对象 | 许可 | 能否复用 / 本项目现状 |
 |---|---|---|
-| ECDICT 词库 | MIT | ✅ 可以，保留版权声明 |
-| 词根/语素数据 | CC BY-SA 4.0 | ✅ 可以，署名 + 同许可分发 |
-| DynamicNotchKit | MIT | ✅ 可以 |
-| Sparkle | MIT | ✅ 可以 |
+| 本项目自有代码（自 v0.9.1 起） | [非商业使用许可](../LICENSE) | 仅允许非商业学习、修改与二次开发；商用须书面许可 |
+| ECDICT 词库 | MIT | ✅ 本项目已采用，保留版权声明 |
+| 词根/语素数据 | CC BY-SA 4.0 | ✅ 本项目已整理，署名 + 同许可分发 |
+| 美式英语单词发音 | CC BY-SA 3.0 / 按单文件标示 | ✅ 本项目已采用（详见 `THIRD-PARTY-NOTICES.md`） |
+| DynamicNotchKit | MIT | 仅参照产品使用，本项目未引入该依赖 |
+| Sparkle | MIT | ✅ 本项目可选启用（`EW_ENABLE_SPARKLE=1`） |
 | **Dipword 本体** | 专有，EULA 禁止反编译/再分发 | ❌ 代码、UI、素材、图标都不可复制 |
 | 多语种语言包 | CC BY-SA 4.0 | ✅ 数据可用，但格式自定 |
 

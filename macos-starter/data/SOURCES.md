@@ -50,25 +50,14 @@ python3 scripts/build_wordparts.py \
 
 ## 3. 校验点
 
-`build_dictionary.py`
+约束已全部由代码与单测强制执行，此处不再复述明细：
 
-- 收录有中文释义且拼写合规的单个英文词。保留旧词头和屈折默认映射，并优先展示常用词候选。
-- 词头小写去重，重复时优先带标签、词频靠前的条目
-- `PRAGMA integrity_check` 必须为 `ok`
-- `forms.lemma` 必须全部能回到 `words`。独立义项和原形只解析一层，旧默认映射下另行显示新增独立义项。
-- 原数据未提供屈折时，仅对词库中可数证据明确、没有其他精确匹配的名词补充常规复数。
-- 压实后数据库必须小于 GitHub 单文件 100 MiB 的限制。
-- `zh_glosses` 的中文义项从现有译文生成，词头全部能回到 `words`
-- `phrases` 收录 3,000 至 5,000 个规范短语，校验拼写、来源、中文释义及模式。`phrase_forms` 的每个索引项都要能回到短语。运行 `python3 -m unittest discover -s scripts/tests -p test_phrase_index.py` 校验正式库与清单一致、所有规范写法均可直接查回，并确认走索引查找。
-- 词条数低于 10000 视为输入异常
+- 主词库与短语索引：`scripts/build_dictionary.py`（建库时阻断异常）+ `scripts/tests/test_build_dictionary.py`、`scripts/tests/test_phrase_index.py`
+- 词素库与覆盖率：`scripts/build_wordparts.py`（建库时阻断异常）+ `scripts/tests/test_build_wordparts.py`、`scripts/tests/test_morphology_pipeline.py`
 
-`build_wordparts.py`
-
-- `role` 只能是 prefix / root / suffix
-- 同一拼写可对应多个语素（通过 `拼写@语素key` 消歧，无歧义且符合 `manual-form-bindings.tsv` 的原有 147 条人工条目保持兼容）
-- `segments` 每个片段都能解析，且拼起来正好等于 `word`
-- 生成后逐条检查 `segments` 编码与语素引用
-- `meta` 表写入版本、来源、许可与条目数
+```bash
+cd macos-starter && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
+```
 
 ## 4. 覆盖率的真实情况
 

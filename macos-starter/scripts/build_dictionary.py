@@ -240,6 +240,8 @@ def build_phrases(connection, indexed):
 
 
 def build(rows, output, core_rows=None):
+    if len(rows) < 10000:
+        raise SystemExit(f"词条数量异常：{len(rows)}")
     indexed = {row["word"]: row for row in rows}
     core = {row["word"] for row in core_rows} if core_rows is not None else {
         row["word"] for row in rows if is_core(row)
