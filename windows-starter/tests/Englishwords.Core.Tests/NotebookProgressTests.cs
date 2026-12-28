@@ -93,10 +93,7 @@ public sealed class NotebookProgressTests : IDisposable
             else if (key == "examples") data[key]![0]!["length"] = int.MaxValue;
             else data[key]!.AsArray().Add(data[key]![0]!.DeepClone());
             await File.WriteAllTextAsync(path, data.ToJsonString());
-            if (key == "lookups")
-                await Assert.ThrowsAsync<SqliteException>(() => store.RestoreBackupAsync(path));
-            else
-                await Assert.ThrowsAsync<InvalidDataException>(() => store.RestoreBackupAsync(path));
+            await Assert.ThrowsAsync<InvalidDataException>(() => store.RestoreBackupAsync(path));
             Assert.Equal(["old"], await store.GetFavoritesAsync());
             Assert.Single(await store.GetHistoryAsync());
         }

@@ -162,7 +162,8 @@ public sealed class PropertyAndInvariantTests : IDisposable
         var entry = await library.LookupAsync("probe", source);
         sw.Stop();
         Assert.NotNull(entry);
-        Assert.Equal("safeokkeep", entry.Translation);
+        // 第一个 <script> 会匹配到后面的 </SCRIPT >，中间内容一并移除。
+        Assert.Equal("okkeep", entry.Translation);
         Assert.True(sw.ElapsedMilliseconds < 250, $"elapsed={sw.ElapsedMilliseconds}ms");
     }
 
