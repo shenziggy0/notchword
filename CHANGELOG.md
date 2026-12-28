@@ -5,6 +5,29 @@
 格式依据 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.1] - 2026-12-28
+
+本次仅更新 **macOS**。Windows 用户请继续使用 [v1.0.1](https://github.com/shenziggy0/notchword/releases/tag/v1.0.1)。
+
+### 改进
+
+- 优化短前缀英文搜索、单汉字中文搜词和同族词查询：新增内存核心词分桶、`dictionary.sqlite` 预计算 `zh_prefix_top8` 表及批量 `IN` 查询，显著降低高频查询耗时。
+- 清理已废弃的商业化计划与死代码，同步架构文档与词库数据源说明，并补齐双端属性测试与免打包 Core 测试工作流（`core-tests.yml`）。
+
+### 修复
+
+- 修复 `forms` 2-hop 链（如 `begans → began → begin`）导致 21 个词丢失词素拆解的问题，词素查找支持有限多跳并防止成环。
+- 修复 `DictionaryStore` 查询入口未做 NFC 归一化、`StarDictStore` 未闭合 `<script>`/`<style>` 标签正则二次回溯及 APFS 大小写扩展名 `.GZ`/`.DZ` 误判。
+- 修复 `TextFilter.normalizeWord` 在尾随撇号（如 `Alice's'`）下不幂等的问题。
+- 修复笔记本写入空词/空白/`\0` 会破坏后续备份导出、以及备份校验漏查 `lookups.id` / `reviews.word` / `examples` 主键唯一性的问题。
+- 修复版本解析接受前导零（如 `01.02.03`）的问题，严格遵循 `x.y.z` 语义化版本格式。
+
+### 下载与安装
+
+- 支持 macOS 15 及以上的 Apple 芯片和 Intel Mac。下载 `Englishwords-1.1.1-universal.dmg` 或 `Englishwords-1.1.1-universal.pkg`，两者使用同一安装器，均附带 SHA-256 校验文件。
+- 安装包采用临时签名，未经 Apple 公证。安装前请退出旧版，建议先备份笔记本。安装后首次启动会重置应用的隐私权限，请按需重新授权。
+- 自有代码继续适用非商业使用许可，第三方组件和素材保留各自许可。
+
 ## [1.1.0] - 2026-12-22
 
 本次仅更新 **macOS**。Windows 用户请继续使用 [v1.0.1](https://github.com/shenziggy0/notchword/releases/tag/v1.0.1)。
@@ -254,7 +277,8 @@ macOS 应用首次发布。
 - 修复取词、翻译取消与密钥保存缺陷
 - 修正自动化权限状态码类型，消除 `AXPicker.describe` 中 bounds 命名歧义
 
-[Unreleased]: https://github.com/shenziggy0/notchword/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/shenziggy0/notchword/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/shenziggy0/notchword/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/shenziggy0/notchword/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/shenziggy0/notchword/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/shenziggy0/notchword/compare/v0.9.1...v1.0.0
