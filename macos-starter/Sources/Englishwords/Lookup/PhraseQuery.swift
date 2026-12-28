@@ -49,9 +49,17 @@ struct PhraseQuery {
         let tagger = NLTagger(tagSchemes: [.lexicalClass])
         tagger.string = key
         tagger.setLanguage(.english, range: key.startIndex..<key.endIndex)
-        let tags = tagger.tags(in: key.startIndex..<key.endIndex, unit: .word, scheme: .lexicalClass,
-                               options: [.omitWhitespace, .omitPunctuation]).map(\.0).filter { $0 != .adverb }
-        return !zip(tags, tags.dropFirst()).contains { ($0 == .noun || $0 == .pronoun) && $1 == .verb }
+        let tags: [NLTag?] = tagger.tags(in: key.startIndex..<key.endIndex, unit: .word, scheme: .lexicalClass,
+                                         options: [.omitWhitespace, .omitPunctuation]).map(\.0).filter { $0 != .adverb }
+        // 显式循环：CI 的 Swift 6.2 对 zip + 闭包的类型推导会超时。
+        var previous: NLTag?
+        for tag in tags {
+            if (previous == .noun || previous == .pronoun), tag == .verb {
+                return false
+            }
+            previous = tag
+        }
+        return true
     }
 
     func card(_ entry: Entry, notes: [String]) -> LookupResult {
