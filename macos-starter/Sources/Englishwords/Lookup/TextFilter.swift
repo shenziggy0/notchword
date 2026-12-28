@@ -157,6 +157,8 @@ enum TextFilter {
     /// 句子不要走这里。
     static func normalizeWord(_ raw: String) -> String {
         var word = bestWordToken(raw).lowercased()
+        while word.hasPrefix("'") || word.hasPrefix("’") || word.hasPrefix("-") { word.removeFirst() }
+        while word.hasSuffix("'") || word.hasSuffix("’") || word.hasSuffix("-") { word.removeLast() }
         for suffix in ["'s", "’s"] where word.hasSuffix(suffix) {
             word.removeLast(suffix.count)
         }

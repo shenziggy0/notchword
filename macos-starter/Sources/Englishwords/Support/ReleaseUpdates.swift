@@ -7,7 +7,8 @@ struct ReleaseVersion: Comparable {
 
     init?(_ text: String) {
         let fields = text.split(separator: ".", omittingEmptySubsequences: false)
-        guard fields.count == 3, fields.allSatisfy({ !$0.isEmpty && $0.utf8.allSatisfy { (48...57).contains($0) } })
+        guard fields.count == 3,
+              fields.allSatisfy({ !$0.isEmpty && ($0 == "0" || $0.first != "0") && $0.utf8.allSatisfy { (48...57).contains($0) } })
         else { return nil }
         let parts = fields.compactMap { Int($0) }
         guard parts.count == 3 else { return nil }

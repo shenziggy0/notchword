@@ -1,3 +1,4 @@
+using System.Text;
 using Microsoft.Data.Sqlite;
 using Englishwords.Core.Lookup;
 
@@ -23,6 +24,9 @@ public sealed class DictionaryStore : IDisposable
     private readonly Dictionary<int, Morpheme> _parts = new();
     private readonly Dictionary<string, Morphology> _morphologyCache = new(StringComparer.Ordinal);
     private bool _partsLoaded;
+    private bool _corePrefixLoaded;
+    private readonly Dictionary<char, List<(string Word, long Rank)>> _corePrefix1 = new();
+    private readonly Dictionary<int, List<(string Word, long Rank)>> _corePrefix2 = new();
 
     public DictionaryStore(string? dictionaryPath, string? wordpartsPath)
     {
@@ -81,7 +85,12 @@ public sealed class DictionaryStore : IDisposable
                 lock (_sync)
                 {
                     if (!_disposed && _openError is not null && !string.IsNullOrWhiteSpace(_dictionaryPath))
+                    {
+                        _corePrefixLoaded = false;
+                        _corePrefix1.Clear();
+                        _corePrefix2.Clear();
                         (_db, _openError) = OpenReadOnly(_dictionaryPath, ["words", "forms"]);
+                    }
                 }
             }
             return Lookup(word);
@@ -123,19 +132,26 @@ public sealed class DictionaryStore : IDisposable
             if (resolved.Word != word) suggestions.Add(Suggestion(word, resolved));
         }
 
-        // 对 BINARY 排序的 ASCII 查询，末字节加一就是前缀区间上界。
-        using var prefix = _db.CreateCommand();
-        prefix.CommandText = $"""
-            SELECT word, {rank} FROM words
-            WHERE word >= $word AND word < $upper AND word <> $word
-              AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
-            ORDER BY 2, word LIMIT 8
-            """;
-        prefix.Parameters.AddWithValue("$word", word);
-        prefix.Parameters.AddWithValue("$upper", word[..^1] + (char)(word[^1] + 1));
         var matches = new List<(string Word, long Rank, bool Correction)>();
-        using (var reader = prefix.ExecuteReader())
+        if (TryCorePrefixMatches(_db, word) is { } cached)
+        {
+            foreach (var (candidate, r) in cached) matches.Add((candidate, r, false));
+        }
+        else
+        {
+            // 对 BINARY 排序的 ASCII 查询，末字节加一就是前缀区间上界。
+            using var prefix = _db.CreateCommand();
+            prefix.CommandText = $"""
+                SELECT word, {rank} FROM words
+                WHERE word >= $word AND word < $upper AND word <> $word
+                  AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
+                ORDER BY 2, word LIMIT 8
+                """;
+            prefix.Parameters.AddWithValue("$word", word);
+            prefix.Parameters.AddWithValue("$upper", word[..^1] + (char)(word[^1] + 1));
+            using var reader = prefix.ExecuteReader();
             while (reader.Read()) matches.Add((reader.GetString(0), reader.GetInt64(1), false));
+        }
 
         var excluded = suggestions.Select(match => match.Word).ToHashSet(StringComparer.Ordinal);
         if (word.Length >= 3 && suggestions.Count + matches.Count(match => match.Rank < rareOffset) < 8)
@@ -256,9 +272,61 @@ public sealed class DictionaryStore : IDisposable
     }
 
     /// <summary>
-    /// 词库统一小写化入口，保证 <c>UNBELIEVABLE</c> / <c>Founded</c> 等大写输入可命中。
+    /// 词库统一小写 + NFC 归一化入口，保证大写或组合字符输入可一致命中。
     /// </summary>
-    private static string NormalizeKey(string? word) => (word ?? string.Empty).ToLowerInvariant();
+    private static string NormalizeKey(string? word)
+        => (word ?? string.Empty).ToLowerInvariant().Normalize(NormalizationForm.FormC);
+
+    private IReadOnlyList<(string Word, long Rank)>? TryCorePrefixMatches(SqliteConnection db, string prefix)
+    {
+        if (prefix.Length is not (1 or 2) || prefix.Any(c => c is < 'a' or > 'z')) return null;
+        EnsureCorePrefixIndex(db);
+        List<(string Word, long Rank)>? bucket = prefix.Length == 1
+            ? _corePrefix1.GetValueOrDefault(prefix[0])
+            : _corePrefix2.GetValueOrDefault((prefix[0] << 8) | prefix[1]);
+        if (bucket is null) return null;
+        var filtered = bucket.Where(item => !string.Equals(item.Word, prefix, StringComparison.Ordinal)).Take(8).ToList();
+        return filtered.Count >= 8 ? filtered : null;
+    }
+
+    private void EnsureCorePrefixIndex(SqliteConnection db)
+    {
+        if (_corePrefixLoaded) return;
+        _corePrefixLoaded = true;
+        try
+        {
+            using var cmd = db.CreateCommand();
+            cmd.CommandText = """
+                SELECT word, (CASE WHEN frq > 0 THEN frq ELSE 2147483647 END) AS r
+                FROM words
+                WHERE (frq BETWEEN 1 AND 60000 OR tag <> '')
+                  AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
+                ORDER BY r, word
+                """;
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                var w = reader.GetString(0);
+                if (w.Length == 0 || w[0] is < 'a' or > 'z') continue;
+                var r = reader.GetInt64(1);
+                if (!_corePrefix1.TryGetValue(w[0], out var list1))
+                    _corePrefix1[w[0]] = list1 = new List<(string, long)>(9);
+                if (list1.Count < 9) list1.Add((w, r));
+
+                if (w.Length >= 2 && w[1] is >= 'a' and <= 'z')
+                {
+                    var key = (w[0] << 8) | w[1];
+                    if (!_corePrefix2.TryGetValue(key, out var list2))
+                        _corePrefix2[key] = list2 = new List<(string, long)>(9);
+                    if (list2.Count < 9) list2.Add((w, r));
+                }
+            }
+        }
+        catch (SqliteException)
+        {
+            // 最小测试夹具可能没有 frq 列；回退到原 SQL 路径即可。
+        }
+    }
 
     public IReadOnlyList<string> ReadingHints(string form, string headword)
     {
@@ -298,19 +366,45 @@ public sealed class DictionaryStore : IDisposable
         lock (_sync)
         {
             if (_partsDb is null || _db is null || !TableExists(_partsDb, "part_words")) return [];
-            using var cmd = _partsDb.CreateCommand();
-            cmd.CommandText = "SELECT word FROM part_words WHERE part_id = $part AND word <> $word";
-            cmd.Parameters.AddWithValue("$part", partId);
-            cmd.Parameters.AddWithValue("$word", word);
-            using var reader = cmd.ExecuteReader();
-            var entries = new List<(int Rank, Entry Entry)>();
-            while (reader.Read())
+            var candidates = new List<string>();
+            using (var cmd = _partsDb.CreateCommand())
             {
-                var key = reader.GetString(0);
-                var entry = QueryWord(_db, key);
-                if (entry is null) continue;
-                var rank = QuerySingleString(_db, "SELECT cast(nullif(frq, 0) as text) FROM words WHERE word = $word", "$word", key);
-                entries.Add((int.TryParse(rank, out var score) ? score : int.MaxValue, entry));
+                cmd.CommandText = "SELECT word FROM part_words WHERE part_id = $part AND word <> $word";
+                cmd.Parameters.AddWithValue("$part", partId);
+                cmd.Parameters.AddWithValue("$word", word);
+                using var reader = cmd.ExecuteReader();
+                while (reader.Read()) candidates.Add(reader.GetString(0));
+            }
+            if (candidates.Count == 0) return [];
+
+            var entries = new List<(long Rank, Entry Entry)>();
+            foreach (var batch in candidates.Chunk(500))
+            {
+                using var wordCmd = _db.CreateCommand();
+                var parameters = batch.Select((_, i) => "$p" + i).ToArray();
+                wordCmd.CommandText = $"""
+                    SELECT word, phonetic, translation, pos, tag,
+                           coalesce(nullif(frq, 0), 9223372036854775807) AS rank
+                    FROM words WHERE word IN ({string.Join(",", parameters)})
+                    ORDER BY rank, word LIMIT 3
+                    """;
+                for (var i = 0; i < batch.Length; i++)
+                    wordCmd.Parameters.AddWithValue(parameters[i], batch[i]);
+                using var reader = wordCmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    var rawTags = reader.IsDBNull(4) ? string.Empty : reader.GetString(4);
+                    var entry = new Entry
+                    {
+                        Word = reader.IsDBNull(0) ? string.Empty : reader.GetString(0),
+                        Phonetic = reader.IsDBNull(1) ? string.Empty : reader.GetString(1),
+                        Translation = reader.IsDBNull(2) ? string.Empty : reader.GetString(2),
+                        Pos = reader.IsDBNull(3) ? string.Empty : reader.GetString(3),
+                        Tags = rawTags.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(PrettyTag).ToArray(),
+                        Dictionary = "内置词库"
+                    };
+                    entries.Add((reader.GetInt64(5), entry));
+                }
             }
             return entries.OrderBy(item => item.Rank).ThenBy(item => item.Entry.Word, StringComparer.Ordinal)
                 .Take(3).Select(item => item.Entry).ToArray();
@@ -398,13 +492,16 @@ public sealed class DictionaryStore : IDisposable
     {
         if (_partsDb is null || _partsError is not null) return null;
 
-        var exact = QueryMorphologyExact(word);
-        if (exact is not null) return exact;
-
-        var lemma = GetLemma(word);
-        if (!string.IsNullOrEmpty(lemma) && !string.Equals(lemma, word, StringComparison.Ordinal))
+        var current = word;
+        var visited = new HashSet<string>(StringComparer.Ordinal) { current };
+        for (var hop = 0; hop < 4; hop++)
         {
-            return QueryMorphologyExact(lemma);
+            var exact = QueryMorphologyExact(current);
+            if (exact is not null) return exact;
+
+            var lemma = GetLemma(current);
+            if (string.IsNullOrEmpty(lemma) || !visited.Add(lemma)) break;
+            current = lemma;
         }
 
         return null;

@@ -1,0 +1,33 @@
+name: Core Tests
+
+on:
+  push:
+    paths:
+      - 'windows-starter/**'
+      - 'macos-starter/Sources/Englishwords/Resources/*.sqlite'
+      - 'macos-starter/scripts/**'
+      - '.github/workflows/core-tests.yml'
+  pull_request:
+    paths:
+      - 'windows-starter/**'
+      - 'macos-starter/Sources/Englishwords/Resources/*.sqlite'
+      - 'macos-starter/scripts/**'
+      - '.github/workflows/core-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  windows-core-tests:
+    name: Windows Core (.NET 8)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Run Englishwords.Core.Tests
+        working-directory: windows-starter
+        run: dotnet test tests/Englishwords.Core.Tests/Englishwords.Core.Tests.csproj -c Release --verbosity normal

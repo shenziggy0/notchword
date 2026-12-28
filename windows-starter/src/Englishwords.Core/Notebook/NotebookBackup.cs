@@ -55,10 +55,16 @@ public sealed class NotebookBackup
                 (!Date(x.DueAt) && (x.DueAt != -1 || x.Focused != 0))))
             throw new InvalidDataException(Invalid);
         var words = data.Favorites.Select(x => x.Word).ToHashSet(StringComparer.Ordinal);
-        if (words.Count != data.Favorites.Count) throw new InvalidDataException(Invalid);
+        var lookupIds = data.Lookups.Select(x => x.Id).ToHashSet();
+        var reviewWords = data.Reviews.Select(x => x.Word).ToHashSet(StringComparer.Ordinal);
+        if (words.Count != data.Favorites.Count || lookupIds.Count != data.Lookups.Count ||
+            reviewWords.Count != data.Reviews.Count)
+            throw new InvalidDataException(Invalid);
+        var seenExamples = new HashSet<(string Word, string Sentence, int Start)>();
         foreach (var item in data.Examples)
         {
-            if (item is null || !words.Contains(item.Word) || !Valid(item.Sentence) || !Valid(item.Meaning) || !Date(item.SavedAt))
+            if (item is null || !seenExamples.Add((item.Word, item.Sentence, item.Start)) ||
+                !words.Contains(item.Word) || !Valid(item.Sentence) || !Valid(item.Meaning) || !Date(item.SavedAt))
                 throw new InvalidDataException(Invalid);
             var context = new Englishwords.Core.Lookup.LookupContext(item.Sentence, item.Start, item.Length);
             if (context.Start != item.Start || context.Length != item.Length || context.Selected is not { } selected ||

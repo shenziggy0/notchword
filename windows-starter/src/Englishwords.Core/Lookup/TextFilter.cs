@@ -178,7 +178,7 @@ public static partial class TextFilter
         }
         Consider();
 
-        var word = best.ToString().ToLowerInvariant();
+        var word = best.ToString().ToLowerInvariant().Trim('\'', '’', '-');
         if (word.EndsWith("'s", StringComparison.Ordinal) || word.EndsWith("’s", StringComparison.Ordinal))
         {
             word = word[..^2];

@@ -39,9 +39,14 @@ final class NotebookStore: @unchecked Sendable {
         if let database { sqlite3_close(database) }
     }
 
+    static func isValidWord(_ word: String) -> Bool {
+        !word.contains("\0") && !word.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     @discardableResult
     func recordLookup(word: String, source: String, trigger: LookupTrigger, date: Date = .now) async throws -> LookupReminder {
-        try await perform { db in
+        guard Self.isValidWord(word), !source.contains("\0") else { throw NotebookStoreError.invalidWord }
+        return try await perform { db in
             let previous = try Self.reminder(db, word: word)
             try Self.execute(db, "INSERT INTO lookups(word, source, trigger, created_at) VALUES (?, ?, ?, ?)") { stmt in
                 try Self.bind(word, at: 1, to: stmt)
@@ -54,6 +59,9 @@ final class NotebookStore: @unchecked Sendable {
     }
 
     func setFavorite(word: String, on: Bool, entry: Entry? = nil) async throws {
+        if on {
+            guard Self.isValidWord(word) else { throw NotebookStoreError.invalidWord }
+        }
         try await write { db in
             let sql = on
                 ? "INSERT OR IGNORE INTO favorites(word, created_at) VALUES (?, unixepoch())"
@@ -396,10 +404,12 @@ final class NotebookStore: @unchecked Sendable {
 private enum NotebookStoreError: LocalizedError {
     case sqlite(String)
     case invalidExample
+    case invalidWord
 
     var errorDescription: String? {
         switch self {
         case .invalidExample: return "无法保存此原句"
+        case .invalidWord: return "无法保存空词条或包含非法字符的词条"
         case .sqlite(let detail): return "无法访问笔记本：\(detail)"
         }
     }

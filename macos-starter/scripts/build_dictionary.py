@@ -239,6 +239,64 @@ def build_phrases(connection, indexed):
     print(f"phrases: {len(phrases)} 个词组, {len(forms)} 种拼写")
 
 
+def _is_han_char(ch):
+    code = ord(ch)
+    return (
+        code == 0x3007
+        or 0x3400 <= code <= 0x4DBF
+        or 0x4E00 <= code <= 0x9FFF
+        or 0xF900 <= code <= 0xFAFF
+        or 0x20000 <= code <= 0x2EE5F
+        or 0x2F800 <= code <= 0x2FA1F
+        or 0x30000 <= code <= 0x323AF
+    )
+
+
+def build_zh_prefix_top8(connection):
+    """预计算所有单汉字前缀的前 8 条最优命中，避免高频单字触发数千行临时排序。"""
+    connection.executescript("""
+        DROP TABLE IF EXISTS zh_prefix_top8;
+        CREATE TABLE zh_prefix_top8 (
+            prefix     TEXT NOT NULL,
+            rank_order INTEGER NOT NULL,
+            word       TEXT NOT NULL REFERENCES words(word),
+            gloss      TEXT NOT NULL,
+            line_no    INTEGER NOT NULL,
+            PRIMARY KEY (prefix, rank_order)
+        ) WITHOUT ROWID;
+    """)
+    per_prefix = {}
+    sql = """
+        SELECT g.gloss, g.word, g.sense_order, g.line_no,
+               CASE WHEN (w.frq BETWEEN 1 AND 60000 OR w.tag <> '') THEN 0 ELSE 1 END,
+               CASE WHEN w.frq > 0 THEN w.frq ELSE 2147483647 END
+        FROM zh_glosses g JOIN words w ON w.word = g.word
+    """
+    for gloss, word, sense_order, line_no, is_rare, frq in connection.execute(sql):
+        if not gloss or not _is_han_char(gloss[0]):
+            continue
+        prefix = gloss[0]
+        prefix_match = 0 if gloss == prefix else 1
+        candidate = (prefix_match, sense_order, gloss, line_no, is_rare, frq)
+        bucket = per_prefix.setdefault(prefix, {})
+        prev = bucket.get(word)
+        if prev is None or candidate[:3] < prev[:3]:
+            bucket[word] = candidate
+
+    rows = []
+    for prefix in sorted(per_prefix):
+        ranked = sorted(
+            per_prefix[prefix].items(),
+            key=lambda item: (item[1][4], item[1][0], item[1][1], item[1][5], item[0]),
+        )[:8]
+        for rank_order, (word, (_, _, gloss, line_no, _, _)) in enumerate(ranked):
+            rows.append((prefix, rank_order, word, gloss, line_no))
+    connection.executemany("INSERT INTO zh_prefix_top8 VALUES (?, ?, ?, ?, ?)", rows)
+    if connection.execute("PRAGMA foreign_key_check(zh_prefix_top8)").fetchone():
+        raise SystemExit("zh_prefix_top8 引用了不存在的词头")
+    return len(per_prefix), len(rows)
+
+
 def build(rows, output, core_rows=None):
     if len(rows) < 10000:
         raise SystemExit(f"词条数量异常：{len(rows)}")
@@ -372,6 +430,7 @@ def build(rows, output, core_rows=None):
              if form_map.get(form, form) != lemma],
         )
         build_phrases(connection, indexed)
+        build_zh_prefix_top8(connection)
         connection.commit()
         connection.execute("VACUUM")
         if os.path.getsize(temp_path) >= 100 * 1024**2:

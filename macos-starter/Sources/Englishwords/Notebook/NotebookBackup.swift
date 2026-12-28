@@ -60,7 +60,12 @@ struct NotebookBackup: Codable, Sendable {
         }
         let dates: ClosedRange<Int64> = 0...253_402_300_799
         let saved = Set(favorites.map(\.word))
-        guard format == "Englishwords", version == 1, !isEmpty, saved.count == favorites.count,
+        let lookupIDs = Set(lookups.map(\.id))
+        let reviewWords = Set(reviews.map(\.word))
+        guard format == "Englishwords", version == 1, !isEmpty,
+              saved.count == favorites.count,
+              lookupIDs.count == lookups.count,
+              reviewWords.count == reviews.count,
               favorites.allSatisfy({ valid($0.word) && dates.contains($0.createdAt) }),
               lookups.allSatisfy({ $0.id > 0 && $0.id < Int64.max && valid($0.word) && !$0.source.contains("\0")
                   && LookupTrigger(rawValue: $0.trigger) != nil && dates.contains($0.createdAt) }),
@@ -68,13 +73,16 @@ struct NotebookBackup: Codable, Sendable {
                   && (dates.contains($0.dueAt) || ($0.dueAt == -1 && $0.focused == 0)) })
         else { throw BackupError.invalid }
         if let definitions {
-            let words = saved.union(reviews.map(\.word))
+            let words = saved.union(reviewWords)
             guard Set(definitions.map(\.word)).count == definitions.count,
                   definitions.allSatisfy({ words.contains($0.word) && valid($0.translation)
                       && valid($0.dictionary) && !$0.phonetic.contains("\0") }) else { throw BackupError.invalid }
         }
+        struct ExampleKey: Hashable { let word: String; let sentence: String; let start: Int }
+        var seenExamples = Set<ExampleKey>()
         for item in examples {
-            guard saved.contains(item.word), valid(item.sentence), valid(item.meaning), dates.contains(item.savedAt),
+            guard seenExamples.insert(ExampleKey(word: item.word, sentence: item.sentence, start: item.start)).inserted,
+                  saved.contains(item.word), valid(item.sentence), valid(item.meaning), dates.contains(item.savedAt),
                   item.start >= 0, item.length > 0, item.length <= 800, item.start <= 800 - item.length
             else { throw BackupError.invalid }
             let range = NSRange(location: item.start, length: item.length)

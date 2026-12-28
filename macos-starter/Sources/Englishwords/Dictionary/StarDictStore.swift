@@ -25,7 +25,7 @@ enum StarDictError: LocalizedError {
     }
 }
 
-private struct StarDictStore {
+struct StarDictStore {
     private struct IndexEntry {
         let word: String
         let folded: String
@@ -58,9 +58,9 @@ private struct StarDictStore {
         let base = ifo.deletingPathExtension()
         let idx = try Self.resource(base, extensions: ["idx", "idx.gz"])
         let dict = try Self.resource(base, extensions: ["dict", "dict.dz"])
-        let indexData = try Self.read(idx, compressed: idx.pathExtension == "gz", limit: 32 * 1024 * 1024)
+        let indexData = try Self.read(idx, compressed: idx.pathExtension.lowercased() == "gz", limit: 32 * 1024 * 1024)
         guard indexData.count == size else { throw StarDictError.invalid("索引大小与 .ifo 不一致") }
-        let data = try Self.read(dict, compressed: dict.pathExtension == "dz", limit: 128 * 1024 * 1024)
+        let data = try Self.read(dict, compressed: dict.pathExtension.lowercased() == "dz", limit: 128 * 1024 * 1024)
 
         var index: [IndexEntry] = []
         var position = 0
@@ -151,9 +151,8 @@ private struct StarDictStore {
                      dictionary: name)
     }
 
-    private static func stripMarkup(_ text: String) -> String {
-        var result = text.replacingOccurrences(of: #"(?is)<(script|style)\b[^>]*>.*?</\1\s*>"#,
-                                              with: "", options: .regularExpression)
+    static func stripMarkup(_ text: String) -> String {
+        var result = removeBlockTags(text)
         result = result.replacingOccurrences(of: #"(?i)<br\b[^>]*>|</(?:p|div|li|k|tr|dtrn|def|ex)\s*>"#,
                                              with: "\n", options: .regularExpression)
         result = result.replacingOccurrences(of: #"<[^>]+>"#, with: "", options: .regularExpression)
@@ -162,6 +161,83 @@ private struct StarDictStore {
             result = result.replacingOccurrences(of: entity, with: replacement)
         }
         return decodeNumericEntities(result)
+    }
+
+    /// 线性扫描移除 `<script>...</script>` 和 `<style>...</style>`，避免未闭合标签触发正则二次回溯。
+    private static func removeBlockTags(_ text: String) -> String {
+        let bytes = Array(text.utf8)
+        let n = bytes.count
+        guard n > 0 else { return text }
+
+        func asciiLower(_ b: UInt8) -> UInt8 {
+            (65...90).contains(b) ? b + 32 : b
+        }
+        func isASCIIWord(_ b: UInt8) -> Bool {
+            (48...57).contains(b) || (65...90).contains(b) || (97...122).contains(b) || b == 95
+        }
+        func isASCIIWhitespace(_ b: UInt8) -> Bool {
+            b == 32 || b == 9 || b == 10 || b == 13 || b == 12 || b == 11
+        }
+        func matches(_ pos: Int, _ lower: [UInt8]) -> Bool {
+            guard pos + lower.count <= n else { return false }
+            for k in 0..<lower.count where asciiLower(bytes[pos + k]) != lower[k] { return false }
+            return true
+        }
+
+        let script: [UInt8] = Array("script".utf8)
+        let style: [UInt8] = Array("style".utf8)
+        var unclosed = Set<Int>() // 0 = script, 1 = style
+        var output: [UInt8] = []
+        output.reserveCapacity(n)
+        var cursor = 0
+        var i = 0
+        var mutated = false
+
+        while i < n {
+            if bytes[i] == 60 /* '<' */ {
+                let tagIndex: Int?
+                let tagBytes: [UInt8]
+                if matches(i + 1, script), i + 1 + script.count < n, !isASCIIWord(bytes[i + 1 + script.count]) {
+                    tagIndex = 0; tagBytes = script
+                } else if matches(i + 1, style), i + 1 + style.count < n, !isASCIIWord(bytes[i + 1 + style.count]) {
+                    tagIndex = 1; tagBytes = style
+                } else {
+                    tagIndex = nil; tagBytes = []
+                }
+                if let tagIndex, !unclosed.contains(tagIndex) {
+                    var openEnd = i + 1 + tagBytes.count
+                    while openEnd < n && bytes[openEnd] != 62 /* '>' */ { openEnd += 1 }
+                    guard openEnd < n else { break }
+                    var search = openEnd + 1
+                    var closeEnd: Int?
+                    while search < n {
+                        if bytes[search] == 60 && search + 2 + tagBytes.count <= n && bytes[search + 1] == 47 /* '/' */
+                            && matches(search + 2, tagBytes) {
+                            var after = search + 2 + tagBytes.count
+                            while after < n && isASCIIWhitespace(bytes[after]) { after += 1 }
+                            if after < n && bytes[after] == 62 {
+                                closeEnd = after + 1
+                                break
+                            }
+                        }
+                        search += 1
+                    }
+                    if let closeEnd {
+                        output.append(contentsOf: bytes[cursor..<i])
+                        cursor = closeEnd
+                        i = closeEnd
+                        mutated = true
+                        continue
+                    } else {
+                        unclosed.insert(tagIndex)
+                    }
+                }
+            }
+            i += 1
+        }
+        guard mutated else { return text }
+        output.append(contentsOf: bytes[cursor..<n])
+        return String(decoding: output, as: UTF8.self)
     }
 
     /// 解析 `&#233;` / `&#xE9;` 这类数字字符实体。

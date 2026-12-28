@@ -247,10 +247,9 @@ internal sealed class StarDictStore
         return (sequence, offsetBits);
     }
 
-    private static string StripMarkup(string text)
+    internal static string StripMarkup(string text)
     {
-        var result = Regex.Replace(text, @"<(script|style)\b[^>]*>.*?</\1\s*>", string.Empty,
-            RegexOptions.IgnoreCase | RegexOptions.Singleline);
+        var result = RemoveBlockTags(text);
         // XDXF 块级结束标签也要换成换行，否则多个义项会粘成一长串。
         result = Regex.Replace(result, @"<br\b[^>]*>|</(?:p|div|li|k|tr|dtrn|def|ex)\s*>", "\n", RegexOptions.IgnoreCase);
         result = Regex.Replace(result, @"<[^>]+>", string.Empty);
@@ -266,6 +265,78 @@ internal sealed class StarDictStore
 
         // 十进制 / 十六进制数字实体（如 &#8217; / &#x2019;）。
         return NumericEntityRegex.Replace(result, DecodeNumericEntity);
+    }
+
+    /// <summary>
+    /// 线性扫描移除 <c>&lt;script&gt;...&lt;/script&gt;</c> 与 <c>&lt;style&gt;...&lt;/style&gt;</c>，避免未闭合标签触发正则二次回溯。
+    /// </summary>
+    private static string RemoveBlockTags(string text)
+    {
+        if (text.Length == 0) return text;
+        static char Lower(char c) => c is >= 'A' and <= 'Z' ? (char)(c + 32) : c;
+        static bool IsWord(char c) => c is (>= '0' and <= '9') or (>= 'A' and <= 'Z') or (>= 'a' and <= 'z') or '_';
+        static bool IsWs(char c) => c is ' ' or '\t' or '\n' or '\r' or '\f' or '\v';
+        static bool MatchesAt(string s, int pos, string lower)
+        {
+            if (pos + lower.Length > s.Length) return false;
+            for (var k = 0; k < lower.Length; k++)
+                if (Lower(s[pos + k]) != lower[k]) return false;
+            return true;
+        }
+
+        var unclosed = 0; // bit 0: script, bit 1: style
+        StringBuilder? output = null;
+        var cursor = 0;
+        for (var i = 0; i < text.Length; )
+        {
+            if (text[i] == '<')
+            {
+                string? tag = null;
+                var bit = 0;
+                if (MatchesAt(text, i + 1, "script") && i + 7 < text.Length && !IsWord(text[i + 7]))
+                {
+                    tag = "script"; bit = 1;
+                }
+                else if (MatchesAt(text, i + 1, "style") && i + 6 < text.Length && !IsWord(text[i + 6]))
+                {
+                    tag = "style"; bit = 2;
+                }
+
+                if (tag is not null && (unclosed & bit) == 0)
+                {
+                    var openEnd = text.IndexOf('>', i + 1 + tag.Length);
+                    if (openEnd < 0) break;
+                    var closeEnd = -1;
+                    for (var s = openEnd + 1; s < text.Length; s++)
+                    {
+                        if (text[s] == '<' && s + 2 + tag.Length <= text.Length && text[s + 1] == '/' &&
+                            MatchesAt(text, s + 2, tag))
+                        {
+                            var after = s + 2 + tag.Length;
+                            while (after < text.Length && IsWs(text[after])) after++;
+                            if (after < text.Length && text[after] == '>')
+                            {
+                                closeEnd = after + 1;
+                                break;
+                            }
+                        }
+                    }
+                    if (closeEnd >= 0)
+                    {
+                        output ??= new StringBuilder(text.Length);
+                        output.Append(text, cursor, i - cursor);
+                        cursor = closeEnd;
+                        i = closeEnd;
+                        continue;
+                    }
+                    unclosed |= bit;
+                }
+            }
+            i++;
+        }
+        if (output is null) return text;
+        output.Append(text, cursor, text.Length - cursor);
+        return output.ToString();
     }
 
     private static string DecodeNumericEntity(Match match)

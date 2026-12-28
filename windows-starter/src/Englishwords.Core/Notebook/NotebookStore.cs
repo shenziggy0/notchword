@@ -48,6 +48,9 @@ public sealed partial class NotebookStore : IDisposable
         _dbPath = dbPath;
     }
 
+    public static bool IsValidWord(string? word)
+        => !string.IsNullOrWhiteSpace(word) && !word.Contains('\0');
+
     public async Task<LookupReminder> RecordLookupAsync(
         string word,
         string source,
@@ -55,6 +58,8 @@ public sealed partial class NotebookStore : IDisposable
         DateTimeOffset? date = null,
         CancellationToken cancellationToken = default)
     {
+        if (!IsValidWord(word) || source is null || source.Contains('\0'))
+            throw new ArgumentException("无法保存空词条或包含非法字符的记录");
         var timestamp = (date ?? DateTimeOffset.UtcNow).ToUnixTimeSeconds();
         return await PerformAsync(conn =>
         {
@@ -72,6 +77,8 @@ public sealed partial class NotebookStore : IDisposable
 
     public async Task SetFavoriteAsync(string word, bool on, CancellationToken cancellationToken = default)
     {
+        if (on && !IsValidWord(word))
+            throw new ArgumentException("无法保存空词条或包含非法字符的词条");
         await PerformAsync(conn =>
         {
             using var cmd = conn.CreateCommand();

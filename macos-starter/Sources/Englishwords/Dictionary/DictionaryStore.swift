@@ -32,6 +32,10 @@ final class DictionaryStore: @unchecked Sendable {
     private var parts: [Int32: Morpheme] = [:]
     private var partsLoaded = false
     private var morphologyCache: [String: Morphology] = [:]
+    private var corePrefixLoaded = false
+    private var corePrefix1: [UInt8: [(word: String, rank: Int)]] = [:]
+    private var corePrefix2: [UInt16: [(word: String, rank: Int)]] = [:]
+    private var hasZhPrefixTop8: Bool?
 
     private let queue = DispatchQueue(label: "io.github.shenziggy0.notchword.dictionary")
 
@@ -63,33 +67,38 @@ final class DictionaryStore: @unchecked Sendable {
     // MARK: - 查询
 
     /// 单词查询。`.success(nil)` 表示真实未命中，`.failure` 表示词库本身有问题。
-    /// 入口统一小写，避免大写输入绕过 `forms`/`words` 的精确匹配。
+    /// 入口统一小写 NFC，避免大写或组合字符绕过 `forms`/`words` 的精确匹配。
     func lookup(_ word: String) -> Result<Entry?, DictionaryError> {
-        queue.sync { lookupSync(word.lowercased()) }
+        queue.sync { lookupSync(TextFilter.dictionaryKey(word)) }
     }
 
     /// 词素补充查询。与释义是否命中无关；缺失只返回 `nil`，不影响释义展示。
     func morphology(_ word: String) -> Morphology? {
-        queue.sync { morphologySync(word.lowercased()) }
+        queue.sync { morphologySync(TextFilter.dictionaryKey(word)) }
     }
 
     /// 屈折还原：`abandoned` → `abandon`。查不到时返回 nil。
     func lemma(for form: String) -> String? {
-        queue.sync { lemmaSync(form.lowercased()) }
+        queue.sync { lemmaSync(TextFilter.dictionaryKey(form)) }
     }
 
     // MARK: - 异步包装（串行队列）
 
     func lookupAsync(_ word: String, retryOpening: Bool = false) async -> Result<Entry?, DictionaryError> {
-        await withCheckedContinuation { continuation in
+        let key = TextFilter.dictionaryKey(word)
+        return await withCheckedContinuation { continuation in
             queue.async {
                 // 词库可能在程序启动后才恢复。重试时在原队列内重新验证并打开文件。
                 if retryOpening, self.openError != nil, let url = self.dictionaryURL ?? AppResources.dictionaryURL() {
                     if let db = self.db { sqlite3_close(db) }
                     self.db = nil
+                    self.corePrefixLoaded = false
+                    self.corePrefix1.removeAll()
+                    self.corePrefix2.removeAll()
+                    self.hasZhPrefixTop8 = nil
                     self.openError = self.open(url, into: &self.db, required: ["words", "forms"])
                 }
-                continuation.resume(returning: self.lookupSync(word.lowercased()))
+                continuation.resume(returning: self.lookupSync(key))
             }
         }
     }
@@ -140,8 +149,9 @@ final class DictionaryStore: @unchecked Sendable {
     }
 
     func morphologyAsync(_ word: String) async -> Morphology? {
-        await withCheckedContinuation { continuation in
-            queue.async { continuation.resume(returning: self.morphologySync(word.lowercased())) }
+        let key = TextFilter.dictionaryKey(word)
+        return await withCheckedContinuation { continuation in
+            queue.async { continuation.resume(returning: self.morphologySync(key)) }
         }
     }
 
@@ -178,6 +188,26 @@ final class DictionaryStore: @unchecked Sendable {
         guard tableExists(db, "zh_glosses") else {
             throw DictionaryError.schema("当前词库缺少中文索引")
         }
+        // 单汉字优先走构建期预计算的 zh_prefix_top8（覆盖全部单字前缀，无回退误差）。
+        if keyword.unicodeScalars.count == 1 {
+            let hasTop8 = hasZhPrefixTop8 ?? tableExists(db, "zh_prefix_top8")
+            hasZhPrefixTop8 = hasTop8
+            if hasTop8 {
+                let stmt = try SQLite.prepare(db, """
+                    SELECT p.word, p.gloss, p.line_no, w.translation
+                    FROM zh_prefix_top8 p JOIN words w ON w.word = p.word
+                    WHERE p.prefix = ?1
+                    ORDER BY p.rank_order
+                    """)
+                defer { sqlite3_finalize(stmt) }
+                sqlite3_bind_text(stmt, 1, keyword, -1, SQLITE_TRANSIENT)
+                return try readChineseMatches(db, stmt)
+            }
+        }
+        // 精确命中走主键；若核心词已凑满 8 个，则数学上没有前缀词或非核心词能排到前面。
+        if let exact = try searchChineseExactCore(db, keyword: keyword), exact.count == 8 {
+            return exact
+        }
         // 先为每个词头选出最佳义项，再对不同词头取前八项。
         let stmt = try SQLite.prepare(db, """
             WITH matches AS (
@@ -196,7 +226,25 @@ final class DictionaryStore: @unchecked Sendable {
         defer { sqlite3_finalize(stmt) }
         sqlite3_bind_text(stmt, 1, keyword, -1, SQLITE_TRANSIENT)
         sqlite3_bind_text(stmt, 2, keyword + "*", -1, SQLITE_TRANSIENT)
+        return try readChineseMatches(db, stmt)
+    }
 
+    private func searchChineseExactCore(_ db: OpaquePointer, keyword: String) throws -> [ChineseWordMatch]? {
+        let stmt = try SQLite.prepare(db, """
+            SELECT g.word, g.gloss, g.line_no, w.translation
+            FROM zh_glosses g JOIN words w ON w.word = g.word
+            WHERE g.gloss = ?1 AND (w.frq BETWEEN 1 AND 60000 OR w.tag <> '')
+            ORDER BY g.sense_order,
+                     CASE WHEN w.frq > 0 THEN w.frq ELSE 2147483647 END, g.word
+            LIMIT 8
+            """)
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, keyword, -1, SQLITE_TRANSIENT)
+        let rows = try readChineseMatches(db, stmt)
+        return rows.count == 8 ? rows : nil
+    }
+
+    private func readChineseMatches(_ db: OpaquePointer, _ stmt: OpaquePointer) throws -> [ChineseWordMatch] {
         var matches: [ChineseWordMatch] = []
         while true {
             switch sqlite3_step(stmt) {
@@ -255,12 +303,17 @@ final class DictionaryStore: @unchecked Sendable {
             suggestions.append(Self.suggestion(resolved.word, resolved))
             if resolved.word != word { suggestions.append(Self.suggestion(word, resolved)) }
         }
-        let prefixes = try readSuggestionWords(db, """
-            SELECT word, \(rank) FROM words
-            WHERE word >= ?1 AND word < ?2 AND word <> ?1
-              AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
-            ORDER BY 2, word LIMIT 8
-            """, arguments: [word, upperBound])
+        let prefixes: [(word: String, rank: Int)]
+        if let cached = corePrefixMatches(db, for: word) {
+            prefixes = cached
+        } else {
+            prefixes = try readSuggestionWords(db, """
+                SELECT word, \(rank) FROM words
+                WHERE word >= ?1 AND word < ?2 AND word <> ?1
+                  AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
+                ORDER BY 2, word LIMIT 8
+                """, arguments: [word, upperBound])
+        }
         var matches = prefixes.map { ($0.word, $0.rank, false) }
         if word.count >= 3, suggestions.count + prefixes.filter({ $0.rank < 2147483648 }).count < limit {
             let excluded = suggestions.map(\.word) + prefixes.map(\.word) + [word]
@@ -369,11 +422,65 @@ final class DictionaryStore: @unchecked Sendable {
         return entry
     }
 
+    /// 短前缀（1–2 个小写 ASCII 字母）直接走内存 top-9 核心词分桶，避免全区间扫描。
+    /// 凑不满 8 条核心词时返回 nil，交回 SQLite 补充非核心词，保证结果完全一致。
+    private func corePrefixMatches(_ db: OpaquePointer, for prefix: String) -> [(word: String, rank: Int)]? {
+        let bytes = Array(prefix.utf8)
+        guard bytes.count == 1 || bytes.count == 2,
+              bytes.allSatisfy({ (97...122).contains($0) }) else { return nil }
+        loadCorePrefixIndex(db)
+        let bucket: [(word: String, rank: Int)]
+        if bytes.count == 1 {
+            bucket = corePrefix1[bytes[0]] ?? []
+        } else {
+            bucket = corePrefix2[UInt16(bytes[0]) << 8 | UInt16(bytes[1])] ?? []
+        }
+        let filtered = bucket.filter { $0.word != prefix }
+        return filtered.count >= 8 ? Array(filtered.prefix(8)) : nil
+    }
+
+    private func loadCorePrefixIndex(_ db: OpaquePointer) {
+        guard !corePrefixLoaded else { return }
+        corePrefixLoaded = true
+        let sql = """
+            SELECT word, (CASE WHEN frq > 0 THEN frq ELSE 2147483647 END) AS r
+            FROM words
+            WHERE (frq BETWEEN 1 AND 60000 OR tag <> '')
+              AND NOT EXISTS (SELECT 1 FROM forms WHERE form = words.word)
+            ORDER BY r, word
+            """
+        guard let stmt = try? SQLite.prepare(db, sql) else { return }
+        defer { sqlite3_finalize(stmt) }
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            guard let ptr = sqlite3_column_text(stmt, 0) else { continue }
+            let word = String(cString: ptr)
+            let rank = Int(sqlite3_column_int64(stmt, 1))
+            let utf8 = word.utf8
+            guard let b0 = utf8.first, (97...122).contains(b0) else { continue }
+            if (corePrefix1[b0]?.count ?? 0) < 9 {
+                corePrefix1[b0, default: []].append((word, rank))
+            }
+            let secondIndex = utf8.index(after: utf8.startIndex)
+            if secondIndex < utf8.endIndex {
+                let b1 = utf8[secondIndex]
+                if (97...122).contains(b1) {
+                    let key = UInt16(b0) << 8 | UInt16(b1)
+                    if (corePrefix2[key]?.count ?? 0) < 9 {
+                        corePrefix2[key, default: []].append((word, rank))
+                    }
+                }
+            }
+        }
+    }
+
     private func resolveMorphology(_ word: String) -> Morphology? {
         guard partsDB != nil, partsError == nil else { return nil }
-        if let morphology = morphologyExact(word) { return morphology }
-        if let lemma = lemmaSync(word), lemma != word {
-            return morphologyExact(lemma)
+        var current = word
+        var visited: Set<String> = [current]
+        for _ in 0..<4 {
+            if let morphology = morphologyExact(current) { return morphology }
+            guard let lemma = lemmaSync(current), visited.insert(lemma).inserted else { break }
+            current = lemma
         }
         return nil
     }
@@ -494,13 +601,40 @@ final class DictionaryStore: @unchecked Sendable {
         defer { sqlite3_finalize(stmt) }
         sqlite3_bind_int(stmt, 1, partID)
         sqlite3_bind_text(stmt, 2, word, -1, SQLITE_TRANSIENT)
-        var entries: [(Int, Entry)] = []
+        var candidates: [String] = []
         while sqlite3_step(stmt) == SQLITE_ROW {
-            let key = String(cString: sqlite3_column_text(stmt, 0))
-            guard let entry = try? queryWord(db, key) else { continue }
-            let rank = (try? SQLite.querySingle(db, "SELECT cast(nullif(frq, 0) as text) FROM words WHERE word = ?", key))
-                .flatMap(Int.init) ?? Int.max
-            entries.append((rank, entry))
+            candidates.append(String(cString: sqlite3_column_text(stmt, 0)))
+        }
+        guard !candidates.isEmpty else { return [] }
+        var entries: [(Int, Entry)] = []
+        // 分批 IN 查询（每批 <= 500），把 1 + 2N 次 SQLite 往返压成极少数批量查询。
+        for start in stride(from: 0, to: candidates.count, by: 500) {
+            let batch = candidates[start..<min(start + 500, candidates.count)]
+            let placeholders = Array(repeating: "?", count: batch.count).joined(separator: ",")
+            let sql = """
+                SELECT word, phonetic, translation, pos, tag,
+                       coalesce(nullif(frq, 0), 9223372036854775807) AS rank
+                FROM words WHERE word IN (\(placeholders))
+                ORDER BY rank, word LIMIT 3
+                """
+            guard let wordStmt = try? SQLite.prepare(db, sql) else { continue }
+            defer { sqlite3_finalize(wordStmt) }
+            for (index, candidate) in batch.enumerated() {
+                sqlite3_bind_text(wordStmt, Int32(index + 1), candidate, -1, SQLITE_TRANSIENT)
+            }
+            while sqlite3_step(wordStmt) == SQLITE_ROW {
+                func column(_ index: Int32) -> String {
+                    guard let text = sqlite3_column_text(wordStmt, index) else { return "" }
+                    return String(cString: text)
+                }
+                var entry = Entry(word: column(0), dictionary: "内置词库")
+                entry.phonetic = column(1)
+                entry.translation = column(2)
+                entry.pos = column(3)
+                entry.tags = column(4).split(separator: " ").map { Self.prettyTag(String($0)) }
+                let rank = Int(sqlite3_column_int64(wordStmt, 5))
+                entries.append((rank, entry))
+            }
         }
         return entries.sorted { ($0.0, $0.1.word) < ($1.0, $1.1.word) }.prefix(3).map(\.1)
     }

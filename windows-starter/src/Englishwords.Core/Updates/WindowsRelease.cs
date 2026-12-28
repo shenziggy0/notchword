@@ -17,7 +17,9 @@ public sealed record WindowsRelease(
         {
             if (Draft || Prerelease || !Tag.StartsWith('v')) return null;
             var text = Tag[1..];
-            if (text.Any(c => !char.IsAsciiDigit(c) && c != '.') ||
+            var parts = text.Split('.');
+            if (parts.Length != 3 ||
+                parts.Any(p => p.Length == 0 || (p.Length > 1 && p[0] == '0') || p.Any(c => !char.IsAsciiDigit(c))) ||
                 !Version.TryParse(text, out var version) || version.Build < 0 || version.Revision >= 0)
                 return null;
 
